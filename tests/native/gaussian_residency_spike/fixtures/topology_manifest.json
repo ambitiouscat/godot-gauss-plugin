@@ -1,0 +1,289 @@
+{
+  "schema_version": "gdspatial-gaussian-residency-topology-v1",
+  "input_manifests": {
+    "page_a": {
+      "path": "tests/native/gaussian_residency_spike/fixtures/page_a/manifest.json",
+      "sha256": "d8ea9528927948cc0111c8144fbaa866703944c8134d5db61acba19c3153287b"
+    },
+    "synthetic_pages": {
+      "path": "tests/native/gaussian_residency_spike/fixtures/synthetic_pages_manifest.json",
+      "sha256": "656ba42e16a30048ed67fe6bd6d42e19c6d8d01221fd6c8ea35d34540b67e33e"
+    }
+  },
+  "device": {
+    "symbolic_id": "rd-fixture-1",
+    "page_alignment_bytes": 256
+  },
+  "worlds": [
+    {
+      "symbolic_id": "world-a",
+      "device": "rd-fixture-1",
+      "role": "two-view primary world"
+    },
+    {
+      "symbolic_id": "world-b",
+      "device": "rd-fixture-1",
+      "role": "same-device physical-page sharing control"
+    }
+  ],
+  "views": [
+    {
+      "symbolic_id": "view-a-orthographic",
+      "world": "world-a",
+      "resolution": [640, 640],
+      "camera": {
+        "projection": "orthographic",
+        "position": [0.0, 0.0, 0.0],
+        "forward": [0.0, 0.0, -1.0],
+        "up": [0.0, 1.0, 0.0],
+        "vertical_size": 8.0,
+        "near": 0.1,
+        "far": 100.0
+      },
+      "prototype_workspace_formula": "width * height * 1 byte",
+      "prototype_workspace_bytes": 409600
+    },
+    {
+      "symbolic_id": "view-b-perspective",
+      "world": "world-a",
+      "resolution": [1280, 720],
+      "camera": {
+        "projection": "perspective",
+        "position": [3.0, 2.0, 4.0],
+        "target": [0.0, 0.0, -5.0],
+        "up": [0.0, 1.0, 0.0],
+        "vertical_fov_degrees": 65.0,
+        "near": 0.1,
+        "far": 100.0
+      },
+      "prototype_workspace_formula": "width * height * 1 byte",
+      "prototype_workspace_bytes": 921600
+    }
+  ],
+  "pages": {
+    "page_a": {
+      "unaligned_bytes": 12228480,
+      "aligned_bytes": 12228608,
+      "alignment_waste_bytes": 128
+    },
+    "page_b": {
+      "unaligned_bytes": 3840,
+      "aligned_bytes": 3840,
+      "alignment_waste_bytes": 0
+    }
+  },
+  "expected_trace": [
+    {
+      "stage": "empty",
+      "device_domains": 0,
+      "worlds": 0,
+      "views": 0,
+      "active_pages": 0,
+      "pending_retirement_pages": 0,
+      "active_physical_bytes": 0,
+      "pending_retirement_bytes": 0,
+      "committed_device_bytes": 0,
+      "world_a_page_references": 0,
+      "world_a_referenced_bytes": 0,
+      "world_b_page_references": 0,
+      "world_b_referenced_bytes": 0,
+      "view_a_page_references": 0,
+      "view_a_workspace_bytes": 0,
+      "view_b_page_references": 0,
+      "view_b_workspace_bytes": 0,
+      "total_view_workspace_bytes": 0
+    },
+    {
+      "stage": "register_topology",
+      "device_domains": 1,
+      "worlds": 2,
+      "views": 2,
+      "active_pages": 0,
+      "pending_retirement_pages": 0,
+      "active_physical_bytes": 0,
+      "pending_retirement_bytes": 0,
+      "committed_device_bytes": 0,
+      "world_a_page_references": 0,
+      "world_a_referenced_bytes": 0,
+      "world_b_page_references": 0,
+      "world_b_referenced_bytes": 0,
+      "view_a_page_references": 0,
+      "view_a_workspace_bytes": 409600,
+      "view_b_page_references": 0,
+      "view_b_workspace_bytes": 921600,
+      "total_view_workspace_bytes": 1331200
+    },
+    {
+      "stage": "share_page_a",
+      "device_domains": 1,
+      "worlds": 2,
+      "views": 2,
+      "active_pages": 1,
+      "pending_retirement_pages": 0,
+      "active_physical_bytes": 12228608,
+      "pending_retirement_bytes": 0,
+      "committed_device_bytes": 12228608,
+      "world_a_page_references": 1,
+      "world_a_referenced_bytes": 12228608,
+      "world_b_page_references": 1,
+      "world_b_referenced_bytes": 12228608,
+      "view_a_page_references": 1,
+      "view_a_workspace_bytes": 409600,
+      "view_b_page_references": 1,
+      "view_b_workspace_bytes": 921600,
+      "total_view_workspace_bytes": 1331200
+    },
+    {
+      "stage": "add_page_b_to_world_a_views",
+      "device_domains": 1,
+      "worlds": 2,
+      "views": 2,
+      "active_pages": 2,
+      "pending_retirement_pages": 0,
+      "active_physical_bytes": 12232448,
+      "pending_retirement_bytes": 0,
+      "committed_device_bytes": 12232448,
+      "world_a_page_references": 2,
+      "world_a_referenced_bytes": 12232448,
+      "world_b_page_references": 1,
+      "world_b_referenced_bytes": 12228608,
+      "view_a_page_references": 2,
+      "view_a_workspace_bytes": 409600,
+      "view_b_page_references": 2,
+      "view_b_workspace_bytes": 921600,
+      "total_view_workspace_bytes": 1331200
+    },
+    {
+      "stage": "remove_page_b_from_view_a",
+      "device_domains": 1,
+      "worlds": 2,
+      "views": 2,
+      "active_pages": 2,
+      "pending_retirement_pages": 0,
+      "active_physical_bytes": 12232448,
+      "pending_retirement_bytes": 0,
+      "committed_device_bytes": 12232448,
+      "world_a_page_references": 2,
+      "world_a_referenced_bytes": 12232448,
+      "world_b_page_references": 1,
+      "world_b_referenced_bytes": 12228608,
+      "view_a_page_references": 1,
+      "view_a_workspace_bytes": 409600,
+      "view_b_page_references": 2,
+      "view_b_workspace_bytes": 921600,
+      "total_view_workspace_bytes": 1331200
+    },
+    {
+      "stage": "retire_page_b_after_final_owner",
+      "device_domains": 1,
+      "worlds": 2,
+      "views": 2,
+      "active_pages": 1,
+      "pending_retirement_pages": 1,
+      "active_physical_bytes": 12228608,
+      "pending_retirement_bytes": 3840,
+      "committed_device_bytes": 12232448,
+      "world_a_page_references": 1,
+      "world_a_referenced_bytes": 12228608,
+      "world_b_page_references": 1,
+      "world_b_referenced_bytes": 12228608,
+      "view_a_page_references": 1,
+      "view_a_workspace_bytes": 409600,
+      "view_b_page_references": 1,
+      "view_b_workspace_bytes": 921600,
+      "total_view_workspace_bytes": 1331200
+    },
+    {
+      "stage": "release_world_a_views_and_references",
+      "device_domains": 1,
+      "worlds": 2,
+      "views": 0,
+      "active_pages": 1,
+      "pending_retirement_pages": 1,
+      "active_physical_bytes": 12228608,
+      "pending_retirement_bytes": 3840,
+      "committed_device_bytes": 12232448,
+      "world_a_page_references": 0,
+      "world_a_referenced_bytes": 0,
+      "world_b_page_references": 1,
+      "world_b_referenced_bytes": 12228608,
+      "view_a_page_references": 0,
+      "view_a_workspace_bytes": 0,
+      "view_b_page_references": 0,
+      "view_b_workspace_bytes": 0,
+      "total_view_workspace_bytes": 0
+    },
+    {
+      "stage": "complete_page_b_retirement",
+      "device_domains": 1,
+      "worlds": 2,
+      "views": 0,
+      "active_pages": 1,
+      "pending_retirement_pages": 0,
+      "active_physical_bytes": 12228608,
+      "pending_retirement_bytes": 0,
+      "committed_device_bytes": 12228608,
+      "world_a_page_references": 0,
+      "world_a_referenced_bytes": 0,
+      "world_b_page_references": 1,
+      "world_b_referenced_bytes": 12228608,
+      "view_a_page_references": 0,
+      "view_a_workspace_bytes": 0,
+      "view_b_page_references": 0,
+      "view_b_workspace_bytes": 0,
+      "total_view_workspace_bytes": 0
+    },
+    {
+      "stage": "release_world_b_and_retire_page_a",
+      "device_domains": 1,
+      "worlds": 0,
+      "views": 0,
+      "active_pages": 0,
+      "pending_retirement_pages": 1,
+      "active_physical_bytes": 0,
+      "pending_retirement_bytes": 12228608,
+      "committed_device_bytes": 12228608,
+      "world_a_page_references": 0,
+      "world_a_referenced_bytes": 0,
+      "world_b_page_references": 0,
+      "world_b_referenced_bytes": 0,
+      "view_a_page_references": 0,
+      "view_a_workspace_bytes": 0,
+      "view_b_page_references": 0,
+      "view_b_workspace_bytes": 0,
+      "total_view_workspace_bytes": 0
+    },
+    {
+      "stage": "complete_device_teardown",
+      "device_domains": 0,
+      "worlds": 0,
+      "views": 0,
+      "active_pages": 0,
+      "pending_retirement_pages": 0,
+      "active_physical_bytes": 0,
+      "pending_retirement_bytes": 0,
+      "committed_device_bytes": 0,
+      "world_a_page_references": 0,
+      "world_a_referenced_bytes": 0,
+      "world_b_page_references": 0,
+      "world_b_referenced_bytes": 0,
+      "view_a_page_references": 0,
+      "view_a_workspace_bytes": 0,
+      "view_b_page_references": 0,
+      "view_b_workspace_bytes": 0,
+      "total_view_workspace_bytes": 0
+    }
+  ],
+  "invariants": {
+    "one_device_domain": true,
+    "worlds_share_one_rendering_device": true,
+    "page_a_physical_bytes_committed_once": true,
+    "world_referenced_bytes_are_logical_quota_not_physical_duplication": true,
+    "view_workspaces_are_distinct": true,
+    "view_workspaces_do_not_own_resident_page_bytes": true,
+    "pending_retirement_bytes_remain_committed": true,
+    "world_b_keeps_page_a_alive_after_world_a_release": true,
+    "final_counters_zero": true,
+    "prototype_workspace_formula_is_not_production_renderer_abi": true
+  }
+}

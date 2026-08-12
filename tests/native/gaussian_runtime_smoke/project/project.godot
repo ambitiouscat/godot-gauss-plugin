@@ -1,0 +1,14 @@
+[application]
+
+config/name="GDSpatial Gaussian Runtime Smoke"
+run/main_scene="res://probe.tscn"
+
+[display]
+
+window/size/viewport_width=64
+window/size/viewport_height=64
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="forward_plus"

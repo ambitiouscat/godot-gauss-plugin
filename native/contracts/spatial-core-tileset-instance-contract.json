@@ -1,0 +1,32 @@
+{
+  "schema_version": "gdspatial-spatial-tileset-instance-contract-v1",
+  "contract_id": "gdspatial.core.spatial_tileset_instance.internal.v1",
+  "status": "technical_preview_internal_contract",
+  "public_classdb_api": false,
+  "load_entry": "explicit_request_load_only",
+  "accepted_root_schemes": [
+    "res",
+    "https"
+  ],
+  "injected_process_services": [
+    "async_system",
+    "asset_accessor",
+    "credit_system",
+    "credit_bridge"
+  ],
+  "cardinality": {
+    "cesium_tileset_per_instance": 1,
+    "composite_prepare_owner_per_instance": 1
+  },
+  "authority": {
+    "process_services_owned_by_instance": false,
+    "refinement_algorithm_owned_by_core": false,
+    "decoded_tile_lru_owned_by_core": false,
+    "cesium_async_destruction_precedes_owner_release": true
+  },
+  "feature_policy": {
+    "missing_feature": "fail_closed",
+    "raster_overlays": "deferred"
+  },
+  "test_target": "gdspatial_tileset_instance_test"
+}

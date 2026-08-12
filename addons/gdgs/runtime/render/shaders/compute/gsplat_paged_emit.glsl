@@ -49,6 +49,22 @@ layout(std430, set = 0, binding = 3) restrict buffer TelemetryBuffer {
 	uint grid_x;
 	uint grid_y;
 	uint first_dropped_splat;
+	uint group_layout_version;
+	uint group_submission_serial;
+	uint group_view_generation;
+	uint group_expected_batches;
+	uint group_count_completed;
+	uint group_full_completed;
+	uint group_decision;
+	uint group_flags;
+	uint group_requested_low;
+	uint group_requested_high;
+	uint group_admitted_low;
+	uint group_admitted_high;
+	uint group_emitted_low;
+	uint group_emitted_high;
+	uint group_rejected_low;
+	uint group_rejected_high;
 } telemetry;
 
 layout(std140, set = 0, binding = 4) restrict uniform Uniforms {
@@ -62,6 +78,16 @@ layout(std140, set = 0, binding = 4) restrict uniform Uniforms {
 void main() {
 	uint id = gl_GlobalInvocationID.x;
 	if (id >= uint(point_count)) return;
+	if (
+		telemetry.group_decision != 1u ||
+		telemetry.group_flags != 0u ||
+		(
+			telemetry.group_count_completed !=
+				telemetry.group_expected_batches &&
+			telemetry.group_count_completed !=
+				telemetry.group_full_completed + 1u
+		)
+	) return;
 	ProjectionRange range_data = projection_ranges[id];
 	if ((range_data.status & RANGE_ADMITTED) == 0u || range_data.requested == 0u) return;
 

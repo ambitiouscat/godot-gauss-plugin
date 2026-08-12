@@ -1,0 +1,40 @@
+{
+  "schema_version": "gdspatial-spatial-credit-aggregation-contract-v1",
+  "contract_id": "gdspatial.core.credit_aggregation.internal.v1",
+  "status": "technical_preview_internal_contract",
+  "public_classdb_api": false,
+  "scope": "process",
+  "mutation_thread": "godot_main_thread",
+  "identity": {
+    "field": "exact_utf8_attribution_markup",
+    "show_on_screen_merge": "logical_or",
+    "markup_execution_allowed": false
+  },
+  "limits": {
+    "max_markup_bytes": 65536,
+    "max_credits_per_owner": 1024,
+    "max_registered_owners": 65536,
+    "max_total_owner_credit_references": 262144,
+    "max_pending_events": 262144
+  },
+  "lifecycle": {
+    "owner_kind": "tileset",
+    "replace_owner_set_atomic": true,
+    "shared_credit_survives_until_final_owner_removal": true,
+    "events": [
+      "added",
+      "updated",
+      "removed"
+    ],
+    "shutdown_order": "tileset_sources_before_process_aggregator"
+  },
+  "cesium_bridge": {
+    "credit_system_instances_per_process": 1,
+    "source_binding": "explicit_tileset_owner_to_CreditSource",
+    "snapshot_filtering": "None",
+    "upstream_reference_mutation": false,
+    "unbound_active_credits_exposed_in_telemetry": true
+  },
+  "test_target": "gdspatial_credit_aggregator_test",
+  "cesium_bridge_test_target": "gdspatial_cesium_credit_bridge_test"
+}

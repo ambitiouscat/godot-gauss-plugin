@@ -1,0 +1,62 @@
+{
+  "schema_version": "gdspatial-spatial-readiness-contract-v1",
+  "contract_id": "gdspatial.spatial_core.readiness.internal.v1",
+  "status": "technical_preview_internal_contract",
+  "public_classdb_api": false,
+  "tileset_states": [
+    "UNLOADED",
+    "LOADING_ROOT",
+    "STREAMING",
+    "STOPPING",
+    "FAILED"
+  ],
+  "explicit_load_required": true,
+  "implicit_load_triggers": [],
+  "selection_authority": "cesium_native_current_selected_set",
+  "refinement_modes": ["ADD", "REPLACE"],
+  "readiness_requirements": [
+    "exact_tileset_owner",
+    "current_tileset_generation",
+    "exact_adapter_owner",
+    "current_content_generation",
+    "upload_submitted",
+    "dg4_gpu_completion_proof",
+    "frame_boundary_publication"
+  ],
+  "gpu_completion_primitive": "rendering_device_fence_backed_completion",
+  "arbitrary_frame_delay_is_completion": false,
+  "replace_policy": "retain_nearest_usable_ancestor_until_all_current_selected_content_is_ready",
+  "add_policy": "retain_parent_and_publish_only_current_ready_children",
+  "logical_cancellation": "invalidate_publication_without_claiming_transport_abort",
+  "work_ledger": {
+    "id": "gdspatial.spatial_core.tileset_work_ledger.internal.v1",
+    "owns_threads": false,
+    "owns_payload_state": false,
+    "admission_lane": "worker",
+    "continuation_order": [
+      "worker",
+      "main",
+      "render",
+      "rendering_device_resource"
+    ],
+    "cancelled_render_work_may_allocate_device_resources": false,
+    "safe_release_requires_all_lanes_zero": true
+  },
+  "retirement_order": [
+    "invalidate_generation",
+    "drain_worker_ownership",
+    "drain_main_callbacks",
+    "drain_render_callbacks",
+    "retire_rendering_device_resources",
+    "release_tileset_owner"
+  ],
+  "events": [
+    "root_ready",
+    "first_content_ready",
+    "view_quiescent",
+    "streaming_stats_changed",
+    "failure"
+  ],
+  "test_target": "gdspatial_tileset_readiness_contract_test",
+  "work_drain_test_target": "gdspatial_tileset_work_drain_contract_test"
+}

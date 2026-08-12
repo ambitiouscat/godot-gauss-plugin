@@ -1,0 +1,95 @@
+{
+  "schema_version": "gdspatial-gaussian-attribute-view-contract-v1",
+  "contract_id": "gdspatial.gaussian.attribute_view.spike.v1",
+  "status": "experimental_spike_only",
+  "public_classdb_api": false,
+  "distributable_edition_linkage": false,
+  "schema_version_value": 1,
+  "layout_version_value": 1,
+  "limits": {
+    "max_point_count": 100000000,
+    "max_identity_bytes": 1024,
+    "max_buffer_count": 64,
+    "max_attribute_count": 7,
+    "max_alignment_bytes": 4096,
+    "max_sh_degree": 3
+  },
+  "immutability": {
+    "construction": "validated_factory_only",
+    "view_copyable": false,
+    "view_movable": false,
+    "storage": "shared_ptr<const GaussianAttributeStorage>",
+    "published_bytes": "const_span_only",
+    "owner_expiry_before_build": "owner_expired"
+  },
+  "metadata": [
+    "schema_version",
+    "layout_version",
+    "source_identity",
+    "point_count",
+    "aabb_min",
+    "aabb_max",
+    "coordinate_space",
+    "resolved_content_to_world",
+    "transform_contract_id",
+    "shape_encoding",
+    "sh_degree",
+    "sh_representation"
+  ],
+  "span_fields": [
+    "semantic",
+    "component_type",
+    "component_count",
+    "element_count",
+    "buffer_index",
+    "byte_offset",
+    "byte_length",
+    "byte_stride",
+    "byte_alignment"
+  ],
+  "component_types": ["float32"],
+  "required_semantics": {
+    "all": ["position", "opacity", "dc_color"],
+    "scale_rotation": ["scale", "rotation"],
+    "covariance": ["covariance"]
+  },
+  "semantic_components": {
+    "position": 3,
+    "scale": 3,
+    "rotation": 4,
+    "covariance": 6,
+    "opacity": 1,
+    "dc_color": 3,
+    "sh_coefficients": "3 * ((degree + 1)^2 - 1)"
+  },
+  "sh": {
+    "degree_zero": "no sh_coefficients span; representation none",
+    "higher_degree": "one required sh_coefficients span; representation rgb_interleaved or channel_major",
+    "dc_is_separate": true
+  },
+  "stable_errors": [
+    "accepted",
+    "invalid_schema_version",
+    "invalid_layout_version",
+    "invalid_source_identity",
+    "invalid_point_count",
+    "invalid_bounds",
+    "invalid_coordinate_space",
+    "invalid_transform",
+    "invalid_transform_contract",
+    "owner_expired",
+    "invalid_owner",
+    "too_many_attributes",
+    "duplicate_semantic",
+    "missing_required_attribute",
+    "invalid_shape_encoding",
+    "invalid_sh_declaration",
+    "invalid_component_type",
+    "invalid_attribute_shape",
+    "invalid_alignment",
+    "arithmetic_overflow",
+    "attribute_out_of_bounds"
+  ],
+  "test_library": "gdspatial_gaussian_attribute_view_spike",
+  "test_target": "gdspatial_gaussian_attribute_view_test"
+}

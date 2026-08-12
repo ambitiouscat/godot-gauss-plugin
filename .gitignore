@@ -1,9 +1,72 @@
 # Godot-generated project cache.
 .godot/
+.nomedia
+
+# Godot import and export state.
+.import/
+export.cfg
+export_credentials.cfg
+*.translation
 
 # Generated import and UID sidecars are not part of the addon source.
 *.import
 *.uid
+
+# Mono-generated state.
+.mono/
+data_*/
+mono_crash.*.json
+
+# Python test tooling.
+__pycache__/
+*.pyc
+
+# Local regression outputs.
+tests/.artifacts/
+
+# Private review history and machine-bound acceptance material are not part of
+# the public development repository.
+docs/handoffs/
+docs/reviews/
+docs/research/2026-07-26-dg5b-*.md
+docs/research/2026-07-27-dg5b-*.md
+openspec/
+native/contracts/*.candidate.json
+native/contracts/*.approval.json
+native/contracts/gaussian-successor-*.json
+native/dependencies/*approval.json
+native/dependencies/*.candidate.json
+native/dependencies/production-candidate-lock.json
+native/abi/dg2b-candidate-matrix.json
+packaging/edition_skeleton/manifests/
+packaging/edition_skeleton/package_shell.py
+packaging/edition_skeleton/validate_selection.py
+tests/native/edition_skeleton/validate_edition_manifests.ps1
+tests/native/edition_skeleton/validate_package_shells.ps1
+tests/native/edition_skeleton/run_spatial_core_rollback.ps1
+tests/native/edition_skeleton/audit_windows_edition_packages.ps1
+tests/native/edition_skeleton/audit_linux_edition_artifacts.py
+tests/native/edition_skeleton/validate_bootstrap_contract.ps1
+tests/native/edition_skeleton/validate_spatial_core_acceptance_report.ps1
+tests/native/edition_skeleton/generate_linux_dg2b_evidence.py
+tests/native/multitile_gaussian_renderer/validate_evidence_reproducibility.py
+tests/native/legacy_ldg_streaming/build_stress_evidence.ps1
+tests/native/current_view_progressive_gaussian_streaming/
+tests/native/environment_rebind_successor_acceptance_v2/
+tests/native/successor_baseline_runner_environment_v*/
+tests/native/successor_negative_baseline_matrix_v*/
+
+# Local or non-redistributable Gaussian datasets and media.
+samples/
+gauss-test/
+
+# Local agent/session state and generated investigation artifacts.
+.agents/cache/
+.codex/
+.learnings/
+.workspace-session-skill/
+.tmp/
+HANDOFF-BUILD-EXPERIENCE.md
 
 # These two icon import descriptors are intentionally distributed upstream.
 !addons/gdgs/editor/icons/gaussian_resource.svg.import

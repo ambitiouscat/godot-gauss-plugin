@@ -1,0 +1,29 @@
+{
+  "asset": {
+    "version": "1.1"
+  },
+  "schema": {
+    "id": "profile-fixture-schema",
+    "classes": {
+      "building": {
+        "properties": {
+          "height": {
+            "type": "SCALAR",
+            "componentType": "FLOAT32"
+          }
+        }
+      }
+    }
+  },
+  "geometricError": 100,
+  "root": {
+    "boundingVolume": {
+      "sphere": [0, 0, 0, 10]
+    },
+    "geometricError": 0,
+    "refine": "REPLACE",
+    "content": {
+      "uri": "metadata.glb"
+    }
+  }
+}

@@ -44,6 +44,44 @@ vec3 srgb_to_linear(vec3 color) {
     return mix(higher, lower, cutoff);
 }
 
+vec4 load_gaussian_color(ivec2 pixel) {
+    ivec2 source_size = imageSize(gsplat_tex);
+    vec2 source_position =
+        (vec2(pixel) + vec2(0.5)) * vec2(source_size) /
+        p.screen_size - vec2(0.5);
+    ivec2 lower = ivec2(floor(source_position));
+    vec2 fraction = fract(source_position);
+    ivec2 maximum = source_size - ivec2(1);
+    ivec2 p00 = clamp(lower, ivec2(0), maximum);
+    ivec2 p10 = clamp(lower + ivec2(1, 0), ivec2(0), maximum);
+    ivec2 p01 = clamp(lower + ivec2(0, 1), ivec2(0), maximum);
+    ivec2 p11 = clamp(lower + ivec2(1, 1), ivec2(0), maximum);
+    vec4 top = mix(
+        imageLoad(gsplat_tex, p00),
+        imageLoad(gsplat_tex, p10),
+        fraction.x
+    );
+    vec4 bottom = mix(
+        imageLoad(gsplat_tex, p01),
+        imageLoad(gsplat_tex, p11),
+        fraction.x
+    );
+    return mix(top, bottom, fraction.y);
+}
+
+float load_gaussian_depth(ivec2 pixel) {
+    ivec2 source_size = imageSize(gsplat_depth_tex);
+    vec2 source_position =
+        (vec2(pixel) + vec2(0.5)) * vec2(source_size) /
+        p.screen_size;
+    ivec2 source_pixel = clamp(
+        ivec2(floor(source_position)),
+        ivec2(0),
+        source_size - ivec2(1)
+    );
+    return imageLoad(gsplat_depth_tex, source_pixel).r;
+}
+
 float get_scene_view_depth(ivec2 pixel, out bool has_scene_depth) {
     float raw_depth = texelFetch(scene_depth_tex, pixel, 0).r;
     if (raw_depth <= 0.0) {
@@ -67,9 +105,9 @@ void main() {
     }
 
     vec4 scene_color = imageLoad(scene_tex, pixel);
-    vec4 gsplat_color = imageLoad(gsplat_tex, pixel);
+    vec4 gsplat_color = load_gaussian_color(pixel);
     float gsplat_alpha = gsplat_color.a;
-    float gsplat_view_depth = imageLoad(gsplat_depth_tex, pixel).r;
+    float gsplat_view_depth = load_gaussian_depth(pixel);
     bool has_gsplat_depth = gsplat_view_depth < INVALID_DEPTH;
 
     bool has_scene_depth = false;

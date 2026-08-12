@@ -1,0 +1,11 @@
+[configuration]
+entry_symbol = "gdspatial_library_init"
+compatibility_minimum = "4.7"
+reloadable = false
+
+[libraries]
+windows.debug.x86_64 = "res://bin/gdspatial_complete.windows.editor.x86_64.dll"
+windows.release.x86_64 = "res://bin/gdspatial_complete.windows.editor.x86_64.dll"
+linux.editor.x86_64 = "res://bin/gdspatial_complete.linux.editor.x86_64.so"
+linux.debug.x86_64 = "res://bin/gdspatial_complete.linux.debug.x86_64.so"
+linux.release.x86_64 = "res://bin/gdspatial_complete.linux.release.x86_64.so"

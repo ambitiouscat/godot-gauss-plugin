@@ -1,0 +1,50 @@
+{
+  "schema_version": "gdspatial-spatial-core-feature-lifecycle-policy-v1",
+  "policy_id": "gdspatial.core.feature_lifecycle_conformance.internal.v1",
+  "status": "frozen_technical_policy",
+  "tasks": ["2.2", "2.4", "2.5"],
+  "public_classdb_api": false,
+  "production_registration": false,
+  "production_feature_payload_support_claimed": false,
+  "adapter_interface": {
+    "id": "gdspatial.core.feature_prepare_adapter.internal.v1",
+    "default_registration": false,
+    "context_authorities": ["SpatialTilesetWorkLedger", "SpatialReadinessOverlay", "CesiumSelectedSetAdapter", "SpatialBudgetCoordinator"],
+    "feature_owned_state": ["decoded_payload", "rendering_device_resource", "completion_ingress", "retirement_acknowledgement"]
+  },
+  "real_owner_path": ["SpatialProcessServices", "SpatialTilesetInstance", "Cesium3DTilesSelection::Tileset", "SpatialCompositePrepareRendererResources", "renderer_neutral_feature_adapter"],
+  "real_queue_path": ["prepareInLoadThread", "prepareInMainThread", "RenderingServer::call_on_render_thread", "RenderingDevice::storage_buffer_create", "RenderingDevice::buffer_get_data_async", "SpatialCompositePrepareRendererResources::free", "RenderingDevice::free_rid"],
+  "selection_and_readiness": {
+    "authority": "Cesium3DTilesSelection::Tileset::updateViewGroupOffline",
+    "structural_non_render_tiles_filtered": true,
+    "preselection_content_admission": true,
+    "gpu_completion_before_selection_publishable": false,
+    "replace_ancestor_retained_until_all_selected_children_ready": true,
+    "add_parent_retained_when_child_publishes": true,
+    "frame_boundary_commit_required": true
+  },
+  "budget_categories": ["physical_gpu", "staging_upload", "decoded_cpu", "transition"],
+  "required_runtime_counts": {
+    "real_spatial_tileset_instances": 3,
+    "add_selected_content": 2,
+    "replace_parent_then_children": 3,
+    "accepted_completions": 5,
+    "logical_cancellations": 1,
+    "suppressed_callbacks": 1,
+    "minimum_composite_load_main_free_calls": 6
+  },
+  "required_final_zero": ["active_workers", "active_work", "pending_completion_callbacks", "budget_tickets", "live_renderer_resources", "pending_render_retirements", "cesium_tilesets", "composite_owners"],
+  "acceptance_effect": {
+    "task_2_2_may_close": true,
+    "task_2_4_may_close": true,
+    "task_2_5_may_close": true,
+    "production_gaussian_mesh_binding_deferred": true,
+    "public_classdb_abi_frozen": false,
+    "downstream_feature_adapters_authorized": false,
+    "core_exit_criteria_passed": false
+  },
+  "target": "gdspatial_feature_lifecycle_conformance_smoke",
+  "runner": "tests/native/edition_skeleton/run_spatial_core_feature_lifecycle_conformance.ps1",
+  "validator": "tests/native/edition_skeleton/validate_spatial_core_feature_lifecycle_conformance.ps1",
+  "validation_basis": "static_contract_and_explicit_opt_in_runtime_smoke"
+}

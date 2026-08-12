@@ -1,0 +1,80 @@
+{
+  "schema_version": "gdspatial-provisional-scene-binding-contract-v1",
+  "contract_id": "gdspatial.core.edition_skeleton_scene_binding.internal.v1",
+  "status": "technical_preview_validation_shell",
+  "change_id": "add-spatial-streaming-core",
+  "provisional_class_name": "EditionSkeletonSceneBindingProbe",
+  "public_classdb_api": false,
+  "final_classdb_names_frozen": false,
+  "automatic_binding": false,
+  "parent_inference": false,
+  "explicit_properties": [
+    "camera_path",
+    "georeference_path",
+    "origin_wgs84",
+    "workspace_bytes"
+  ],
+  "explicit_methods": [
+    "request_bind",
+    "update_binding",
+    "rebase_origin",
+    "request_unbind",
+    "get_binding_snapshot"
+  ],
+  "binding_identity": {
+    "rendering_device": "RenderingDevice ObjectID",
+    "world": "World3D ObjectID plus valid scenario and space RIDs",
+    "view": "explicit Camera3D ObjectID plus Viewport ObjectID",
+    "georeference": "explicit georeference_path Node3D ObjectID"
+  },
+  "owned_internal_objects": [
+    "one SpatialViewContext",
+    "one SpatialGeoreference"
+  ],
+  "shared_internal_objects": [
+    "one process SpatialProcessServices",
+    "one RenderingDevice budget domain",
+    "one World3D runtime registration"
+  ],
+  "io_policy": {
+    "construction_performs_io": false,
+    "binding_performs_content_io": false,
+    "source_node_available": false
+  },
+  "lifecycle": {
+    "bind_entry": "explicit request_bind",
+    "update_entry": "explicit update_binding",
+    "origin_rebase_entry": "explicit rebase_origin",
+    "unbind_entry": "explicit request_unbind or SceneTree exit",
+    "reverse_teardown": [
+      "SpatialViewContext workspace drain",
+      "SpatialGeoreference shutdown",
+      "view registration removal",
+      "world runtime removal",
+      "RenderingDevice domain removal"
+    ]
+  },
+  "windows_validation": {
+    "runner": "tests/native/edition_skeleton/run_windows_edition_matrix.ps1",
+    "required_rows": 9,
+    "required_editions": 3,
+    "required_processes": 27,
+    "requires_real_rendering_device": true,
+    "requires_real_world3d": true,
+    "requires_explicit_camera_and_viewport": true,
+    "requires_origin_rebase_event": true,
+    "requires_exact_zero_after_unbind": true
+  },
+  "task_effect": {
+    "task_2_1": "advanced_but_open_until_abi_approved_tileset_node_binding",
+    "task_6_1": "advanced_but_open_until_abi_approved_spatial_georeference3d",
+    "task_1_4": "open_pending_public_abi_contract",
+    "task_1_1": "closed_by_dg2b"
+  },
+  "forbidden_claims": [
+    "final public Spatial ClassDB API",
+    "public local or remote source node",
+    "downstream feature adapter authorization",
+    "commercial readiness"
+  ]
+}

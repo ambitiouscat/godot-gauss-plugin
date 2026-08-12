@@ -1,0 +1,16 @@
+{
+  "asset": {
+    "version": "1.1"
+  },
+  "geometricError": 50,
+  "root": {
+    "boundingVolume": {
+      "sphere": [0, 0, 0, 5]
+    },
+    "geometricError": 5,
+    "refine": "REPLACE",
+    "content": {
+      "uri": "../rejected-external-cycle-a.json"
+    }
+  }
+}

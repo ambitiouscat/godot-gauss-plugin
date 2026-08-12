@@ -1,0 +1,42 @@
+{
+  "schema_version": "gdspatial-spatial-georeference-contract-v1",
+  "contract_id": "gdspatial.core.georeference.internal.v1",
+  "status": "technical_preview_internal_contract",
+  "public_classdb_api": false,
+  "mutation_thread": "godot_main_thread",
+  "binding": {
+    "georeference_path_required": true,
+    "parent_inference": false,
+    "max_binding_path_bytes": 4096
+  },
+  "coordinates": {
+    "geodetic": "WGS84_longitude_latitude_ellipsoidal_height",
+    "ecef": "WGS84_Earth_centered_Earth_fixed",
+    "units": "meters",
+    "handedness": "right",
+    "godot_axes": "X=east,Y=up,Z=-north",
+    "matrix_order": "column_major",
+    "max_abs_ellipsoidal_height_m": 100000000,
+    "max_abs_local_origin_m": 1000000000
+  },
+  "composition": {
+    "order": "georeference_to_world * ecef_to_rebased_local * resolved_content_to_ecef",
+    "resolved_content_requires_one_tile_transform": true,
+    "duplicate_tile_content_rtc_or_georeference_application_rejected": true,
+    "feature_receives_geospatially_complete_world_transform": true
+  },
+  "anchors": {
+    "authoritative_frame": "ECEF",
+    "origin_rebase_mutates_authoritative_anchor": false,
+    "origin_rebase_event_required": true,
+    "visible_local_motion": "negative_rebase_delta"
+  },
+  "oracle": {
+    "implementation": "renderer_neutral_double_precision",
+    "independent_reference": "pinned_CesiumGeospatial_WGS84",
+    "ecef_error_m": 0.01,
+    "geodetic_roundtrip_error_m": 0.02
+  },
+  "test_target": "gdspatial_georeference_test",
+  "cesium_oracle_test_target": "gdspatial_georeference_cesium_oracle_test"
+}

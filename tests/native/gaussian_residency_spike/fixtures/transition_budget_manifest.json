@@ -1,0 +1,204 @@
+{
+  "schema_version": "gdspatial-gaussian-transition-budget-v1",
+  "accounting_model": {
+    "categories_are_mutually_exclusive_per_stage": true,
+    "configured_transition_reserve_is_a_ceiling_not_physical_bytes": true,
+    "required_device_peak_is_maximum_stage_required_peak": true,
+    "required_transition_reserve_is_maximum_stage_transition_delta": true,
+    "stage_maxima_may_occur_at_different_lifecycle_points": true
+  },
+  "measurements": {
+    "retained_page_a_aligned_bytes": 12228608,
+    "incoming_page_b_unaligned_bytes": 3840,
+    "incoming_page_b_aligned_bytes": 3840,
+    "incoming_page_b_alignment_waste_bytes": 0,
+    "upload_staging_peak_bytes": 3840,
+    "view_a_existing_workspace_bytes": 409600,
+    "view_b_existing_workspace_bytes": 921600,
+    "overlap_entries_per_view": 256,
+    "overlap_pair_bytes": 8,
+    "incremental_workspace_bytes_per_view": 2048,
+    "incremental_workspace_total_bytes": 4096,
+    "transition_metadata_record_bytes": 32
+  },
+  "stages": [
+    {
+      "name": "baseline",
+      "entries": [
+        {
+          "identity": "page-a.allocation",
+          "category": "retained_active_pages",
+          "bytes": 12228608
+        },
+        {
+          "identity": "view-a.workspace",
+          "category": "existing_per_view_workspace",
+          "bytes": 409600
+        },
+        {
+          "identity": "view-b.workspace",
+          "category": "existing_per_view_workspace",
+          "bytes": 921600
+        }
+      ],
+      "retained_active_pages": 12228608,
+      "other_non_transition_resident_pages": 0,
+      "existing_per_view_workspace": 1331200,
+      "incoming_replacement_pages": 0,
+      "upload_staging_peak": 0,
+      "pending_retirement_bytes": 0,
+      "incremental_per_view_transition_workspace": 0,
+      "transition_alignment_and_metadata": 0,
+      "steady_committed": 13559808,
+      "transition_delta": 0,
+      "required_peak": 13559808,
+      "world_bytes": 12228608,
+      "view_bytes": 1331200
+    },
+    {
+      "name": "pre_switch",
+      "entries": [
+        {
+          "identity": "page-a.allocation",
+          "category": "retained_active_pages",
+          "bytes": 12228608
+        },
+        {
+          "identity": "view-a.workspace",
+          "category": "existing_per_view_workspace",
+          "bytes": 409600
+        },
+        {
+          "identity": "view-b.workspace",
+          "category": "existing_per_view_workspace",
+          "bytes": 921600
+        },
+        {
+          "identity": "page-b.payload",
+          "category": "incoming_replacement_pages",
+          "bytes": 3840
+        },
+        {
+          "identity": "page-b.upload-staging",
+          "category": "upload_staging_peak",
+          "bytes": 3840
+        },
+        {
+          "identity": "view-a.transition-overlap-pairs",
+          "category": "incremental_per_view_transition_workspace",
+          "bytes": 2048
+        },
+        {
+          "identity": "view-b.transition-overlap-pairs",
+          "category": "incremental_per_view_transition_workspace",
+          "bytes": 2048
+        },
+        {
+          "identity": "page-b.metadata",
+          "category": "transition_alignment_and_metadata",
+          "bytes": 32
+        }
+      ],
+      "retained_active_pages": 12228608,
+      "other_non_transition_resident_pages": 0,
+      "existing_per_view_workspace": 1331200,
+      "incoming_replacement_pages": 3840,
+      "upload_staging_peak": 3840,
+      "pending_retirement_bytes": 0,
+      "incremental_per_view_transition_workspace": 4096,
+      "transition_alignment_and_metadata": 32,
+      "steady_committed": 13559808,
+      "transition_delta": 11808,
+      "required_peak": 13571616,
+      "world_bytes": 12236320,
+      "view_bytes": 1335296
+    },
+    {
+      "name": "post_switch",
+      "entries": [
+        {
+          "identity": "page-b.allocation",
+          "category": "retained_active_pages",
+          "bytes": 3840
+        },
+        {
+          "identity": "view-a.workspace",
+          "category": "existing_per_view_workspace",
+          "bytes": 409600
+        },
+        {
+          "identity": "view-b.workspace",
+          "category": "existing_per_view_workspace",
+          "bytes": 921600
+        },
+        {
+          "identity": "page-a.allocation.retirement",
+          "category": "pending_retirement_bytes",
+          "bytes": 12228608
+        }
+      ],
+      "retained_active_pages": 3840,
+      "other_non_transition_resident_pages": 0,
+      "existing_per_view_workspace": 1331200,
+      "incoming_replacement_pages": 0,
+      "upload_staging_peak": 0,
+      "pending_retirement_bytes": 12228608,
+      "incremental_per_view_transition_workspace": 0,
+      "transition_alignment_and_metadata": 0,
+      "steady_committed": 1335040,
+      "transition_delta": 12228608,
+      "required_peak": 13563648,
+      "world_bytes": 12232448,
+      "view_bytes": 1331200
+    },
+    {
+      "name": "settled",
+      "entries": [
+        {
+          "identity": "page-b.allocation",
+          "category": "retained_active_pages",
+          "bytes": 3840
+        },
+        {
+          "identity": "view-a.workspace",
+          "category": "existing_per_view_workspace",
+          "bytes": 409600
+        },
+        {
+          "identity": "view-b.workspace",
+          "category": "existing_per_view_workspace",
+          "bytes": 921600
+        }
+      ],
+      "retained_active_pages": 3840,
+      "other_non_transition_resident_pages": 0,
+      "existing_per_view_workspace": 1331200,
+      "incoming_replacement_pages": 0,
+      "upload_staging_peak": 0,
+      "pending_retirement_bytes": 0,
+      "incremental_per_view_transition_workspace": 0,
+      "transition_alignment_and_metadata": 0,
+      "steady_committed": 1335040,
+      "transition_delta": 0,
+      "required_peak": 1335040,
+      "world_bytes": 3840,
+      "view_bytes": 1331200
+    }
+  ],
+  "admission_boundaries": {
+    "required_device_peak_bytes": 13571616,
+    "required_transition_reserve_bytes": 12228608,
+    "exact_limits_result": "ACCEPTED",
+    "total_budget_minus_one_bytes": 13571615,
+    "total_budget_minus_one_result": "BUDGET_EXCEEDED",
+    "transition_reserve_minus_one_bytes": 12228607,
+    "transition_reserve_minus_one_result": "BUDGET_EXCEEDED"
+  },
+  "required_lifecycle": [
+    "A remains active and published while B is admitted but not render-ready",
+    "B is published only at the frame-boundary switch",
+    "A leaves retained_active_pages before entering pending_retirement_bytes",
+    "A pending-retirement bytes remain charged until completion",
+    "all live reserved, committed, pending-retirement, device, world, and view counters close to zero"
+  ]
+}

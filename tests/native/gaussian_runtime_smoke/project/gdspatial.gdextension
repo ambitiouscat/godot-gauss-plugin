@@ -1,0 +1,10 @@
+[configuration]
+
+entry_symbol = "gdspatial_library_init"
+compatibility_minimum = "4.3"
+reloadable = false
+
+[libraries]
+
+windows.release.x86_64 = "res://gdspatial_complete.dll"
+windows.debug.x86_64 = "res://gdspatial_complete.dll"

@@ -1,6 +1,6 @@
 # Godot Gauss Plugin
 
-面向 Godot 4 的 Gaussian Splatting（3DGS）插件。当前仓库只保留可直接安装的 `addons/gdgs`，不包含开发仓库中的测试、样例资产、原生构建环境和内部评审材料。
+面向 Godot 4 的 Gaussian Splatting（3DGS）插件。本仓库同时维护可直接安装的 `addons/gdgs` 和可公开的完整产品开发源码，包括原生模块、产品测试、公开技术契约、设计文档及打包工具。GitHub 仓库用于后续开发；Asset Library 归档只导出插件及必须随附的许可证文件。
 
 > 当前状态：**Preview**
 >
@@ -45,7 +45,20 @@
 - 随包提供的 Cesium Native / Spatial Core GDExtension。
 - KHR Gaussian Splatting、SPZ、移动端或 Compatibility 渲染后端。
 
-这些能力仍在主开发工程中按独立门禁推进，不应把本 Preview 当作最终商用 Edition。
+这些能力仍在本仓库的开发源码中按独立门禁推进，不应把本 Preview 当作最终商用 Edition。
+
+## 仓库结构
+
+- `addons/gdgs`：可直接安装和发布的 GDScript 插件。
+- `native`：原生模块源码、依赖清单和公开技术契约；仓库不提交编译后的 DLL。
+- `tests`：离线单元测试、Godot 回归工程和受控运行脚本。
+- `docs`：公开架构、兼容性、研究与迁移说明。
+- `packaging`、`tools`：打包配置与开发辅助工具。
+- `project.godot`：开发回归工程入口，不是最终用户项目模板。
+
+演示用 Gaussian 数据集和展示媒体不属于源码，也不随仓库分发。运行示例或回归测试时，请使用权利来源明确的数据，并把本地输出保留在已忽略的 `tests/.artifacts` 中。
+
+旧工作树恢复、内容身份和 Git 历史边界见[开发源码迁移记录](docs/repository-import-2026-08-12.md)。内部会话、机器绑定 evidence、候选批准和 runner/matrix harness 不属于公开源码闭包。
 
 ## 环境要求
 

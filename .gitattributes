@@ -1,0 +1,9 @@
+# Normalize line endings for all files that Git considers text files.
+* text=auto eol=lf
+
+# Only include the addon and its required license notices in Asset Library archives.
+/**                     export-ignore
+/addons                 !export-ignore
+/addons/**              !export-ignore
+/LICENSE                !export-ignore
+/THIRD_PARTY_NOTICES.md !export-ignore

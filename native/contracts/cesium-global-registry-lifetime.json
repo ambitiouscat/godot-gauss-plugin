@@ -1,0 +1,16 @@
+{
+  "schema_version": "gdspatial-cesium-global-registry-lifetime-v1",
+  "cesium_native_commit": "004a56acdd0bd9c5c1f6142dc5c1264c639d5a83",
+  "header": {
+    "relative_path": "Cesium3DTilesContent/include/Cesium3DTilesContent/GltfConverters.h",
+    "bytes": 10410,
+    "sha256": "2f13611dfa065b54f1838b50fcf64bae7de2f00bb2e60820013917e66d88aa86"
+  },
+  "observed_registration_api": [
+    "registerMagic",
+    "registerFileExtension"
+  ],
+  "safe_unregister_available": false,
+  "required_policy": "process_lifetime_restart_only",
+  "validation_basis": "source_contract_and_runtime_tests"
+}

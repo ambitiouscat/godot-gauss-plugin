@@ -1,0 +1,91 @@
+{
+  "schema_version": "gdspatial-spatial-core-lifecycle-topology-contract-v1",
+  "contract_id": "gdspatial.core.lifecycle_topology.internal.v1",
+  "status": "technical_preview_internal_contract",
+  "change_id": "add-spatial-streaming-core",
+  "task": "2.6",
+  "public_classdb_api": false,
+  "production_registration": false,
+  "cycles": 100,
+  "topology_per_cycle": {
+    "rendering_devices": 1,
+    "worlds": 2,
+    "tilesets_per_world": 2,
+    "views_per_world": 2,
+    "total_tilesets": 4,
+    "total_views": 4
+  },
+  "real_runtime_components": [
+    "godot::RenderingDevice",
+    "godot::World3D",
+    "godot::WorkerThreadPool",
+    "SpatialProcessServices",
+    "SpatialTilesetInstance",
+    "Cesium3DTilesSelection::Tileset",
+    "SpatialViewContext",
+    "SpatialBudgetCoordinator",
+    "SpatialTilesetWorkLedger",
+    "GodotBufferCompletionIngress"
+  ],
+  "cycle_operations": [
+    "create",
+    "request_load",
+    "root_ready",
+    "pause_streaming",
+    "resume_streaming",
+    "logical_cancel",
+    "begin_shutdown",
+    "render_retire",
+    "destroy"
+  ],
+  "renderer_conformance_adapter": {
+    "kind": "test_only_renderer_neutral",
+    "production_feature_adapter": false,
+    "feature_payload_support_claimed": false,
+    "public_api_registered": false,
+    "jobs_per_cycle": 4,
+    "accepted_completions_per_cycle": 2,
+    "logical_cancellations_per_cycle": 2
+  },
+  "queue_path": [
+    "godot_worker_thread_pool",
+    "cesium_main_thread_continuation",
+    "godot_render_thread",
+    "rendering_device_resource",
+    "buffer_get_data_async_completion",
+    "render_thread_retirement"
+  ],
+  "tracked_budget_categories": [
+    "physical_gpu",
+    "staging_upload",
+    "decoded_cpu",
+    "transition",
+    "view_workspace",
+    "process_raw_inflight"
+  ],
+  "required_final_zero": [
+    "active_workers",
+    "pending_callbacks",
+    "live_tilesets",
+    "live_views",
+    "physical_gpu_bytes",
+    "staging_upload_bytes",
+    "decoded_cpu_bytes",
+    "transition_bytes",
+    "view_workspace_bytes",
+    "process_raw_inflight_bytes",
+    "active_budget_tickets",
+    "active_loads"
+  ],
+  "acceptance_boundary": {
+    "task_2_6_may_close": true,
+    "task_2_4_production_submission_binding_closed": false,
+    "task_2_5_production_composite_queue_binding_closed": false,
+    "downstream_feature_adapters_authorized": false,
+    "core_exit_criteria_passed": false
+  },
+  "target": "gdspatial_lifecycle_topology_smoke",
+  "runner": "tests/native/edition_skeleton/run_spatial_core_lifecycle_topology.ps1",
+  "validator": "tests/native/edition_skeleton/validate_spatial_core_lifecycle_topology.ps1",
+  "validation_basis": "static_contract_and_explicit_opt_in_runtime_smoke"
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "gdspatial-spatial-view-context-contract-v1",
+  "contract_id": "gdspatial.core.view_context.internal.v1",
+  "status": "technical_preview_internal_contract",
+  "public_classdb_api": false,
+  "mutation_thread": "godot_main_thread",
+  "registration": "explicit_camera_and_viewport",
+  "source_kinds": [
+    "runtime_camera",
+    "editor_camera"
+  ],
+  "absence_policy": {
+    "observable_state": "NO_VALID_VIEW",
+    "view_driven_requests": false,
+    "default_camera_fallback": false
+  },
+  "per_view_ownership": [
+    "camera_input",
+    "viewport_resolution",
+    "view_generation",
+    "frame_generation",
+    "selected_set",
+    "workspace_budget_tickets"
+  ],
+  "sharing": {
+    "resident_immutable_content": true,
+    "selected_sets": false,
+    "workspace": false
+  },
+  "authority": {
+    "cesium_selection_algorithm": false,
+    "readiness_publication": false,
+    "resident_content": false,
+    "rendering_device_allocations": false,
+    "scene_tree": false
+  },
+  "limits": {
+    "max_selected_content_per_view": 1048576
+  },
+  "test_target": "gdspatial_view_context_test"
+}

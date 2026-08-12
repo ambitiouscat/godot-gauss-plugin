@@ -119,7 +119,7 @@ func _sync_scene_resources(force_rebuild: bool) -> Dictionary:
 	var resident_page_point_count := 0
 	var resident_page_aabb := AABB()
 	var has_resident_page_aabb := false
-
+	
 	# Keep track of which resources we've already packed into the raw VRAM buffer
 	var unique_resources := {}
 
@@ -134,7 +134,7 @@ func _sync_scene_resources(force_rebuild: bool) -> Dictionary:
 
 		var gaussian: Resource = _get_node_gaussian(node)
 		var resource_start_index: int
-
+		
 		# Only upload the splat data if we haven't seen this resource yet
 		if not unique_resources.has(gaussian):
 			resource_start_index = merged_point_data.size() / (FLOATS_PER_SPLAT * BYTES_PER_FLOAT)
@@ -153,7 +153,7 @@ func _sync_scene_resources(force_rebuild: bool) -> Dictionary:
 
 		# Build the indirection array for this specific node (2 integers per point)
 		var node_instance_ids := PackedInt32Array()
-		node_instance_ids.resize(entry.point_count * 2)
+		node_instance_ids.resize(entry.point_count * 2) 
 		for i in range(entry.point_count):
 			node_instance_ids[i * 2] = next_instance_index          # x: Which transform matrix to use
 			node_instance_ids[i * 2 + 1] = resource_start_index + i # y: Which raw splat data to read
@@ -163,7 +163,7 @@ func _sync_scene_resources(force_rebuild: bool) -> Dictionary:
 
 		total_point_count += entry.point_count
 		next_instance_index += 1
-
+	
 	_node_entries = next_entries
 
 	var merged_instance_ids_byte := merged_instance_ids.to_byte_array()
@@ -288,7 +288,7 @@ func _get_node_transform(node: Node) -> Transform3D:
 	if node is Node3D:
 		return (node as Node3D).global_transform
 	return Transform3D.IDENTITY
-
+	
 func _get_node_visibility(node: Node) -> bool:
 	if node is Node3D:
 		return (node as Node3D).is_visible_in_tree()

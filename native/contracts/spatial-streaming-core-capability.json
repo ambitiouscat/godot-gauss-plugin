@@ -1,0 +1,334 @@
+{
+  "schema_version": "gdspatial-spatial-core-capability-v1",
+  "capability_id": "gdspatial.spatial_streaming_core.internal.v1",
+  "status": "technical_preview_internal_contract",
+  "entry_state": {
+    "windows_editor_release": "requires_revalidation_in_this_repository",
+    "dg2b": "public_source_imported",
+    "public_classdb_abi_frozen": true,
+    "http_implementation_allowed": true,
+    "linux_build": "required_rows_pass"
+  },
+  "public_classdb_abi": {
+    "id": "gdspatial-public-classdb-api-v1",
+    "status": "frozen_technical_policy",
+    "policy": "native/contracts/spatial-public-classdb-api-policy-v1.json",
+    "public_classdb_api": true,
+    "runtime_implementation": "requires_revalidation_in_this_repository",
+    "runtime_runner": "tests/native/edition_skeleton/run_spatial_public_classdb_smoke.ps1",
+    "validation_basis": "source_contract_and_explicit_opt_in_runtime_smoke",
+    "production_gaussian_mesh_feature_binding": false
+  },
+  "accessor_threat_model": {
+    "id": "spatial-core-accessor-threat-model-v1",
+    "status": "frozen_technical_policy",
+    "policy": "native/contracts/spatial-core-accessor-policy-v1.json"
+  },
+  "cache_identity_contract": {
+    "id": "gdspatial.spatial_core.cache_identity.internal.v1",
+    "status": "technical_preview_internal_contract",
+    "manifest": "native/contracts/spatial-core-cache-identity-contract.json",
+    "test_target": "gdspatial_cache_identity_contract_test"
+  },
+  "resource_limit_guard": {
+    "id": "gdspatial.core.decompression_guard.internal.v1",
+    "max_compressed_bytes": 536870912,
+    "max_decompressed_bytes": 2147483648,
+    "max_compression_ratio": 200,
+    "streaming_output_admission": true,
+    "test_target": "gdspatial_decompression_guard_test"
+  },
+  "budget_contract": {
+    "id": "gdspatial.spatial_core.budget.internal.v1",
+    "status": "technical_preview_internal_contract",
+    "manifest": "native/contracts/spatial-core-budget-contract.json",
+    "hierarchy": "process_request_raw,rendering_device_physical_gpu_staging,world_decoded_transition,view_workspace",
+    "cesium_tile_lifecycle_owner": "cesium_native",
+    "core_eviction": false,
+    "coordinator_test_target": "gdspatial_budget_coordinator_test",
+    "cesium_adapter_test_target": "gdspatial_cesium_budget_adapter_test",
+    "trace_schema": "gdspatial-budget-trace-v1"
+  },
+  "view_context_contract": {
+    "id": "gdspatial.core.view_context.internal.v1",
+    "status": "technical_preview_internal_contract",
+    "manifest": "native/contracts/spatial-core-view-context-contract.json",
+    "registration": "explicit_camera_and_viewport",
+    "sources": [
+      "runtime_camera",
+      "editor_camera"
+    ],
+    "no_view_state": "NO_VALID_VIEW",
+    "default_camera_fallback": false,
+    "selected_sets_shareable": false,
+    "workspaces_shareable": false,
+    "test_target": "gdspatial_view_context_test"
+  },
+  "georeference_contract": {
+    "id": "gdspatial.core.georeference.internal.v1",
+    "status": "technical_preview_internal_contract",
+    "manifest": "native/contracts/spatial-core-georeference-contract.json",
+    "binding": "explicit_georeference_path",
+    "parent_inference": false,
+    "frames": "WGS84_geodetic,ECEF,Godot_EastUpSouth",
+    "units": "meters",
+    "matrix_order": "column_major",
+    "composition": "georeference_to_world * ecef_to_rebased_local * resolved_content_to_ecef",
+    "authoritative_anchor_frame": "ECEF",
+    "origin_rebase_mutates_authoritative_anchor": false,
+    "test_target": "gdspatial_georeference_test",
+    "cesium_oracle_test_target": "gdspatial_georeference_cesium_oracle_test"
+  },
+  "provisional_scene_binding": {
+    "id": "gdspatial.core.edition_skeleton_scene_binding.internal.v1",
+    "status": "technical_preview_validation_shell",
+    "manifest": "native/contracts/spatial-core-provisional-scene-binding-contract.json",
+    "class_name": "EditionSkeletonSceneBindingProbe",
+    "public_classdb_api": false,
+    "final_classdb_names_frozen": false,
+    "automatic_binding": false,
+    "parent_inference": false,
+    "content_io": false,
+    "source_node_available": false,
+    "windows_runner": "tests/native/edition_skeleton/run_windows_edition_matrix.ps1"
+  },
+  "credit_aggregation_contract": {
+    "id": "gdspatial.core.credit_aggregation.internal.v1",
+    "status": "technical_preview_internal_contract",
+    "manifest": "native/contracts/spatial-core-credit-aggregation-contract.json",
+    "scope": "process",
+    "identity": "exact_utf8_attribution_markup",
+    "show_on_screen_merge": "logical_or",
+    "markup_execution_allowed": false,
+    "owner_kind": "tileset",
+    "shared_survival": "until_final_owner_removal",
+    "cesium_credit_systems_per_process": 1,
+    "upstream_reference_mutation": false,
+    "test_target": "gdspatial_credit_aggregator_test",
+    "cesium_bridge_test_target": "gdspatial_cesium_credit_bridge_test"
+  },
+  "telemetry_contract": {
+    "id": "gdspatial.core.telemetry.internal.v1",
+    "status": "technical_preview_internal_contract",
+    "manifest": "native/contracts/spatial-core-telemetry-contract.json",
+    "scope": "process",
+    "producer_threading": "concurrent_numeric_enum_only",
+    "payload_fields": "fixed_enums_and_uint64_only",
+    "arbitrary_text_allowed": false,
+    "secret_bearing_fields_allowed": false,
+    "composition": "ownership_registry,accessor_snapshots,budget_coordinators,registered_producers",
+    "duplicate_accounting_allowed": false,
+    "timing_unit": "nanoseconds",
+    "error_retention": "bounded_drop_oldest_with_counter",
+    "test_target": "gdspatial_telemetry_test"
+  },
+  "core_only_integration_contract": {
+    "id": "gdspatial.core.headless_integration.internal.v1",
+    "status": "technical_preview_internal_contract",
+    "manifest": "native/contracts/spatial-core-only-integration-contract.json",
+    "headless": true,
+    "linked_targets": "gdspatial_core",
+    "compiled_feature_targets": false,
+    "missing_feature_result": "MISSING_FEATURE",
+    "missing_feature_render_ready": false,
+    "completion_trigger": "explicit_test_trigger",
+    "stale_completion_result": "STALE_GENERATION",
+    "frame_boundary_required": true,
+    "test_target": "gdspatial_core_only_integration_test"
+  },
+  "rollback_contract": {
+    "id": "gdspatial.core.restart_only_rollback.internal.v1",
+    "status": "technical_preview_internal_contract",
+    "manifest": "native/contracts/spatial-core-rollback-contract.json",
+    "process_policy": "stop_replace_restart",
+    "replacement_unit": "whole_edition_addon_directory_and_native_artifact",
+    "in_process_native_replace_allowed": false,
+    "scene_or_cache_mutation_allowed": false,
+    "required_process_owners": "bootstrap:1,core:1,cesium:1",
+    "runner": "tests/native/edition_skeleton/run_spatial_core_rollback.ps1"
+  },
+  "registration": {
+    "target": "gdspatial_core",
+    "instances_per_edition_binary": 1,
+    "process_service_id": "gdspatial.core.process_services.internal.v1",
+    "core_only_test_target": "gdspatial_core_contract_test",
+    "required_graphs": [
+      "core_only_test",
+      "gaussian",
+      "3d_tiles",
+      "complete"
+    ]
+  },
+  "ownership_hierarchy": [
+    "process",
+    "rendering_device",
+    "world",
+    "tileset",
+    "view"
+  ],
+  "authority": {
+    "tile_selection_and_refinement": "cesium_native",
+    "scene_objects": "godot_main_thread",
+    "rendering_resources": "godot_render_thread",
+    "feature_payloads": "registered_feature_adapter"
+  },
+  "tileset_profile": {
+    "id": "core-tileset-profile-v1",
+    "asset_version": "1.1",
+    "status": "frozen_internal_contract",
+    "manifest": "native/contracts/core-tileset-profile-v1.json"
+  },
+  "tileset_profile_admission": {
+    "id": "gdspatial.core.tileset_profile_admission.internal.v1",
+    "status": "technical_preview_internal_contract",
+    "parser": "Cesium3DTilesReader::TilesetReader",
+    "performs_resource_access": false,
+    "test_target": "gdspatial_core_tileset_profile_admission_test"
+  },
+  "selection_trace": {
+    "id": "gdspatial.core.selection_trace.internal.v1",
+    "status": "technical_preview_internal_contract",
+    "manifest": "native/contracts/spatial-core-selection-trace-contract.json",
+    "selection_authority": "Cesium3DTilesSelection::Tileset::updateViewGroupOffline",
+    "transports": [
+      "res",
+      "https"
+    ],
+    "positive_traces": 6,
+    "deferred_rejections": 16,
+    "renderer_adapter": "test_only_renderer_neutral",
+    "production_registration": false,
+    "public_classdb_api": false,
+    "test_target": "gdspatial_selection_trace_smoke",
+    "validation_basis": "static_contract_and_explicit_opt_in_runtime_smoke"
+  },
+  "lifecycle_topology": {
+    "id": "gdspatial.core.lifecycle_topology.internal.v1",
+    "status": "technical_preview_internal_contract",
+    "manifest": "native/contracts/spatial-core-lifecycle-topology-contract.json",
+    "cycles": 100,
+    "worlds": 2,
+    "tilesets_per_world": 2,
+    "views_per_world": 2,
+    "renderer_adapter": "test_only_renderer_neutral",
+    "production_registration": false,
+    "public_classdb_api": false,
+    "test_target": "gdspatial_lifecycle_topology_smoke",
+    "validation_basis": "static_contract_and_explicit_opt_in_runtime_smoke"
+  },
+  "feature_lifecycle_conformance": {
+    "id": "gdspatial.core.feature_lifecycle_conformance.internal.v1",
+    "status": "technical_preview_internal_contract",
+    "manifest": "native/contracts/spatial-core-feature-lifecycle-conformance-contract.json",
+    "policy": "native/contracts/spatial-core-feature-lifecycle-policy-v1.json",
+    "tasks_closed": [
+      "2.2",
+      "2.4",
+      "2.5"
+    ],
+    "real_owner": "SpatialTilesetInstance_single_composite",
+    "selection_authority": "Cesium3DTilesSelection::Tileset::updateViewGroupOffline",
+    "renderer_adapter": "test_only_renderer_neutral",
+    "production_registration": false,
+    "production_gaussian_mesh_binding": "deferred_to_downstream_changes",
+    "public_classdb_api": false,
+    "test_target": "gdspatial_feature_lifecycle_conformance_smoke",
+    "validation_basis": "static_contract_and_explicit_opt_in_runtime_smoke"
+  },
+  "res_accessor": {
+    "id": "gdspatial.core.godot_res_asset_accessor.internal.v1",
+    "status": "technical_preview_internal_contract",
+    "scheme": "res",
+    "read_api": "godot::FileAccess virtual filesystem",
+    "os_path_fallback_allowed": false,
+    "test_target": "gdspatial_pck_accessor_smoke"
+  },
+  "https_accessor": {
+    "id": "gdspatial.core.godot_http_asset_accessor.internal.v1",
+    "status": "technical_preview_internal_contract",
+    "production_scheme": "https",
+    "development_scheme": "http_loopback_explicit_opt_in",
+    "backend": "libcurl via pinned Cesium Native dependency graph",
+    "production_origin_allowlist_required": true,
+    "tls_peer_verification_required": true,
+    "https_to_http_downgrade_allowed": false,
+    "private_loopback_link_local_denied_by_default": true,
+    "logical_cancel_must_block_publication": true,
+    "decode_cancel_owned_by_feature": true,
+    "raw_cache": {
+      "mode": "credential_partitioned_bounded_memory",
+      "max_bytes": 268435456,
+      "max_entries": 256,
+      "max_freshness_seconds": 300,
+      "identity_fields": [
+        "canonical_final_uri_redacted",
+        "method",
+        "representation",
+        "credential_partition",
+        "content_encoding",
+        "relevant_vary_values",
+        "etag"
+      ],
+      "same_partition_request_coalescing": true,
+      "sensitive_header_values_stored": false
+    },
+    "persistent_cache": "deferred",
+    "transport_abort_supported": false,
+    "test_target": "gdspatial_http_accessor_smoke"
+  },
+  "forbidden_internal_duplicates": [
+    "second_tile_selection_tree",
+    "second_decoded_tile_lru",
+    "per_world_duplicate_device_arena",
+    "implicit_default_camera",
+    "native_hot_reload"
+  ],
+  "current_batch_scope": [
+    "machine_readable_capability_identity",
+    "exactly_once_core_target_composition",
+    "internal_process_service_identity",
+    "core_only_contract_test",
+    "frozen_accessor_policy",
+    "pck_aware_res_accessor",
+    "bounded_https_accessor",
+    "credential_partitioned_http_raw_cache",
+    "layered_cache_identity_contract",
+    "bounded_decompression_guard",
+    "hierarchical_budget_coordination",
+    "production_process_services",
+    "godot_worker_thread_pool_adapter",
+    "rendering_device_world_runtime_binding",
+    "explicit_runtime_editor_view_contexts",
+    "explicit_wgs84_ecef_georeference_and_rebase",
+    "provisional_explicit_scene_binding_validation_shell",
+    "reference_counted_process_credit_aggregation",
+    "structured_secret_safe_process_telemetry",
+    "headless_core_only_missing_feature_and_readiness_integration",
+    "restart_only_whole_edition_rollback",
+    "core_validation_reporting",
+    "linux_dg2b_required_row_closure",
+    "real_cesium_pck_https_selection_trace",
+    "real_godot_cesium_100_cycle_lifecycle_topology",
+    "renderer_neutral_real_composite_queue_budget_readiness_conformance"
+  ],
+  "acceptance": {
+    "validation_basis": "source_contracts_and_explicit_opt_in_runtime_tests",
+    "decision": "BLOCKED_DOWNSTREAM_ADAPTER_ENTRY",
+    "core_exit_criteria_passed": false,
+    "public_classdb_abi_frozen": true,
+    "downstream_feature_adapters_authorized": false,
+    "internal_res_transport_passed": true,
+    "internal_https_transport_passed": true,
+    "public_local_remote_source_binding_available": false,
+    "provisional_scene_binding_round_trip_available": true,
+    "real_cesium_selected_set_trace_over_res_https": true,
+    "real_godot_cesium_lifecycle_topology_100_cycles": true,
+    "real_composite_feature_lifecycle_conformance": true,
+    "production_gaussian_mesh_binding_complete": false
+  },
+  "deferred_until_entry_gates_close": [
+    "public_classdb_runtime_implementation",
+    "release_packaging",
+    "production_support_claims"
+  ]
+}

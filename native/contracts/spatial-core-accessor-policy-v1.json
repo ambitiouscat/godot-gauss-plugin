@@ -1,0 +1,84 @@
+{
+  "schema_version": "gdspatial-spatial-core-accessor-policy-v1",
+  "policy_id": "spatial-core-accessor-threat-model-v1",
+  "status": "frozen_technical_policy",
+  "implementation_scope": {
+    "pck_accessor_implementation_allowed": true,
+    "http_implementation_allowed": true
+  },
+  "protected_assets": ["project_and_pck_content", "remote_tileset_and_content_bytes", "authorization_headers_and_tokens", "tenant_cache_partitions", "process_memory_and_worker_capacity", "private_paths_logs_and_telemetry"],
+  "trust_boundaries": ["scene_configuration_to_process_accessor", "res_uri_to_godot_virtual_filesystem", "remote_uri_to_tls_transport", "redirect_response_to_next_origin", "compressed_bytes_to_decoder", "raw_cache_to_tenant_consumer", "worker_result_to_main_thread_publication"],
+  "schemes": {
+    "production_allowed": ["res", "https"],
+    "development_only": ["http_loopback_explicit_opt_in"],
+    "rejected": ["file", "ftp", "data", "javascript", "user", "unknown"],
+    "https_to_http_downgrade_allowed": false
+  },
+  "credentials": {
+    "storage": "memory_only_caller_owned_configuration",
+    "serialized_to_scene_or_cache": false,
+    "raw_secret_in_partition_key": false,
+    "partition_identity": "opaque_tenant_and_credential_scope_id",
+    "authorization_forwarding": "same_origin_only",
+    "cross_origin_redirect": "strip_sensitive_headers_and_require_allowlisted_target",
+    "anonymous_and_authenticated_cache_shared": false
+  },
+  "origin_policy": {
+    "production_allowlist_required": true,
+    "revalidate_every_redirect_hop": true,
+    "max_redirects": 5,
+    "deny_private_loopback_link_local_by_default": true,
+    "dns_and_effective_origin_revalidated": true
+  },
+  "uri_and_pck_policy": {
+    "max_uri_bytes": 8192,
+    "reject_nul_and_control_characters": true,
+    "reject_backslash_in_remote_uri": true,
+    "normalize_percent_encoding_and_dot_segments_once": true,
+    "res_access_api": "godot_file_access_virtual_filesystem",
+    "res_to_os_path_fallback_allowed": false,
+    "relative_dependency_must_remain_under_declared_root": true,
+    "absolute_local_path_allowed": false
+  },
+  "timeouts_and_retries": {
+    "connect_timeout_ms": 10000,
+    "idle_timeout_ms": 30000,
+    "total_timeout_ms": 120000,
+    "max_retries": 2,
+    "range_resume_supported": false,
+    "logical_cancel_must_block_publication": true,
+    "transport_cancel_must_be_reported_separately": true
+  },
+  "resource_limits": {
+    "max_response_header_bytes": 65536,
+    "max_root_tileset_json_bytes": 16777216,
+    "max_single_content_response_bytes": 536870912,
+    "max_process_inflight_raw_bytes": 1073741824,
+    "max_decompressed_bytes_per_content": 2147483648,
+    "max_decoded_bytes_per_content": 2147483648,
+    "max_compression_ratio": 200,
+    "max_external_tileset_depth": 8,
+    "max_external_tileset_count": 256,
+    "max_json_depth": 64,
+    "max_json_nodes": 1000000,
+    "max_texture_dimension": 16384,
+    "max_texture_pixels": 268435456
+  },
+  "cache_identity": {
+    "required_fields": ["canonical_final_uri", "method_and_representation", "credential_partition", "content_encoding", "relevant_vary_values", "etag_or_content_identity"],
+    "authorization_response_default": "private_partition_only",
+    "vary_star_cacheable": false,
+    "persistent_disk_cache": "deferred",
+    "stale_content_reuse_after_identity_change": false
+  },
+  "redaction": {
+    "headers": ["authorization", "proxy-authorization", "cookie", "set-cookie", "x-api-key"],
+    "query_keys": ["token", "access_token", "api_key", "apikey", "key", "signature", "sig", "expires"],
+    "uri_userinfo": "remove",
+    "uri_fragment": "remove",
+    "private_absolute_paths": "redact_outside_explicit_development_mode",
+    "crash_and_benchmark_artifacts": "same_redaction_policy"
+  },
+  "abuse_fixtures": ["uri_parent_escape", "uri_percent_encoded_escape", "uri_nul_and_control", "redirect_cross_origin_authorization", "redirect_https_downgrade", "redirect_loop_and_limit", "two_tenant_same_uri", "etag_and_vary_partition", "truncated_response", "oversized_headers", "oversized_root_json", "oversized_content", "json_depth_and_node_exhaustion", "external_tileset_cycle_depth_and_count", "decompression_bomb_and_ratio", "timeout_retry_and_logical_cancel", "secret_redaction"],
+  "acceptance_conditions": ["Every named limit is enforced before unbounded allocation, recursion or publication.", "Credentials never cross tenant partitions or redirect origins.", "res:// access remains inside Godot's virtual filesystem and declared dependency root.", "Every abuse fixture produces a stable category with all configured secrets redacted."]
+}

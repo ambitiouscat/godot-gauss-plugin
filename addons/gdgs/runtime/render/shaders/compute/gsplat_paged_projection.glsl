@@ -86,6 +86,10 @@ layout(push_constant) uniform PushConstants {
 	uint output_base;
 	uint instance_index;
 	uint physical_page_id;
+	uint logical_output_base;
+	uint _push_pad0;
+	uint _push_pad1;
+	uint _push_pad2;
 };
 
 float ease_out_cubic(in float x) {
@@ -109,7 +113,12 @@ bool finite_vec4(in vec4 value) {
 	return !any(isnan(value)) && !any(isinf(value));
 }
 
-ProjectionRange empty_range(in uint status, in uint page_id, in uint point_index) {
+ProjectionRange empty_range(
+	in uint status,
+	in uint page_id,
+	in uint point_index,
+	in uint logical_splat_id
+) {
 	ProjectionRange result;
 	result.bounds = uvec4(0u);
 	result.requested = 0u;
@@ -119,7 +128,7 @@ ProjectionRange empty_range(in uint status, in uint page_id, in uint point_index
 	result.status = status;
 	result.page_id = page_id;
 	result.point_index = point_index;
-	result._pad0 = 0u;
+	result._pad0 = logical_splat_id;
 	return result;
 }
 
@@ -177,11 +186,16 @@ uvec4 get_rect(in vec2 image_pos, in vec2 radius, in uvec2 grid_size) {
 	return uvec4(floor(lower), upper);
 }
 
-void store_invalid(in uint output_id, in uint point_id) {
+void store_invalid(
+	in uint output_id,
+	in uint point_id,
+	in uint logical_splat_id
+) {
 	projection_ranges[output_id] = empty_range(
 		RANGE_INVALID_PROJECTION,
 		physical_page_id,
-		point_id
+		point_id,
+		logical_splat_id
 	);
 }
 
@@ -189,18 +203,20 @@ void main() {
 	const uint local_id = gl_GlobalInvocationID.x;
 	if (local_id >= local_point_count) return;
 	const uint output_id = output_base + local_id;
+	const uint logical_splat_id = logical_output_base + local_id;
 	if (output_id >= uint(point_count) || output_id < output_base) return;
 	projection_ranges[output_id] = empty_range(
 		0u,
 		physical_page_id,
-		local_id
+		local_id,
+		logical_splat_id
 	);
 
 	const Splat splat = splat_buffer[local_id];
 	mat4 model_matrix = instance_model_matrices[instance_index];
 	float is_visible = model_matrix[0][3];
 	if (!finite_float(is_visible)) {
-		store_invalid(output_id, local_id);
+		store_invalid(output_id, local_id, logical_splat_id);
 		return;
 	}
 	if (is_visible < 0.5) return;
@@ -212,13 +228,13 @@ void main() {
 	vec4 view_pos = view_matrix * world_pos;
 	vec4 clip_pos = projection_matrix * view_pos;
 	if (!finite_vec4(world_pos) || !finite_vec4(view_pos) || !finite_vec4(clip_pos) || !finite_vec3(world_covariance[0]) || !finite_vec3(world_covariance[1]) || !finite_vec3(world_covariance[2])) {
-		store_invalid(output_id, local_id);
+		store_invalid(output_id, local_id, logical_splat_id);
 		return;
 	}
 	if (clip_pos.w <= 0.0 || view_pos.z >= 0.0) return;
 	vec3 ndc_pos = clip_pos.xyz / clip_pos.w;
 	if (!finite_vec3(ndc_pos)) {
-		store_invalid(output_id, local_id);
+		store_invalid(output_id, local_id, logical_splat_id);
 		return;
 	}
 	if (ndc_pos.z > 1.0) return;
@@ -232,23 +248,23 @@ void main() {
 
 	vec3 covariance = project_covariance(world_covariance, splat_scale, view_pos.xyz, dims);
 	if (!finite_vec3(covariance)) {
-		store_invalid(output_id, local_id);
+		store_invalid(output_id, local_id, logical_splat_id);
 		return;
 	}
 	float determinant = covariance.x * covariance.z - covariance.y * covariance.y;
 	if (!finite_float(determinant) || determinant <= 1e-12) {
-		store_invalid(output_id, local_id);
+		store_invalid(output_id, local_id, logical_splat_id);
 		return;
 	}
 	float middle = 0.5 * (covariance.x + covariance.z);
 	float discriminant = max(0.1, middle * middle - determinant);
 	if (!finite_float(discriminant)) {
-		store_invalid(output_id, local_id);
+		store_invalid(output_id, local_id, logical_splat_id);
 		return;
 	}
 	vec2 eigenvalues = middle + vec2(1.0, -1.0) * sqrt(discriminant);
 	if (!finite_vec2(eigenvalues) || any(lessThan(eigenvalues, vec2(0.0)))) {
-		store_invalid(output_id, local_id);
+		store_invalid(output_id, local_id, logical_splat_id);
 		return;
 	}
 
@@ -257,7 +273,7 @@ void main() {
 	vec2 uncapped_radius = radius_factor * sqrt(max(covariance.xz, vec2(0.0)));
 	float max_radius = min(1024.0, float(min(dims.x, dims.y)));
 	if (!finite_vec2(image_pos) || !finite_vec2(uncapped_radius) || !finite_float(max_radius) || max_radius <= 0.0) {
-		store_invalid(output_id, local_id);
+		store_invalid(output_id, local_id, logical_splat_id);
 		return;
 	}
 	float cap_scale = max(1.0, max(uncapped_radius.x, uncapped_radius.y) / max_radius);
@@ -265,7 +281,7 @@ void main() {
 	covariance *= inverse_cap_scale_squared;
 	determinant = covariance.x * covariance.z - covariance.y * covariance.y;
 	if (!finite_float(determinant) || determinant <= 1e-12) {
-		store_invalid(output_id, local_id);
+		store_invalid(output_id, local_id, logical_splat_id);
 		return;
 	}
 	vec2 radius = min(uncapped_radius / cap_scale, vec2(max_radius));
@@ -280,13 +296,13 @@ void main() {
 	vec3 view_delta = world_pos.xyz - camera_pos;
 	float view_delta_length = length(view_delta);
 	if (!finite_float(view_depth) || view_depth < 0.0 || !finite_float(view_delta_length)) {
-		store_invalid(output_id, local_id);
+		store_invalid(output_id, local_id, logical_splat_id);
 		return;
 	}
 	vec3 view_dir = view_delta_length > 1e-8 ? view_delta / view_delta_length : vec3(0.0, 0.0, 1.0);
 	vec3 color = get_color(view_dir, splat.sh_coefficients);
 	if (!finite_vec3(color)) {
-		store_invalid(output_id, local_id);
+		store_invalid(output_id, local_id, logical_splat_id);
 		return;
 	}
 
@@ -302,7 +318,8 @@ void main() {
 	ProjectionRange range_data = empty_range(
 		RANGE_VALID,
 		physical_page_id,
-		local_id
+		local_id,
+		logical_splat_id
 	);
 	range_data.bounds = rect_bounds;
 	range_data.requested = requested;

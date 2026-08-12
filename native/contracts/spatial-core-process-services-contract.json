@@ -1,0 +1,37 @@
+{
+  "schema_version": "gdspatial-spatial-process-services-contract-v1",
+  "contract_id": "gdspatial.core.process_services.internal.v1",
+  "status": "technical_preview_internal_contract",
+  "public_classdb_api": false,
+  "mutation_thread": "godot_main_thread",
+  "process_services": [
+    "async_system",
+    "credit_system",
+    "credit_aggregator",
+    "telemetry_aggregator",
+    "asset_accessor_policy",
+    "ownership_registry"
+  ],
+  "cardinality": {
+    "instances_per_edition_process": 1,
+    "budget_domains_per_rendering_device": 1,
+    "world_runtimes_per_world_and_device": 1
+  },
+  "source_routes": [
+    "res",
+    "https"
+  ],
+  "destruction_order": [
+    "tileset_and_view",
+    "world_runtime",
+    "rendering_device_domain",
+    "process_services"
+  ],
+  "authority": {
+    "tileset_selection": false,
+    "feature_device_allocations": false,
+    "scene_tree": false,
+    "rendering_device_calls": false
+  },
+  "test_target": "gdspatial_process_services_test"
+}

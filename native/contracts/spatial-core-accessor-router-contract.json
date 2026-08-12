@@ -1,0 +1,23 @@
+{
+  "schema_version": "gdspatial-spatial-accessor-router-contract-v1",
+  "contract_id": "gdspatial.core.asset_accessor_router.internal.v1",
+  "status": "technical_preview_internal_contract",
+  "public_classdb_api": false,
+  "production_schemes": [
+    "res",
+    "https"
+  ],
+  "loopback_http_policy": "delegated_to_reviewed_remote_backend",
+  "request_forwarding": "method_url_headers_payload_unchanged",
+  "ownership": {
+    "raw_cache": false,
+    "credentials": false,
+    "transport_security_policy": false,
+    "process_services": false
+  },
+  "stable_rejections": [
+    "GDSPATIAL_ROUTER_SCHEME_NOT_ALLOWED",
+    "GDSPATIAL_ROUTER_BACKEND_UNAVAILABLE"
+  ],
+  "test_target": "gdspatial_asset_accessor_router_test"
+}

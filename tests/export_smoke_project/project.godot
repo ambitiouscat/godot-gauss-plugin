@@ -1,0 +1,17 @@
+; Minimal project copied into an isolated directory by run_export_smoke.ps1.
+
+config_version=5
+
+[application]
+
+config/name="gdgs Export Smoke"
+run/main_scene="res://main.tscn"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gdgs/plugin.cfg")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
