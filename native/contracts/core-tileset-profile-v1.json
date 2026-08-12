@@ -1,0 +1,238 @@
+{
+  "schema_version": "gdspatial-core-tileset-profile-contract-v1",
+  "profile_id": "core-tileset-profile-v1",
+  "change_id": "add-spatial-streaming-core",
+  "task": "1.3",
+  "status": "frozen_internal_contract",
+  "standard": {
+    "name": "3D Tiles",
+    "asset_version": "1.1",
+    "ogc_document_id": "22-025r4",
+    "external_identifier": "http://www.opengis.net/doc/cs/3D-Tiles/1.1",
+    "specification_url": "https://docs.ogc.org/cs/22-025r4/22-025r4.html",
+    "publication_date": "2023-01-12"
+  },
+  "implementation_baseline": {
+    "selection_and_cpu_lifecycle_authority": "cesium_native",
+    "cesium_native_commit": "004a56acdd0bd9c5c1f6142dc5c1264c639d5a83",
+    "cesium_native_tree": "6199c3a7b8ccce8bda9ed8822bbfd4a093b0d0bd",
+    "cesium_native_archive_sha256": "67b062461a5a7e0ebfa54f3526598476507b66b757eddea2ce36d892e9182b2c",
+    "locked_headers": [
+      {
+        "path": "Cesium3DTiles/generated/include/Cesium3DTiles/TilesetSpec.h",
+        "bytes": 4942,
+        "sha256": "f8058235391a6c128c609211d53a21172bb241e6327b7a6eca6be5d5cc986f75"
+      },
+      {
+        "path": "Cesium3DTiles/generated/include/Cesium3DTiles/Tile.h",
+        "bytes": 5980,
+        "sha256": "7da11266bf9e27964d94dbc554f38f3ad06d4de56f90bca381b24a9496763462"
+      },
+      {
+        "path": "Cesium3DTiles/generated/include/Cesium3DTiles/Content.h",
+        "bytes": 2430,
+        "sha256": "00e8afb2b1176ba60366f8e6469fea2ab308d924ae6b115723a2f9d613a6b7b0"
+      },
+      {
+        "path": "Cesium3DTilesSelection/include/Cesium3DTilesSelection/Tileset.h",
+        "bytes": 20142,
+        "sha256": "236644fcc3f44b82e92d351e9c5b010ca0024e7bd131fe0c116486e5b83901e5"
+      }
+    ]
+  },
+  "authority": {
+    "selection_refinement_and_tile_cpu_lifecycle": "cesium_native",
+    "profile_admission_and_feature_dispatch": "gdspatial_core",
+    "payload_decode_upload_render_and_retirement": "registered_feature_adapter",
+    "second_selection_tree_allowed": false,
+    "second_decoded_tile_lru_allowed": false
+  },
+  "required_profile": {
+    "tree": "explicit",
+    "refinement_modes": [
+      "ADD",
+      "REPLACE"
+    ],
+    "bounding_volumes": [
+      "box",
+      "region",
+      "sphere"
+    ],
+    "contents_per_tile": 1,
+    "external_tilesets": true,
+    "external_entry_schemes": [
+      "res",
+      "https"
+    ],
+    "external_reference_tile_may_have_children": false,
+    "external_cycles_allowed": false,
+    "tileset_extensions_allowed": [],
+    "content_payload_policy": "single_content_is_dispatched_to_one_registered_feature_adapter",
+    "missing_feature_result": "MISSING_FEATURE"
+  },
+  "deferred_profile": [
+    {
+      "feature": "implicit_tiling",
+      "result": "UNSUPPORTED_PROFILE"
+    },
+    {
+      "feature": "multiple_contents",
+      "result": "UNSUPPORTED_PROFILE"
+    },
+    {
+      "feature": "i3dm",
+      "result": "UNSUPPORTED_PROFILE"
+    },
+    {
+      "feature": "pnts",
+      "result": "UNSUPPORTED_PROFILE"
+    },
+    {
+      "feature": "cmpt",
+      "result": "UNSUPPORTED_PROFILE"
+    },
+    {
+      "feature": "structural_metadata",
+      "result": "UNSUPPORTED_PROFILE"
+    },
+    {
+      "feature": "raster_overlays",
+      "result": "UNSUPPORTED_PROFILE"
+    },
+    {
+      "feature": "temporal_lod_transition",
+      "result": "UNSUPPORTED_PROFILE"
+    }
+  ],
+  "profile_outcomes": [
+    "PROFILE_ACCEPTED",
+    "FEATURE_DISPATCH_REQUIRED",
+    "MISSING_FEATURE",
+    "UNSUPPORTED_PROFILE",
+    "UNSUPPORTED_TILESET_VERSION",
+    "INVALID_TILESET",
+    "LIMIT_EXCEEDED"
+  ],
+  "hard_limits": {
+    "max_tileset_json_bytes": 16777216,
+    "max_uri_bytes": 8192,
+    "max_json_depth": 64,
+    "max_json_nodes": 1000000,
+    "max_explicit_tile_count": 1000000,
+    "max_external_tileset_depth": 8,
+    "max_external_tileset_count": 256,
+    "max_contents_per_tile": 1,
+    "max_tiles_fading_out": 0
+  },
+  "shared_limit_source": {
+    "path": "native/contracts/spatial-core-accessor-policy-v1.json",
+    "policy_id": "spatial-core-accessor-threat-model-v1",
+    "fields": [
+      "uri_and_pck_policy.max_uri_bytes",
+      "resource_limits.max_root_tileset_json_bytes",
+      "resource_limits.max_external_tileset_depth",
+      "resource_limits.max_external_tileset_count",
+      "resource_limits.max_json_depth",
+      "resource_limits.max_json_nodes"
+    ]
+  },
+  "fixture_root": "tests/fixtures/spatial/core_tileset_profile_v1",
+  "fixtures": [
+    {
+      "path": "positive-explicit-replace.json",
+      "kind": "positive_explicit_replace",
+      "expected_result": "PROFILE_ACCEPTED",
+      "bytes": 631,
+      "sha256": "277db8b26613a7e090c4c271868234e572835188316a307983a4776acfa38a40"
+    },
+    {
+      "path": "positive-explicit-add.json",
+      "kind": "positive_explicit_add",
+      "expected_result": "PROFILE_ACCEPTED",
+      "bytes": 494,
+      "sha256": "573eb65afef2d931944220bd50d8f17a674489de4d6d930da5c5d598ab4f4e1f"
+    },
+    {
+      "path": "positive-external-root.json",
+      "kind": "positive_external_root",
+      "expected_result": "PROFILE_ACCEPTED",
+      "bytes": 292,
+      "sha256": "0fd0ef11c69510554a2317a1b78888bbd99f7f43b3dd347859eb203148cc5040"
+    },
+    {
+      "path": "nested/positive-external-leaf.json",
+      "kind": "positive_external_leaf",
+      "expected_result": "PROFILE_ACCEPTED",
+      "bytes": 309,
+      "sha256": "82f3c4a6d3dc6233de5a8bd249c37ebd1f855347af5c4a6d887438d4129d8308"
+    },
+    {
+      "path": "deferred-implicit-tiling.json",
+      "kind": "deferred_implicit_tiling",
+      "expected_result": "UNSUPPORTED_PROFILE",
+      "bytes": 487,
+      "sha256": "d7a20d631d581e6d94e254444218a49107a254b485ee9032e536d58224dae8fd"
+    },
+    {
+      "path": "deferred-multiple-contents.json",
+      "kind": "deferred_multiple_contents",
+      "expected_result": "UNSUPPORTED_PROFILE",
+      "bytes": 308,
+      "sha256": "2319785fa8b06ce0613779a7c52a1fcb1010ce4be59a0f905a79dbf8dab2c69e"
+    },
+    {
+      "path": "deferred-structural-metadata.json",
+      "kind": "deferred_structural_metadata",
+      "expected_result": "UNSUPPORTED_PROFILE",
+      "bytes": 489,
+      "sha256": "fac39f36ea996f8fcf59675f2ba1b0076a0a0e87912c052a6d3a3ac1f8c8d8e3"
+    },
+    {
+      "path": "deferred-content-magics.json",
+      "kind": "deferred_content_magics",
+      "expected_result": "MIXED_BY_PROBE",
+      "bytes": 591,
+      "sha256": "04d62f9e4c9373caedff7d77ac80971c142b14b206ff23dc1b849781ad5e2ccb"
+    },
+    {
+      "path": "deferred-runtime-features.json",
+      "kind": "deferred_runtime_features",
+      "expected_result": "UNSUPPORTED_PROFILE",
+      "bytes": 392,
+      "sha256": "63e08d26dc88904e7007557c3d884be216a0ec73560981e4966cb198061c0bf8"
+    },
+    {
+      "path": "rejected-asset-version.json",
+      "kind": "rejected_asset_version",
+      "expected_result": "UNSUPPORTED_TILESET_VERSION",
+      "bytes": 242,
+      "sha256": "a5017ef7a8cf221be493b15b7abb5657d4f4295b7445a73fac49e85631ebbff3"
+    },
+    {
+      "path": "rejected-external-cycle-a.json",
+      "kind": "rejected_external_cycle_entry",
+      "expected_result": "INVALID_TILESET",
+      "bytes": 272,
+      "sha256": "5a841206d1b09680943ef35a0c98e2e011baa661f6724c125c9303f2f47ba20d"
+    },
+    {
+      "path": "nested/rejected-external-cycle-b.json",
+      "kind": "rejected_external_cycle_return",
+      "expected_result": "INVALID_TILESET",
+      "bytes": 265,
+      "sha256": "debd6ee7e45bde8aa9e738db5c5c141066e8e0bfa77c48c28693e90c99ec8107"
+    }
+  ],
+  "fixture_provenance": {
+    "origin": "authored_for_gdspatial_contract_testing",
+    "copied_third_party_bytes": false,
+    "license": "repository_license",
+    "positive_shapes_derived_from": "OGC_3D_Tiles_1.1_22-025r4_requirements",
+    "negative_shapes": "minimal_original_inputs_for_product_profile_boundaries"
+  },
+  "validation": {
+    "script": "tests/native/edition_skeleton/validate_spatial_core_tileset_profile.ps1",
+    "real_cesium_selection_trace_required_for_task_2_7": true,
+    "pck_and_http_round_trip_required_later": true
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gdgs.local/schema/dg2b-matrix-v1.json",
+  "title": "GDGS DG-2B production ABI matrix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "change_id",
+    "gate",
+    "candidate_families",
+    "shared_inputs",
+    "rows",
+    "deferred_capabilities"
+  ],
+  "properties": {
+    "schema_version": { "const": "gdgs-dg2b-matrix-v1" },
+    "change_id": { "const": "establish-native-build-and-edition-skeleton" },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "state", "production_dependency_approved", "reason"],
+      "properties": {
+        "name": { "const": "DG-2B" },
+        "state": { "enum": ["inventory", "blocked", "running", "pass", "fail"] },
+        "production_dependency_approved": { "type": "boolean" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "candidate_families": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "intended_support", "current_classification", "architectures"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "intended_support": { "enum": ["Required", "Conditional", "Deferred", "Unsupported"] },
+          "current_classification": { "enum": ["Required", "Conditional", "Deferred", "Unsupported"] },
+          "architectures": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "shared_inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["godot", "godot_cpp", "extension_api", "dependency_lock"],
+      "properties": {
+        "godot": { "$ref": "#/$defs/sourceInput" },
+        "godot_cpp": { "$ref": "#/$defs/archiveInput" },
+        "extension_api": { "$ref": "#/$defs/fileDigest" },
+        "dependency_lock": { "type": "string", "minLength": 1 }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 6,
+      "items": { "$ref": "#/$defs/row" }
+    },
+    "deferred_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["capability", "classification", "reason"],
+        "properties": {
+          "capability": { "type": "string", "minLength": 1 },
+          "classification": { "enum": ["Conditional", "Deferred", "Unsupported"] },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "fileDigest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bytes", "sha256", "origin"],
+      "properties": {
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "origin": { "type": "string", "minLength": 1 }
+      }
+    },
+    "sourceInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "commit", "tree", "license", "distribution"],
+      "properties": {
+        "version": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "tree": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "license": { "type": "string", "minLength": 1 },
+        "distribution": { "type": "string", "minLength": 1 }
+      }
+    },
+    "archiveInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "commit", "tree", "license", "distribution", "archive"],
+      "properties": {
+        "version": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "tree": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "license": { "type": "string", "minLength": 1 },
+        "distribution": { "type": "string", "minLength": 1 },
+        "archive": { "$ref": "#/$defs/fileDigest" }
+      }
+    },
+    "nullableString": { "type": ["string", "null"] },
+    "nullableDigest": {
+      "oneOf": [
+        { "$ref": "#/$defs/fileDigest" },
+        { "type": "null" }
+      ]
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "family",
+        "classification",
+        "evaluation_state",
+        "blockers",
+        "platform",
+        "toolchain",
+        "host",
+        "extension",
+        "smoke"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "family": { "type": "string", "minLength": 1 },
+        "classification": { "enum": ["Required", "Conditional", "Deferred", "Unsupported"] },
+        "evaluation_state": { "enum": ["inventory_only", "blocked", "ready", "running", "pass", "fail"] },
+        "blockers": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "platform": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["os", "architecture", "minimum_os", "glibc", "libstdcxx_abi"],
+          "properties": {
+            "os": { "enum": ["windows", "linux", "macos"] },
+            "architecture": { "enum": ["x86_64", "arm64"] },
+            "minimum_os": { "$ref": "#/$defs/nullableString" },
+            "glibc": { "$ref": "#/$defs/nullableString" },
+            "libstdcxx_abi": { "$ref": "#/$defs/nullableString" }
+          }
+        },
+        "toolchain": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["compiler", "compiler_version", "linker", "sdk", "cpp_standard", "runtime", "build_configuration"],
+          "properties": {
+            "compiler": { "$ref": "#/$defs/nullableString" },
+            "compiler_version": { "$ref": "#/$defs/nullableString" },
+            "linker": { "$ref": "#/$defs/nullableString" },
+            "sdk": { "$ref": "#/$defs/nullableString" },
+            "cpp_standard": { "type": "integer", "enum": [20] },
+            "runtime": { "$ref": "#/$defs/nullableString" },
+            "build_configuration": { "enum": ["Debug", "Release"] }
+          }
+        },
+        "host": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "godot_version", "distribution_identity", "artifact", "console_runner"],
+          "properties": {
+            "kind": { "enum": ["editor", "template_debug", "template_release"] },
+            "godot_version": { "type": "string", "minLength": 1 },
+            "distribution_identity": { "type": "string", "minLength": 1 },
+            "artifact": { "$ref": "#/$defs/nullableDigest" },
+            "console_runner": { "$ref": "#/$defs/nullableDigest" }
+          }
+        },
+        "extension": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["compatibility_minimum", "binary_tag", "renderer", "precision", "editions"],
+          "properties": {
+            "compatibility_minimum": { "type": "string", "minLength": 1 },
+            "binary_tag": { "type": "string", "minLength": 1 },
+            "renderer": { "enum": ["Forward+ Vulkan RD"] },
+            "precision": { "enum": ["single"] },
+            "editions": {
+              "type": "array",
+              "const": ["gaussian", "3d_tiles", "complete"]
+            }
+          }
+        },
+        "smoke": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["command", "timeout_seconds", "max_extension_bytes", "evidence_path", "assertions"],
+          "properties": {
+            "command": { "type": "string", "minLength": 1 },
+            "timeout_seconds": { "type": "integer", "minimum": 1 },
+            "max_extension_bytes": { "type": "integer", "minimum": 1 },
+            "evidence_path": { "type": "string", "minLength": 1 },
+            "assertions": {
+              "type": "array",
+              "minItems": 5,
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

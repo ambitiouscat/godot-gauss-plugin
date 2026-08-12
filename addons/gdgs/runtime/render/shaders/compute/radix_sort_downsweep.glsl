@@ -122,7 +122,7 @@ void main() {
         uint sum = subgroupAdd(v);
         uint excl = subgroupExclusiveAdd(v);
         local_histogram_sum[index] = excl;
-
+        
         if (thread_index == 0) local_histogram_sum[intermediate_offset + index / gl_SubgroupSize] = sum;
     }
     barrier();

@@ -28,6 +28,8 @@ var _paged_renderer: RefCounted = PagedRendererScript.new()
 var _asset_loader: Node
 var _renderer_mode := RENDERER_MODE_LEGACY_MERGE
 var _shutdown_started := false
+var _gaussian_streaming_profile: Dictionary = {}
+var _gaussian_occlusion_profile: Dictionary = {}
 
 static func get_instance():
 	if _instance != null and is_instance_valid(_instance):
@@ -112,6 +114,32 @@ func get_renderer_mode_error() -> Dictionary:
 		return _page_registry.get_mode_error()
 	return {}
 
+func configure_gaussian_streaming_profile(
+	resolved_profile: Dictionary
+) -> Error:
+	if resolved_profile.is_empty():
+		return ERR_INVALID_PARAMETER
+	var configured := int(_paged_gpu_state_cache.call(
+		&"set_streaming_profile",
+		resolved_profile
+	))
+	if configured == OK:
+		_gaussian_streaming_profile = resolved_profile.duplicate(true)
+	return configured
+
+func configure_gaussian_occlusion_profile(
+	resolved_profile: Dictionary
+) -> Error:
+	if resolved_profile.is_empty():
+		return ERR_INVALID_PARAMETER
+	var configured := int(_paged_gpu_state_cache.call(
+		&"set_occlusion_profile",
+		resolved_profile
+	))
+	if configured == OK:
+		_gaussian_occlusion_profile = resolved_profile.duplicate(true)
+	return configured
+
 func request_projection_telemetry_sample(
 	texture_size: Vector2i = Vector2i.ZERO,
 	include_projection_ranges: bool = false,
@@ -125,6 +153,28 @@ func get_latest_projection_telemetry() -> Dictionary:
 			&"get_latest_telemetry"
 		)
 	return _gpu_state_cache.get_latest_telemetry()
+
+func record_cesium_frontier_snapshot(snapshot: Dictionary) -> Error:
+	if _renderer_mode != RENDERER_MODE_PAGED:
+		return ERR_UNAVAILABLE
+	return _paged_gpu_state_cache.call(
+		&"record_cesium_frontier_snapshot",
+		snapshot
+	)
+
+func advance_cesium_frontier_generation(
+	snapshot_serial: int,
+	tileset_generation: int,
+	selection_generation: int
+) -> Error:
+	if _renderer_mode != RENDERER_MODE_PAGED:
+		return ERR_UNAVAILABLE
+	return _paged_gpu_state_cache.call(
+		&"advance_cesium_frontier_generation",
+		snapshot_serial,
+		tileset_generation,
+		selection_generation
+	)
 
 func get_residency_snapshot() -> Dictionary:
 	if _renderer_mode == RENDERER_MODE_PAGED:
@@ -194,6 +244,8 @@ func shutdown() -> void:
 	_apply_registry_result(_page_registry.clear())
 	_world_registry.clear()
 	if (
+		_renderer_mode == RENDERER_MODE_PAGED
+		or
 		_gpu_state_cache.has_render_states()
 		or bool(_paged_gpu_state_cache.call(&"has_live_state"))
 	):
@@ -208,19 +260,103 @@ func render_for_compositor(
 	view_identity: String = "default-view",
 	view_generation: int = 1
 ) -> Dictionary:
+	# shutdown() closes new render/device admission before its queued render-
+	# thread drain runs. A compositor callback already in flight must not create
+	# another occlusion query (or any other view work) in that interval.
+	if _shutdown_started:
+		return {}
 	if _renderer_mode == RENDERER_MODE_PAGED:
-		return _paged_renderer.call(
+		var target: Dictionary = _paged_gpu_state_cache.call(
+			&"resolve_render_target",
+			view_identity,
+			texture_size,
+			camera_transform,
+			camera_projection,
+			view_generation
+		)
+		if target.is_empty():
+			return {}
+		var internal_size: Vector2i = target.get(
+			"texture_size",
+			texture_size
+		)
+		var resolved_generation := int(target.get(
+			"camera_generation",
+			view_generation
+		))
+		var result: Dictionary = _paged_renderer.call(
 			&"render_for_compositor",
 			_paged_gpu_state_cache,
 			_world_registry,
-			texture_size,
+			internal_size,
 			camera_transform,
 			camera_projection,
 			camera_world_position,
 			view_identity,
-			view_generation,
+			resolved_generation,
 			depth_capture_alpha
 		)
+		if not result.is_empty():
+			result["physical_texture_size"] = texture_size
+			result["source_texture_size"] = result.get(
+				"source_texture_size",
+				internal_size
+			)
+			result["effective_render_scale"] = float(
+				target.get("effective_render_scale", 1.0)
+			)
+			result["quality_state"] = String(
+				target.get("quality_state", "LEGACY")
+			)
+			result["camera_generation"] = resolved_generation
+			var presented_generation := int(
+				result.get("view_generation", 0)
+			)
+			result["presented_camera_generation"] = (
+				presented_generation
+				if presented_generation > 0
+				else null
+			)
+			var presented_camera_frame := int(
+				result.get("presented_camera_frame", -1)
+			)
+			if presented_generation <= 0:
+				result["presented_camera_age_frames"] = null
+			elif presented_generation == resolved_generation:
+				result["presented_camera_age_frames"] = 0
+			elif presented_camera_frame >= 0:
+				result["presented_camera_age_frames"] = maxi(
+					0,
+					int(Engine.get_frames_drawn())
+						- presented_camera_frame
+				)
+			else:
+				result["presented_camera_age_frames"] = null
+			result["effective_maximum_screen_space_error"] = (
+				target.get(
+					"effective_maximum_screen_space_error",
+					null
+				)
+			)
+			result["settle_elapsed_seconds"] = float(
+				target.get("settle_elapsed_seconds", 0.0)
+			)
+			var occlusion_query: Dictionary = (
+				_paged_gpu_state_cache.call(
+					&"process_occlusion_compositor_result",
+					result,
+					Projection(camera_transform.affine_inverse()),
+					camera_projection,
+					resolved_generation
+				)
+			)
+			if not occlusion_query.is_empty():
+				result["occlusion_query"] = occlusion_query
+			_paged_gpu_state_cache.call(
+				&"record_responsive_frame_telemetry",
+				result
+			)
+		return result
 	var registry = _active_registry()
 	if _renderer_mode == RENDERER_MODE_SINGLE_PAGE:
 		var mode_error: Dictionary = registry.get_mode_error()
@@ -271,7 +407,10 @@ func _apply_registry_result(result: Dictionary) -> void:
 func _notification(what: int) -> void:
 	if (
 		what == NOTIFICATION_PREDELETE
+		and not _shutdown_started
 		and (
+			_renderer_mode == RENDERER_MODE_PAGED
+			or
 			_gpu_state_cache.has_render_states()
 			or bool(_paged_gpu_state_cache.call(&"has_live_state"))
 		)

@@ -1,0 +1,60 @@
+{
+  "schema_version": "gdspatial-spatial-core-selection-trace-contract-v1",
+  "contract_id": "gdspatial.core.selection_trace.internal.v1",
+  "status": "technical_preview_internal_contract",
+  "change_id": "add-spatial-streaming-core",
+  "task": "2.7",
+  "public_classdb_api": false,
+  "production_registration": false,
+  "selection_authority": "Cesium3DTilesSelection::Tileset::updateViewGroupOffline",
+  "content_registry_initialization": "Cesium3DTilesContent::registerAllTileContentTypes",
+  "transports": [
+    "res",
+    "https"
+  ],
+  "positive_traces_per_transport": {
+    "explicit_add": [
+      "detail.glb",
+      "parent.b3dm"
+    ],
+    "explicit_replace": [
+      "left.glb",
+      "right.glb"
+    ],
+    "nested_external_tileset": [
+      "leaf.glb"
+    ]
+  },
+  "deferred_rejections_per_transport": [
+    "implicit_tiling",
+    "multiple_contents",
+    "structural_metadata",
+    "i3dm",
+    "pnts",
+    "cmpt",
+    "raster_overlays",
+    "temporal_lod_transition"
+  ],
+  "profile_admission": {
+    "authority": "gdspatial_core",
+    "https_fixture_bytes_are_admitted_under_virtual_res_identity": true,
+    "transport_byte_parity_required": true,
+    "reason": "The frozen graph admission resolver is intentionally res-only; the test admits the exact fetched HTTPS bytes under a contained virtual profile identity without changing production URI policy."
+  },
+  "renderer_conformance_adapter": {
+    "kind": "test_only_renderer_neutral",
+    "gpu_resources_created": false,
+    "feature_payload_support_claimed": false,
+    "raster_overlay_calls_expected": 0,
+    "allocations_after_tileset_destruction_expected": 0
+  },
+  "generated_payloads": {
+    "license": "repository_license",
+    "purpose": "exercise pinned Cesium content loading before renderer-neutral selection publication",
+    "commercial_mesh_or_gaussian_support_claimed": false
+  },
+  "target": "gdspatial_selection_trace_smoke",
+  "runner": "tests/native/edition_skeleton/run_spatial_core_selection_trace.ps1",
+  "validator": "tests/native/edition_skeleton/validate_spatial_core_selection_trace.ps1",
+  "validation_basis": "static_contract_and_explicit_opt_in_runtime_smoke"
+}

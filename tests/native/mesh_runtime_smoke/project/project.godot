@@ -1,0 +1,16 @@
+[application]
+config/name="GDSpatial Mesh Runtime Smoke"
+run/main_scene="res://main.tscn"
+
+[display]
+window/size/viewport_width=640
+window/size/viewport_height=480
+window/size/window_width_override=640
+window/size/window_height_override=480
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+
+[gdspatial]
+testing/mesh_completion_delay_frames=30

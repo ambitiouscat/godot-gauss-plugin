@@ -1,0 +1,757 @@
+{
+  "schema_version": "gdspatial-mesh-profile-fixture-manifest-v1",
+  "profile_revision": "mesh-profile-v1",
+  "status": "candidate_pending_dg6m_approval",
+  "change_id": "add-mesh-glb-b3dm-adapter",
+  "task": "1.2",
+  "generator": "tests/fixtures/mesh-profile-v1/generate_fixtures.py",
+  "determinism": "Regenerating with the same script yields byte-identical files: the PNG writer emits stored deflate blocks and all JSON is serialised with sorted keys and no whitespace.",
+  "rendered_goldens": {
+    "status": "PENDING_ADAPTER",
+    "reason": "A rendered golden requires the Mesh adapter, whose implementation is blocked until DG-6M passes. Analytic expectations - counts, bounds, transforms and material values - are recorded now and are sufficient to review the profile; the image goldens are produced in section 5.",
+    "tolerance_source": "native/contracts/mesh-profile-v1.candidate.json fixture_tolerances.rendered_golden"
+  },
+  "counts": {
+    "total": 51,
+    "positive": 3,
+    "negative": 48
+  },
+  "fixtures": [
+    {
+      "name": "positive/minimal_triangle.glb",
+      "category": "positive",
+      "description": "Smallest conformant GLB: one indexed triangle, POSITION only, default material.",
+      "expected_result": "ACCEPTED",
+      "expected_counts": {
+        "nodes": 1,
+        "meshes": 1,
+        "primitives": 1,
+        "vertices": 3,
+        "triangles": 1,
+        "materials": 0,
+        "textures": 0
+      },
+      "expected_transform": "identity",
+      "expected_bounds_local": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          1.0,
+          1.0,
+          0.0
+        ]
+      },
+      "expected_material": "profile default (baseColorFactor 1,1,1,1; metallic 1.0; roughness 1.0)",
+      "sha256": "eef5a7637f08598108f4542061011ab38efd3974a0e9241de33b20462000e62c",
+      "byte_size": 628,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "positive/textured_quad.glb",
+      "category": "positive",
+      "description": "Exercises the Required surface: NORMAL, TEXCOORD_0, an embedded PNG baseColorTexture, a sampler, and a non-uniform node TRS.",
+      "expected_result": "ACCEPTED",
+      "expected_counts": {
+        "nodes": 1,
+        "meshes": 1,
+        "primitives": 1,
+        "vertices": 4,
+        "triangles": 2,
+        "materials": 1,
+        "textures": 1
+      },
+      "expected_transform": {
+        "translation": [
+          2.0,
+          0.5,
+          -3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          2.0,
+          1.0
+        ]
+      },
+      "expected_bounds_local": {
+        "min": [
+          -1.0,
+          -1.0,
+          0.0
+        ],
+        "max": [
+          1.0,
+          1.0,
+          0.0
+        ]
+      },
+      "expected_bounds_after_node_transform": {
+        "min": [
+          1.0,
+          -1.5,
+          -3.0
+        ],
+        "max": [
+          3.0,
+          2.5,
+          -3.0
+        ]
+      },
+      "expected_material": {
+        "baseColorFactor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.8,
+        "alphaMode": "OPAQUE",
+        "doubleSided": false
+      },
+      "expected_texture": {
+        "mimeType": "image/png",
+        "width": 4,
+        "height": 4,
+        "rgb": [
+          204,
+          102,
+          51
+        ],
+        "color_space": "srgb"
+      },
+      "sha256": "b82f8dc30eb124b513ab7ce1dc2dcb5d2bfb09cf32f4f4bf3850242efb2dcc2f",
+      "byte_size": 1632,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "positive/minimal.b3dm",
+      "category": "positive",
+      "description": "Smallest conformant B3DM: version 1 header, BATCH_LENGTH and a permitted RTC_CENTER, wrapping the minimal triangle GLB.",
+      "expected_result": "ACCEPTED",
+      "expected_counts": {
+        "nodes": 1,
+        "meshes": 1,
+        "primitives": 1,
+        "vertices": 3,
+        "triangles": 1,
+        "materials": 0,
+        "textures": 0
+      },
+      "expected_transform": {
+        "gltf_y_up_to_3d_tiles_z_up": "[x,y,z] -> [x,-z,y]",
+        "rtc_center": [
+          100.0,
+          200.0,
+          300.0
+        ]
+      },
+      "expected_bounds_local": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          1.0,
+          1.0,
+          0.0
+        ]
+      },
+      "expected_bounds_after_profile_axis": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          1.0,
+          0.0,
+          1.0
+        ]
+      },
+      "expected_bounds_after_rtc": {
+        "min": [
+          100.0,
+          200.0,
+          300.0
+        ],
+        "max": [
+          101.0,
+          200.0,
+          301.0
+        ]
+      },
+      "sha256": "412dd97cf226eed407ec21730979c0410d5876235536edbce5acf0067984b2c6",
+      "byte_size": 708,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_khr_draco_mesh_compression.glb",
+      "category": "negative",
+      "description": "Declares excluded feature KHR_draco_mesh_compression as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "KHR_draco_mesh_compression",
+      "sha256": "cc5405db7d4868906ee6a12e860d810a051fac10f7f69a2e0c1632c7cb5c3959",
+      "byte_size": 728,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_ext_meshopt_compression.glb",
+      "category": "negative",
+      "description": "Declares excluded feature EXT_meshopt_compression as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "EXT_meshopt_compression",
+      "sha256": "5d169d668f5e882fb70fee1e39c2b85c95c51ca00eaa9f00e2da75362fabec17",
+      "byte_size": 724,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_khr_mesh_quantization.glb",
+      "category": "negative",
+      "description": "Declares excluded feature KHR_mesh_quantization as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "KHR_mesh_quantization",
+      "sha256": "b374d3f17f15887c27cfe78118f1b15fae8b5331cda5c1fed71cbee52dc6eb41",
+      "byte_size": 720,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_khr_texture_basisu.glb",
+      "category": "negative",
+      "description": "Declares excluded feature KHR_texture_basisu as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "KHR_texture_basisu",
+      "sha256": "db0ac126afaa9cc6f96bb9470d52c496e79e428b506422e4b515284e50f5e89f",
+      "byte_size": 712,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_ext_texture_webp.glb",
+      "category": "negative",
+      "description": "Declares excluded feature EXT_texture_webp as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "EXT_texture_webp",
+      "sha256": "63583e7bba46ae5bea68ea63484383a5e6ac8b4dd9a0f008751e8c382db0eaed",
+      "byte_size": 708,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_khr_texture_transform.glb",
+      "category": "negative",
+      "description": "Declares excluded feature KHR_texture_transform as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "KHR_texture_transform",
+      "sha256": "38c678f745000fa1bd40e45ca72e6f5e29b8d17825aac78abd3637dcb67135aa",
+      "byte_size": 720,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_khr_materials_emissive_strength.glb",
+      "category": "negative",
+      "description": "Declares excluded feature KHR_materials_emissive_strength as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "KHR_materials_emissive_strength",
+      "sha256": "9852bea066b167ec07a82fa3dc0c86dfd744e4557ddefe0e6def374d16c09313",
+      "byte_size": 740,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_khr_materials_ior.glb",
+      "category": "negative",
+      "description": "Declares excluded feature KHR_materials_ior as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "KHR_materials_ior",
+      "sha256": "1f23aac08a767873f436de44e7a867229c974d22183c84efef2cfd7ba3b2a359",
+      "byte_size": 712,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_khr_materials_transmission.glb",
+      "category": "negative",
+      "description": "Declares excluded feature KHR_materials_transmission as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "KHR_materials_transmission",
+      "sha256": "ac3c4552b51a0d7139145111d2d0cd71e8d7c7329dd6859601fc92484e610fcb",
+      "byte_size": 728,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_khr_materials_volume.glb",
+      "category": "negative",
+      "description": "Declares excluded feature KHR_materials_volume as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "KHR_materials_volume",
+      "sha256": "f5653b11dae4c6570d2b9dd06dedc2b3f0b6b9ee258351f20614b0eff8b37f63",
+      "byte_size": 716,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_khr_materials_clearcoat.glb",
+      "category": "negative",
+      "description": "Declares excluded feature KHR_materials_clearcoat as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "KHR_materials_clearcoat",
+      "sha256": "9667c2830d5b448a7246bc3ee34eb42bd8ca29d444f79c2f74b8a91c222432a9",
+      "byte_size": 724,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_khr_materials_sheen.glb",
+      "category": "negative",
+      "description": "Declares excluded feature KHR_materials_sheen as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "KHR_materials_sheen",
+      "sha256": "2ed394366d57711b83f82e1ccaed136aec76acb819d140924d81cc69fa5bd0c9",
+      "byte_size": 716,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_khr_materials_specular.glb",
+      "category": "negative",
+      "description": "Declares excluded feature KHR_materials_specular as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "KHR_materials_specular",
+      "sha256": "4b13dd3448bf74b87dfd15789170bfe360c28f5d877127dfa1dff8edba13d81d",
+      "byte_size": 720,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_khr_lights_punctual.glb",
+      "category": "negative",
+      "description": "Declares excluded feature KHR_lights_punctual as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "KHR_lights_punctual",
+      "sha256": "4e95335feb55a93ec030671667b2731d376308d7d7aca89c18f20216929812af",
+      "byte_size": 716,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_ext_mesh_gpu_instancing.glb",
+      "category": "negative",
+      "description": "Declares excluded feature EXT_mesh_gpu_instancing as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "EXT_mesh_gpu_instancing",
+      "sha256": "32aed56f7dcea0924436eaa493f282b0cf1a748a302395d56589ce4c8c820402",
+      "byte_size": 724,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_khr_materials_variants.glb",
+      "category": "negative",
+      "description": "Declares excluded feature KHR_materials_variants as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "KHR_materials_variants",
+      "sha256": "a0861c3914e1d965ef84559871326c249ac6a7a64a36211a04162eb89eb667d5",
+      "byte_size": 720,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_khr_xmp_json_ld.glb",
+      "category": "negative",
+      "description": "Declares excluded feature KHR_xmp_json_ld as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "KHR_xmp_json_ld",
+      "sha256": "7b964825365f0b3baec3eebac56aa1f42ad792a11cb414d9a4d0513f843b7462",
+      "byte_size": 708,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_ext_structural_metadata.glb",
+      "category": "negative",
+      "description": "Declares excluded feature EXT_structural_metadata as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "EXT_structural_metadata",
+      "sha256": "b9c742a810634e6debc69b916f1c29b169ac862398f2beee6e7bdee9f0c85554",
+      "byte_size": 724,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_ext_mesh_features.glb",
+      "category": "negative",
+      "description": "Declares excluded feature EXT_mesh_features as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "EXT_mesh_features",
+      "sha256": "bc83ee07d187598fb07e332e6a472f2d042addac0bd6814a4aed3fbddd0fbd51",
+      "byte_size": 712,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_ext_instance_features.glb",
+      "category": "negative",
+      "description": "Declares excluded feature EXT_instance_features as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "EXT_instance_features",
+      "sha256": "dfc37486a73a07c1912c07369abd870d2e96e4dfdceb085cd658ba804acd649d",
+      "byte_size": 720,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_3dtiles_implicit_tiling.glb",
+      "category": "negative",
+      "description": "Declares excluded feature 3DTILES_implicit_tiling as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "3DTILES_implicit_tiling",
+      "sha256": "5242e3f0b822709bc894303e9e9acdc8ad7774ac5d80741d5cda5b1efbe0f7c6",
+      "byte_size": 724,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_3dtiles_multiple_contents.glb",
+      "category": "negative",
+      "description": "Declares excluded feature 3DTILES_multiple_contents as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "3DTILES_multiple_contents",
+      "sha256": "0d029aeeda494d7fb406fa4b5c928bc16c1e05419c32469d1050800d791daa4d",
+      "byte_size": 728,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/required_extension_3dtiles_metadata.glb",
+      "category": "negative",
+      "description": "Declares excluded feature 3DTILES_metadata as extensionsRequired; the whole tile must fail with no partial primitive.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "3DTILES_metadata",
+      "sha256": "3070a6d162bf7d4f882f6d45a4cf8187b38b2c855f249574bd61cd2c9720d2f8",
+      "byte_size": 708,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/primitive_mode_triangle_strip.glb",
+      "category": "negative",
+      "description": "TRIANGLE_STRIP is outside the profile's single Required primitive mode.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "sha256": "6a70d3c808e37d5107b98dc5ec03432dabc8a12ed3a894e4d706d45e90c2b054",
+      "byte_size": 628,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/non_indexed_primitive.glb",
+      "category": "negative",
+      "description": "The profile requires indexed primitives.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "sha256": "9b9824aa25906ee9549d9d8e69afc31d1bfd5de1c9f3f1f24107c1ae6907ea3d",
+      "byte_size": 616,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/index_out_of_range.glb",
+      "category": "negative",
+      "description": "An index references vertex 7 of a 3-vertex accessor; must fail rather than clamp.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "ACCESSOR_OUT_OF_RANGE",
+      "rule_violated_count": 1,
+      "sha256": "63af20895843715ff7734fea6301d74512a589c972896bbb52ef0649cc3afbf7",
+      "byte_size": 628,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/texcoord_index_one.glb",
+      "category": "negative",
+      "description": "A texture references TEXCOORD_1; only set 0 is in the profile.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "sha256": "e27e948893e2df89bb2e366d5fc22129700e9cab490867355a25ec0c03d5252f",
+      "byte_size": 780,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/animation_present.glb",
+      "category": "negative",
+      "description": "Animations are rejected, not ignored - bind-pose rendering would be partial silent success.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "sha256": "aa7093c3121f667ef367e3101b01daabecdcabd41bfd4c6072db74f87195bf52",
+      "byte_size": 672,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/skin_present.glb",
+      "category": "negative",
+      "description": "Skins are rejected for the same reason as animations.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "sha256": "f1455669f3ba199c1a92159400184b9b2db9e72e7fc3cdd9e2fa6ae1bf78d9fc",
+      "byte_size": 664,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/morph_targets.glb",
+      "category": "negative",
+      "description": "Morph targets are outside the profile.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "sha256": "486f1b489cf25b9ae068652943f933d8c1313de22fcfac02dfe6e176df5266cc",
+      "byte_size": 656,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/sparse_accessor.glb",
+      "category": "negative",
+      "description": "Sparse accessors are outside the profile.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "sha256": "19b7b4af2698f358050c32276f56c767f6a3b18b3b1bd096bdf25d237b20b20b",
+      "byte_size": 724,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/multiple_scenes.glb",
+      "category": "negative",
+      "description": "Exactly one scene is permitted.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "sha256": "16a26cfe40ca597b2d7f6619fe0cec2e588b8e256ed26b1217b5dbaaf71d4e14",
+      "byte_size": 644,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/material_extension.glb",
+      "category": "negative",
+      "description": "KHR_materials_variants is Rejected; it changes rendered meaning so it cannot be ignored.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "sha256": "ce4e7c7057da15a455e10c625ef7b4e5cc0c962d16ec3395458fb02c66159a7d",
+      "byte_size": 756,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/texture_mime_webp.glb",
+      "category": "negative",
+      "description": "image/webp is a Deferred codec; only PNG and JPEG are Required.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "sha256": "a830f2afa2258916364d6092956493697acef2ec773a850f44ddae7a866f9c8a",
+      "byte_size": 808,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/dependency_absolute_uri.glb",
+      "category": "negative",
+      "description": "A scheme-qualified dependency URI; the adapter never opens its own transport.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "DEPENDENCY_ESCAPED_ROOT",
+      "rule_violated_count": 1,
+      "sha256": "0e242225c6b3fd20cc78b2b1ef56fae75f990e04170d507f3653e5f90ad267de",
+      "byte_size": 804,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/dependency_parent_traversal.glb",
+      "category": "negative",
+      "description": "A relative URI that escapes the tileset root after normalization.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "DEPENDENCY_ESCAPED_ROOT",
+      "rule_violated_count": 1,
+      "sha256": "145b6cd088293923e2ff4be7c756ec8e87e73354f63db8346cb662edb2a9927a",
+      "byte_size": 792,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/asset_min_version_too_high.glb",
+      "category": "negative",
+      "description": "asset.minVersion above 2.0 must fail rather than be attempted.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "sha256": "82eb5077348a9fa253dcdbe613ccea9a55b12b5803e21ce8650d09336fc3afaa",
+      "byte_size": 600,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/glb_trailing_chunk.glb",
+      "category": "negative",
+      "description": "An unrecognised third chunk after BIN; trailing chunks are rejected.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "MALFORMED_CONTAINER",
+      "rule_violated_count": 1,
+      "sha256": "c3460422ac1b1cac46dd136dcb2832c3c8722eff1ce8043ee9049f8c111ccc10",
+      "byte_size": 640,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/b3dm_bad_magic_i3dm.b3dm",
+      "category": "negative",
+      "description": "Container magic i3dm; only b3dm is in the profile.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "i3dm",
+      "sha256": "96ed3c4b1e3d373691aaae441dc470ca17cc8f4bdea684cae10d5748d9b55aee",
+      "byte_size": 676,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/b3dm_bad_magic_pnts.b3dm",
+      "category": "negative",
+      "description": "Container magic pnts; only b3dm is in the profile.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "pnts",
+      "sha256": "36fed2d954dd9cde837b132fb921a30f5a555702a2d7895092e96e6f1e4f59da",
+      "byte_size": 676,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/b3dm_bad_magic_cmpt.b3dm",
+      "category": "negative",
+      "description": "Container magic cmpt; only b3dm is in the profile.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "cmpt",
+      "sha256": "a058abca63f56bc072991f10b135d7eca5b6759527f5cc36fcde23fa67f3dd0e",
+      "byte_size": 676,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/b3dm_version_two.b3dm",
+      "category": "negative",
+      "description": "B3DM header version 2; only version 1 is accepted.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "sha256": "768c3ee4e07a141d19a362769c83d24db391bf336eb2c4633b253ba7ca87725b",
+      "byte_size": 676,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/b3dm_rejected_feature_table_position.b3dm",
+      "category": "negative",
+      "description": "POSITION in the feature table is a Rejected key.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "b3dm.feature_table.POSITION",
+      "sha256": "3113fb97cf3f626106685c09f26e498752e541e6762f6fbf6db4e82556bd9cf8",
+      "byte_size": 696,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/b3dm_rejected_feature_table_position_quantized.b3dm",
+      "category": "negative",
+      "description": "POSITION_QUANTIZED in the feature table is a Rejected key.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "b3dm.feature_table.POSITION_QUANTIZED",
+      "sha256": "4ca7d88eb1b97975416e34d36781dceb49a0ed940feaeafc733b93b61538f46c",
+      "byte_size": 704,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/b3dm_rejected_feature_table_normal_up.b3dm",
+      "category": "negative",
+      "description": "NORMAL_UP in the feature table is a Rejected key.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "b3dm.feature_table.NORMAL_UP",
+      "sha256": "96a4d866d0e1ceee288469c803f86d25ca60007e93e18140825b3fea18bc147a",
+      "byte_size": 696,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/b3dm_rejected_feature_table_normal_right.b3dm",
+      "category": "negative",
+      "description": "NORMAL_RIGHT in the feature table is a Rejected key.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "b3dm.feature_table.NORMAL_RIGHT",
+      "sha256": "8d947a8319b841605a98848f45e916b85bebfe4e5ae5b8ca8d3d990abc870e74",
+      "byte_size": 700,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/separate_json.gltf",
+      "category": "negative",
+      "description": "Separate JSON glTF is outside the self-contained GLB/B3DM profile.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "UNSUPPORTED_PROFILE",
+      "rule_violated_count": 1,
+      "excluded_feature": "gltf_separate_json",
+      "sha256": "8865af33426ac9461de7a62beb621bc986237f9463325f1a6f5aee7d743f5e2f",
+      "byte_size": 555,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    },
+    {
+      "name": "negative/glb_truncated.glb",
+      "category": "negative",
+      "description": "GLB truncated inside the BIN chunk; declared length exceeds the file.",
+      "expected_result": "REJECTED",
+      "expected_failure_category": "MALFORMED_CONTAINER",
+      "rule_violated_count": 1,
+      "sha256": "ca70b2336adf1e2643e898b13144e5d6b552db032ee0a257df170527a52aaad0",
+      "byte_size": 612,
+      "licence": "first-party, authored by generate_fixtures.py, no third-party content"
+    }
+  ]
+}

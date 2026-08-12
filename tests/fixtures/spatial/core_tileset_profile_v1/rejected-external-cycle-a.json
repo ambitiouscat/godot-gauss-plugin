@@ -1,0 +1,16 @@
+{
+  "asset": {
+    "version": "1.1"
+  },
+  "geometricError": 100,
+  "root": {
+    "boundingVolume": {
+      "sphere": [0, 0, 0, 10]
+    },
+    "geometricError": 10,
+    "refine": "REPLACE",
+    "content": {
+      "uri": "nested/rejected-external-cycle-b.json"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "gdspatial-spatial-core-only-integration-contract-v1",
+  "contract_id": "gdspatial.core.headless_integration.internal.v1",
+  "status": "technical_preview_internal_contract",
+  "public_classdb_api": false,
+  "execution": {
+    "headless": true,
+    "linked_targets": [
+      "gdspatial_core"
+    ],
+    "compiled_feature_targets": []
+  },
+  "missing_feature": {
+    "content_kinds": [
+      "gaussian",
+      "mesh_3d_tiles"
+    ],
+    "result": "MISSING_FEATURE",
+    "render_ready_allowed": false,
+    "ancestor_retained": true
+  },
+  "fake_adapter_completion": {
+    "upload_completion": "explicit_test_trigger",
+    "decode_or_submission_implies_ready": false,
+    "stale_completion_result": "STALE_GENERATION",
+    "matching_owner_and_generation_required": true,
+    "frame_boundary_required": true,
+    "replace_retains_ancestor_while_incomplete": true,
+    "add_retains_parent_after_child_ready": true
+  },
+  "test_target": "gdspatial_core_only_integration_test",
+  "ctest_name": "gdspatial_core_only_integration"
+}

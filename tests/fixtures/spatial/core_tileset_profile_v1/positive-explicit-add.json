@@ -1,0 +1,27 @@
+{
+  "asset": {
+    "version": "1.1"
+  },
+  "geometricError": 200,
+  "root": {
+    "boundingVolume": {
+      "box": [0, 0, 0, 50, 0, 0, 0, 50, 0, 0, 0, 50]
+    },
+    "geometricError": 100,
+    "refine": "ADD",
+    "content": {
+      "uri": "parent.b3dm"
+    },
+    "children": [
+      {
+        "boundingVolume": {
+          "box": [0, 0, 25, 25, 0, 0, 0, 25, 0, 0, 0, 25]
+        },
+        "geometricError": 0,
+        "content": {
+          "uri": "detail.glb"
+        }
+      }
+    ]
+  }
+}

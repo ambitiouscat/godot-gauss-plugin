@@ -1,0 +1,12 @@
+{
+  "root": {
+    "enuCenterForWGS84": [116.18418608646236, 40.232498008481, 0.0],
+    "enuCenterForGCJ02": [116.19035331311177, 40.2337976447043, 0.0],
+    "geometricError": 1.0,
+    "bounds": [-1.0, -1.0, -1.0, 1.0, 1.0, 1.0],
+    "boundingVolume": {"sphere": [0.0, 0.0, 0.0, 1.0]},
+    "content": {"uri": "../escape.ply"},
+    "refine": "REPLACE",
+    "children": []
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "gdspatial-spatial-core-rollback-contract-v1",
+  "contract_id": "gdspatial.core.restart_only_rollback.internal.v1",
+  "status": "technical_preview_internal_contract",
+  "public_classdb_api": false,
+  "process_policy": {
+    "stop_before_replace": true,
+    "in_process_native_replace_allowed": false,
+    "fresh_process_required_after_replace": true
+  },
+  "replacement": {
+    "unit": "whole_edition_addon_directory_and_native_artifact",
+    "stale_file_policy": "absent_from_replacement_allowlist",
+    "retained_previous_package_outside_project": true
+  },
+  "preservation": {
+    "rewrite_scene_files": false,
+    "delete_or_rewrite_cache_files": false
+  },
+  "fresh_process_assertions": {
+    "bootstrap_instances": 1,
+    "core_instances": 1,
+    "cesium_process_owners": 1,
+    "gdextension_descriptors": 1
+  },
+  "artifact_revision": {
+    "default": "development",
+    "max_bytes": 64,
+    "allowed_pattern": "^[A-Za-z0-9._-]+$"
+  },
+  "runner": "tests/native/edition_skeleton/run_spatial_core_rollback.ps1"
+}

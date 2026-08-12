@@ -1,0 +1,87 @@
+{
+  "schema_version": "gdspatial-gaussian-gdscript-renderer-bridge-v1",
+  "bridge_id": "gdspatial.gaussian.gdscript_glsl_bridge.v1",
+  "renderer_owner": "gdscript_glsl_authoritative",
+  "addon_root": "addons/gdgs",
+  "runtime_entrypoints": {
+    "render_manager": "addons/gdgs/runtime/render/gaussian_render_manager.gd",
+    "asset_loader": "addons/gdgs/runtime/loading/gaussian_asset_loader.gd",
+    "compositor_effect": "addons/gdgs/runtime/compositor/gaussian_compositor_effect.gd"
+  },
+  "method_contracts": [
+    {
+      "entrypoint": "render_manager",
+      "method": "register_splat_node"
+    },
+    {
+      "entrypoint": "render_manager",
+      "method": "unregister_splat_node"
+    },
+    {
+      "entrypoint": "render_manager",
+      "method": "mark_resource_dirty"
+    },
+    {
+      "entrypoint": "render_manager",
+      "method": "mark_transform_dirty"
+    },
+    {
+      "entrypoint": "render_manager",
+      "method": "set_renderer_mode"
+    },
+    {
+      "entrypoint": "render_manager",
+      "method": "get_renderer_mode"
+    },
+    {
+      "entrypoint": "render_manager",
+      "method": "get_renderer_mode_error"
+    },
+    {
+      "entrypoint": "render_manager",
+      "method": "shutdown"
+    },
+    {
+      "entrypoint": "asset_loader",
+      "method": "request_load"
+    },
+    {
+      "entrypoint": "asset_loader",
+      "method": "cancel_request"
+    },
+    {
+      "entrypoint": "asset_loader",
+      "method": "release_lease"
+    },
+    {
+      "entrypoint": "asset_loader",
+      "method": "shutdown"
+    },
+    {
+      "entrypoint": "compositor_effect",
+      "method": "_render_callback"
+    }
+  ],
+  "required_assets": [
+    "addons/gdgs/runtime/render/gaussian_render_manager.gd",
+    "addons/gdgs/runtime/render/gaussian_page_registry.gd",
+    "addons/gdgs/runtime/loading/gaussian_asset_loader.gd",
+    "addons/gdgs/runtime/compositor/gaussian_compositor_effect.gd",
+    "addons/gdgs/runtime/render/shaders/compute/gsplat_projection.glsl",
+    "addons/gdgs/runtime/render/shaders/compute/gsplat_render.glsl",
+    "addons/gdgs/runtime/compositor/shaders/gaussian_composite.glsl"
+  ],
+  "native_scope": [
+    "compiled_feature_identity",
+    "bridge_contract_validation",
+    "lifecycle_generation_and_shutdown_coordination"
+  ],
+  "gdscript_glsl_scope": [
+    "source_loading",
+    "scene_registration",
+    "projection_and_sorting",
+    "rendering_device_resources",
+    "compositor_output"
+  ],
+  "contract_status": "technical_preview_skeleton"
+}

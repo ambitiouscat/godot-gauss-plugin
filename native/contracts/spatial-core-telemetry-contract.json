@@ -1,0 +1,55 @@
+{
+  "schema_version": "gdspatial-spatial-telemetry-contract-v1",
+  "contract_id": "gdspatial.core.telemetry.internal.v1",
+  "status": "technical_preview_internal_contract",
+  "public_classdb_api": false,
+  "scope": "process",
+  "producer_threading": "concurrent_numeric_enum_only",
+  "snapshot_threading": "concurrent_copy",
+  "payload_policy": {
+    "arbitrary_text_fields_allowed": false,
+    "uri_fields_allowed": false,
+    "header_fields_allowed": false,
+    "query_fields_allowed": false,
+    "authorization_values_allowed": false,
+    "configured_secret_values_allowed": false
+  },
+  "structured_domains": [
+    "ownership",
+    "request",
+    "cache",
+    "tile_state",
+    "budget",
+    "cancellation",
+    "retry",
+    "timing",
+    "error"
+  ],
+  "composition_authority": {
+    "ownership": "process_ownership_registry",
+    "request_cache_retry": "process_accessor_snapshots",
+    "budget": "device_world_view_budget_coordinators",
+    "tile_state_cancellation_timing_error": "registered_core_and_feature_producers",
+    "duplicate_accounting_allowed": false
+  },
+  "stable_error_categories": [
+    "INVALID_INPUT",
+    "UNSUPPORTED_CONTENT",
+    "BUDGET_FAILURE",
+    "NETWORK_FAILURE",
+    "MISSING_FEATURE",
+    "DEVICE_FAILURE",
+    "SECURITY_POLICY",
+    "RESOURCE_LIMIT",
+    "CANCELLED",
+    "INTERNAL_FAILURE"
+  ],
+  "timing_unit": "nanoseconds",
+  "limits": {
+    "max_recent_error_events": 4096,
+    "max_single_timing_nanoseconds": 604800000000000
+  },
+  "overflow_policy": "reject_without_partial_mutation",
+  "error_retention_policy": "bounded_drop_oldest_with_counter",
+  "test_target": "gdspatial_telemetry_test"
+}

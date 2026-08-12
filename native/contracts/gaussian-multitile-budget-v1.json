@@ -1,0 +1,115 @@
+{
+  "schema_version": "gdspatial-gaussian-multitile-budget-policy-v1",
+  "policy_id": "gdspatial.gaussian.multitile_budget.reference_high.v1",
+  "status": "frozen_technical_policy",
+  "public_classdb_api": false,
+  "validation_basis": "static_policy_and_opt_in_runtime_tests",
+  "profile": {
+    "name": "reference_high",
+    "required_device_memory_floor_bytes": 8589934592,
+    "dg5b_reference_gpu": "NVIDIA GeForce RTX 4070",
+    "linux_llvmpipe_performance_claim": false
+  },
+  "required_configuration_fields": [
+    "total_device_budget_bytes",
+    "resident_bytes",
+    "staging_bytes",
+    "upload_bytes_per_frame",
+    "overlap_pairs_per_view",
+    "sort_workspace_bytes_per_view",
+    "incremental_transition_workspace_bytes_per_view",
+    "transition_reserve_limit_bytes",
+    "quarantined_bytes",
+    "maximum_page_bytes",
+    "maximum_active_views",
+    "maximum_pending_uploads",
+    "allocation_alignment_bytes",
+    "page_size_classes_bytes",
+    "external_fragmentation_ratio_limit"
+  ],
+  "limits": {
+    "total_device_budget_bytes": 6442450944,
+    "resident_bytes": 3221225472,
+    "staging_bytes": 268435456,
+    "upload_bytes_per_frame": 67108864,
+    "overlap_pairs_per_view": 8388608,
+    "sort_workspace_bytes_per_view": 536870912,
+    "incremental_transition_workspace_bytes_per_view": 16777216,
+    "transition_reserve_limit_bytes": 1073741824,
+    "quarantined_bytes": 536870912,
+    "maximum_page_bytes": 268435456,
+    "maximum_active_views": 2,
+    "maximum_pending_uploads": 16,
+    "allocation_alignment_bytes": 256,
+    "page_size_classes_bytes": [
+      262144,
+      524288,
+      1048576,
+      2097152,
+      4194304,
+      8388608,
+      16777216,
+      33554432,
+      67108864,
+      134217728,
+      268435456
+    ],
+    "external_fragmentation_ratio_limit": 0.5,
+    "external_fragmentation_ratio_scale": 1000000,
+    "external_fragmentation_ratio_limit_scaled": 500000
+  },
+  "validation": {
+    "absent_required_field": "MISSING_REQUIRED_FIELD",
+    "zero_required_value": "ZERO_FORBIDDEN",
+    "auto_value": "AUTO_FORBIDDEN",
+    "unknown_field": "UNKNOWN_FIELD",
+    "duplicate_field": "DUPLICATE_FIELD",
+    "invalid_number": "INVALID_NUMBER",
+    "invalid_relationship": "INVALID_RELATIONSHIP",
+    "invalid_page_size_classes": "INVALID_PAGE_SIZE_CLASSES",
+    "arithmetic_overflow": "ARITHMETIC_OVERFLOW",
+    "unknown_fields_allowed": false,
+    "implicit_default_for_missing_field": false,
+    "implicit_budget_growth": false,
+    "implicit_compaction_or_relocation": false
+  },
+  "relationships": [
+    "upload_bytes_per_frame <= staging_bytes",
+    "maximum_page_bytes <= staging_bytes",
+    "maximum_page_bytes <= resident_bytes",
+    "transition_reserve_limit_bytes <= total_device_budget_bytes",
+    "resident_bytes + staging_bytes + maximum_active_views * sort_workspace_bytes_per_view + quarantined_bytes <= total_device_budget_bytes",
+    "maximum_active_views * incremental_transition_workspace_bytes_per_view <= transition_reserve_limit_bytes",
+    "page_size_classes_bytes are unique ascending powers of two",
+    "every page size class is aligned to allocation_alignment_bytes",
+    "last page size class equals maximum_page_bytes",
+    "0 < external_fragmentation_ratio_limit < 1"
+  ],
+  "accounting": {
+    "steady_committed": [
+      "retained_active_pages",
+      "other_non_transition_resident_pages",
+      "existing_per_view_workspace"
+    ],
+    "transition_delta": [
+      "incoming_replacement_pages",
+      "upload_staging_peak",
+      "pending_retirement_bytes",
+      "incremental_per_view_transition_workspace",
+      "transition_alignment_and_metadata"
+    ],
+    "admission_rules": [
+      "steady_committed + transition_delta <= total_device_budget_bytes",
+      "transition_delta <= transition_reserve_limit_bytes"
+    ],
+    "transition_reserve_is_additional_physical_memory": false,
+    "each_physical_byte_category_count": 1
+  },
+  "implementation": {
+    "header": "native/include/gdspatial/gaussian/gaussian_renderer_budget.h",
+    "source": "native/src/features/gaussian/gaussian_renderer_budget.cpp",
+    "test": "native/tests/gaussian_renderer_budget_test.cpp",
+    "target": "gdspatial_gaussian_renderer",
+    "test_target": "gdspatial_gaussian_renderer_budget_test"
+  }
+}

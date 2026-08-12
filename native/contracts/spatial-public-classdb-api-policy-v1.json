@@ -1,0 +1,312 @@
+{
+  "schema_version": "gdspatial-public-classdb-api-policy-v1",
+  "policy_id": "gdspatial-public-classdb-api-v1",
+  "status": "public_frozen_technical_policy",
+  "change_id": "add-spatial-streaming-core",
+  "task": "1.4",
+  "product_prefix": "GDSpatial",
+  "public_classes": [
+    {
+      "name": "GDSpatialTileset3D",
+      "base": "Node3D",
+      "purpose": "One explicitly loaded continuous Cesium tileset.",
+      "properties": [
+        {"name": "source_uri", "type": "String", "access": "read_write"},
+        {"name": "georeference_path", "type": "NodePath", "access": "read_write", "valid_type": "GDSpatialGeoreference3D"},
+        {"name": "streaming_state", "type": "int", "access": "read_only", "enum": "StreamingState"},
+        {"name": "generation", "type": "int", "access": "read_only"},
+        {"name": "root_ready", "type": "bool", "access": "read_only"},
+        {"name": "first_content_ready", "type": "bool", "access": "read_only"},
+        {"name": "streaming_paused", "type": "bool", "access": "read_only"}
+      ],
+      "methods": [
+        {"signature": "request_load() -> bool"},
+        {"signature": "pause_streaming() -> bool"},
+        {"signature": "resume_streaming() -> bool"},
+        {"signature": "unload() -> bool"},
+        {"signature": "get_streaming_state() -> int"},
+        {"signature": "get_generation() -> int"},
+        {"signature": "is_root_ready() -> bool"},
+        {"signature": "is_first_content_ready() -> bool"},
+        {"signature": "is_streaming_paused() -> bool"},
+        {"signature": "get_streaming_stats() -> Dictionary"},
+        {"signature": "get_last_error() -> Dictionary"}
+      ],
+      "signals": [
+        {"signature": "streaming_state_changed(previous_state: int, current_state: int, generation: int)"},
+        {"signature": "streaming_paused_changed(paused: bool, generation: int)"},
+        {"signature": "root_ready(generation: int)"},
+        {"signature": "first_content_ready(generation: int)"},
+        {"signature": "view_quiescent(view_path: NodePath, generation: int)"},
+        {"signature": "streaming_stats_changed(stats: Dictionary)"},
+        {"signature": "streaming_failed(error: Dictionary)"},
+        {"signature": "unloaded(generation: int)"}
+      ],
+      "enums": {
+        "StreamingState": [
+          {"name": "UNLOADED", "value": 0},
+          {"name": "LOADING_ROOT", "value": 1},
+          {"name": "STREAMING", "value": 2},
+          {"name": "STOPPING", "value": 3},
+          {"name": "FAILED", "value": 4}
+        ]
+      }
+    },
+    {
+      "name": "GDSpatialGeoreference3D",
+      "base": "Node3D",
+      "purpose": "One explicit double-precision WGS84/ECEF/local georeference whose global transform is the georeference-to-world transform.",
+      "properties": [
+        {"name": "origin_longitude_degrees", "type": "float", "access": "read_write"},
+        {"name": "origin_latitude_degrees", "type": "float", "access": "read_write"},
+        {"name": "origin_ellipsoidal_height_m", "type": "float", "access": "read_write"},
+        {"name": "configured", "type": "bool", "access": "read_only"},
+        {"name": "georeference_generation", "type": "int", "access": "read_only"},
+        {"name": "origin_rebase_generation", "type": "int", "access": "read_only"},
+        {"name": "world_transform_generation", "type": "int", "access": "read_only"}
+      ],
+      "methods": [
+        {"signature": "apply_origin() -> bool"},
+        {"signature": "rebase_origin(east_m: float, up_m: float, south_m: float) -> bool"},
+        {"signature": "get_origin_snapshot() -> Dictionary"},
+        {"signature": "get_last_error() -> Dictionary"}
+      ],
+      "signals": [
+        {"signature": "origin_configured(generation: int)"},
+        {"signature": "origin_rebased(event: Dictionary)"},
+        {"signature": "georeference_transform_changed(generation: int)"},
+        {"signature": "georeference_failed(error: Dictionary)"}
+      ]
+    },
+    {
+      "name": "GDSpatialAnchor3D",
+      "base": "Node3D",
+      "purpose": "One explicitly registered ECEF-authoritative scene anchor.",
+      "properties": [
+        {"name": "georeference_path", "type": "NodePath", "access": "read_write", "valid_type": "GDSpatialGeoreference3D"},
+        {"name": "coordinate_space", "type": "int", "access": "read_write", "enum": "CoordinateSpace"},
+        {"name": "longitude_degrees", "type": "float", "access": "read_write"},
+        {"name": "latitude_degrees", "type": "float", "access": "read_write"},
+        {"name": "ellipsoidal_height_m", "type": "float", "access": "read_write"},
+        {"name": "ecef_x_m", "type": "float", "access": "read_write"},
+        {"name": "ecef_y_m", "type": "float", "access": "read_write"},
+        {"name": "ecef_z_m", "type": "float", "access": "read_write"},
+        {"name": "registered", "type": "bool", "access": "read_only"}
+      ],
+      "methods": [
+        {"signature": "register_anchor() -> bool"},
+        {"signature": "unregister_anchor() -> bool"},
+        {"signature": "get_anchor_snapshot() -> Dictionary"},
+        {"signature": "get_last_error() -> Dictionary"}
+      ],
+      "signals": [
+        {"signature": "anchor_registration_changed(registered: bool, origin_rebase_generation: int)"},
+        {"signature": "anchor_updated(origin_rebase_generation: int)"},
+        {"signature": "anchor_failed(error: Dictionary)"}
+      ],
+      "enums": {
+        "CoordinateSpace": [
+          {"name": "WGS84", "value": 0},
+          {"name": "ECEF", "value": 1}
+        ]
+      }
+    },
+    {
+      "name": "GDSpatialView3D",
+      "base": "Node",
+      "purpose": "One explicitly registered runtime camera and viewport view.",
+      "properties": [
+        {"name": "camera_path", "type": "NodePath", "access": "read_write", "valid_type": "Camera3D"},
+        {"name": "registered", "type": "bool", "access": "read_only"},
+        {"name": "valid_input", "type": "bool", "access": "read_only"},
+        {"name": "generation", "type": "int", "access": "read_only"}
+      ],
+      "methods": [
+        {"signature": "register_view() -> bool"},
+        {"signature": "unregister_view() -> bool"},
+        {"signature": "get_view_snapshot() -> Dictionary"},
+        {"signature": "get_last_error() -> Dictionary"}
+      ],
+      "signals": [
+        {"signature": "view_registration_changed(registered: bool)"},
+        {"signature": "view_input_changed(generation: int)"},
+        {"signature": "view_invalid(error: Dictionary)"}
+      ]
+    }
+  ],
+  "streaming_contract": {
+    "construction_performs_resource_access": false,
+    "scene_entry_performs_resource_access": false,
+    "visibility_performs_resource_access": false,
+    "editor_selection_performs_resource_access": false,
+    "view_registration_performs_resource_access": false,
+    "only_load_entry": "GDSpatialTileset3D.request_load",
+    "allowed_source_uri_schemes": ["res", "https"],
+    "state_transitions": [
+      "UNLOADED -> LOADING_ROOT -> STREAMING",
+      "UNLOADED -> LOADING_ROOT -> FAILED",
+      "FAILED -> LOADING_ROOT on a new explicit request_load",
+      "LOADING_ROOT|STREAMING|FAILED -> STOPPING -> UNLOADED on unload"
+    ],
+    "pause_semantics": "Pause rejects new view-driven content admission while preserving already admitted resident and displayable content.",
+    "unload_semantics": "Unload closes admission, invalidates the owner generation, logically cancels work, drains worker/main/render/RD retirement, releases ownership in reverse order, and only then emits unloaded.",
+    "generation_rule": "Every accepted request_load and every accepted unload of a live generation advances a monotonically increasing generation. Events and completions not matching the current owner and generation cannot mutate readiness, visibility, statistics, or errors.",
+    "readiness_rule": "Only current-generation feature GPU-completion evidence can make content render-ready. REPLACE switches at a frame boundary only when the current selected replacement set is ready; ADD never suppresses its parent.",
+    "method_result_rules": {
+      "request_load": "Returns true only when UNLOADED or FAILED accepts a new generation and enters LOADING_ROOT. Other states return false with INVALID_INPUT code INVALID_STATE and do not mutate the active generation.",
+      "pause_streaming": "Returns true while STREAMING, including an already-paused idempotent call. It emits streaming_paused_changed only when the value changes. Other states return false.",
+      "resume_streaming": "Returns true while STREAMING, including an already-resumed idempotent call. It emits streaming_paused_changed only when the value changes. Other states return false.",
+      "unload": "Returns true without mutation when already UNLOADED. A live LOADING_ROOT, STREAMING, or FAILED owner accepts unload, advances generation, enters STOPPING, and emits unloaded only after reverse drain reaches UNLOADED. Repeated STOPPING calls return true without another generation change.",
+      "property_setters": "Rejected configuration setters retain the previous value, report INVALID_INPUT with a stable detail code, and never trigger source access."
+    },
+    "streaming_stats_emission": "At most once per process frame per tileset, only when at least one required key changes."
+  },
+  "error_contract": {
+    "enum_name": "ErrorCategory",
+    "values": [
+      {"name": "NONE", "value": 0},
+      {"name": "INVALID_INPUT", "value": 1},
+      {"name": "UNSUPPORTED_CONTENT", "value": 2},
+      {"name": "BUDGET_FAILURE", "value": 3},
+      {"name": "NETWORK_FAILURE", "value": 4},
+      {"name": "MISSING_FEATURE", "value": 5},
+      {"name": "DEVICE_FAILURE", "value": 6},
+      {"name": "SECURITY_POLICY", "value": 7},
+      {"name": "RESOURCE_LIMIT", "value": 8},
+      {"name": "CANCELLED", "value": 9},
+      {"name": "INTERNAL_FAILURE", "value": 10}
+    ],
+    "last_error_schema": {
+      "category": "int ErrorCategory",
+      "code": "StringName",
+      "message": "redacted String",
+      "retryable": "bool",
+      "generation": "int"
+    },
+    "category_compatibility": "Names and numeric values are frozen. New detail codes may be added inside an existing category without changing category meaning.",
+    "redaction": "Messages and codes never contain source URIs, query strings, headers, credentials, tokens, cache partition secrets, or configured secret values."
+  },
+  "dictionary_schemas": {
+    "streaming_stats_required_keys": {
+      "generation": "int",
+      "state": "int StreamingState",
+      "paused": "bool",
+      "registered_views": "int",
+      "selected_tiles": "int",
+      "resident_tiles": "int",
+      "loading_tiles": "int",
+      "failed_tiles": "int",
+      "cpu_bytes": "int",
+      "gpu_bytes": "int",
+      "pending_retirement_bytes": "int"
+    },
+    "origin_rebased_required_keys": {
+      "sequence": "int",
+      "origin_rebase_generation": "int",
+      "previous_east_m": "float",
+      "previous_up_m": "float",
+      "previous_south_m": "float",
+      "current_east_m": "float",
+      "current_up_m": "float",
+      "current_south_m": "float",
+      "delta_east_m": "float",
+      "delta_up_m": "float",
+      "delta_south_m": "float",
+      "affected_anchors": "int"
+    },
+    "compatibility": "Required keys and their meanings are frozen; additive keys are allowed. Consumers must ignore unknown keys."
+  },
+  "ownership_table": [
+    {
+      "level": "process",
+      "public_type": null,
+      "internal_owner": "SpatialProcessServices",
+      "cardinality": "exactly one per loaded Edition process",
+      "identity_source": "Edition bootstrap",
+      "teardown": "last after all device domains drain"
+    },
+    {
+      "level": "rendering_device",
+      "public_type": null,
+      "internal_owner": "SpatialBudgetCoordinator device domain",
+      "cardinality": "exactly one per actual RenderingDevice",
+      "identity_source": "Godot ObjectID resolved internally",
+      "teardown": "after all worlds, views, tilesets, feature arenas, and tickets on the device drain"
+    },
+    {
+      "level": "world",
+      "public_type": null,
+      "internal_owner": "SpatialWorldRuntime",
+      "cardinality": "exactly one per actual World3D plus RenderingDevice pair",
+      "identity_source": "GDSpatialTileset3D or GDSpatialView3D scene binding; no user owner ID",
+      "teardown": "after child tilesets and views drain"
+    },
+    {
+      "level": "tileset",
+      "public_type": "GDSpatialTileset3D",
+      "internal_owner": "SpatialTilesetInstance",
+      "cardinality": "exactly one per live public tileset node after accepted request_load",
+      "identity_source": "engine-generated owner ID; never serialized or user supplied",
+      "teardown": "unload or exit-tree drains generation, Cesium, feature work, budgets, credits, and callbacks before releasing world lease"
+    },
+    {
+      "level": "view",
+      "public_type": "GDSpatialView3D",
+      "internal_owner": "SpatialViewContext",
+      "cardinality": "exactly one per explicitly registered runtime view; editor provider uses the same internal contract without a public scene node",
+      "identity_source": "resolved Camera3D, Viewport, World3D, and RenderingDevice ObjectIDs",
+      "teardown": "explicit unregister or exit-tree releases selected set and workspace before world lease"
+    },
+    {
+      "level": "georeference",
+      "public_type": "GDSpatialGeoreference3D",
+      "internal_owner": "SpatialGeoreference",
+      "cardinality": "exactly one per configured public georeference node",
+      "identity_source": "engine-generated owner ID and explicit public node path",
+      "teardown": "all anchor registrations and dependent tileset leases must release before the georeference owner"
+    },
+    {
+      "level": "anchor",
+      "public_type": "GDSpatialAnchor3D",
+      "internal_owner": "SpatialGeoreference anchor registration",
+      "cardinality": "exactly one registration per explicitly registered public anchor node",
+      "identity_source": "engine-generated owner ID and required georeference_path",
+      "teardown": "unregister or exit-tree before georeference teardown"
+    }
+  ],
+  "binding_rules": {
+    "raw_owner_ids_public": false,
+    "process_shutdown_public": false,
+    "default_camera_fallback": false,
+    "parent_inference_for_georeference": false,
+    "required_georeference_resolution": "GDSpatialTileset3D and GDSpatialAnchor3D resolve their non-empty georeference_path to GDSpatialGeoreference3D in the same SceneTree.",
+    "runtime_view_resolution": "GDSpatialView3D resolves a non-empty camera_path to Camera3D, then obtains its actual Viewport, World3D, scenario/space RIDs, and RenderingDevice.",
+    "editor_view_resolution": "The editor plugin explicitly registers its editor camera provider through the same internal SpatialViewContext contract; it never serializes a GDSpatialView3D into the user scene."
+  },
+  "mutation_rules": {
+    "tileset_configuration": "source_uri and georeference_path may change only in UNLOADED or FAILED. Rejected setters preserve the previous value and publish INVALID_INPUT.",
+    "georeference_origin": "Origin fields are double-precision Variant floats. apply_origin is accepted once per configured owner; changing identity requires dependents to unload and the georeference to be recreated.",
+    "anchor_configuration": "Coordinate values and georeference_path may change only while unregistered.",
+    "view_configuration": "camera_path may change only while unregistered."
+  },
+  "compatibility_policy": {
+    "class_names": "frozen",
+    "method_property_signal_names": "frozen",
+    "method_signatures": "frozen",
+    "enum_names_and_values": "frozen",
+    "dictionary_required_keys": "frozen",
+    "dictionary_additive_keys": "allowed",
+    "new_optional_methods_or_signals": "require a new reviewed ABI revision",
+    "breaking_changes": "require a new major policy revision and explicit migration plan"
+  },
+  "explicit_exclusions": [
+    "No public SpatialProcessServices3D or SpatialWorldRuntime3D class.",
+    "No public RenderingDevice owner IDs, world IDs, tileset IDs, view IDs, anchor IDs, or composite IDs.",
+    "No public begin_shutdown or finish_shutdown for the process singleton.",
+    "No implicit source load from construction, scene entry, visibility, editor selection, georeference binding, or view registration.",
+    "No global 100-percent progress claim for an open-ended continuous tileset.",
+    "No automatic default-camera selection or parent-based georeference inference.",
+    "No Vector3 representation for WGS84 or ECEF authoritative coordinates.",
+    "No claim that Gaussian or Mesh feature adapters are production-bound by this ABI policy."
+  ]
+}

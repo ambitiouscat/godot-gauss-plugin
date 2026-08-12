@@ -1,0 +1,52 @@
+{
+  "schema": "gdspatial-mesh-rendered-golden-signatures-v1",
+  "profile": "gdspatial.mesh.profile.v1",
+  "profile_sha256": "7b1a6792404be735136fdeefb4f8e7ea20ebba82262847f0e5a3645859b7f405",
+  "approved_fixture_manifest_sha256": "9df3c418c2747329f4a30a785edbfdde4c65a96d3845f01ab8da5280191e482b",
+  "viewport": {
+    "width": 640,
+    "height": 480
+  },
+  "derivation": "Stored from independent Windows Vulkan and Linux/WSL Vulkan runs; both produced the same signatures. Tolerances permit small rasterization differences without accepting missing or displaced geometry.",
+  "signatures": {
+    "glb": {
+      "foreground_pixels": 2016,
+      "min_x": 299,
+      "min_y": 198,
+      "max_x": 361,
+      "max_y": 260,
+      "background_rgba": [31, 36, 46, 255],
+      "foreground_rgb_sum": [0, 0, 0],
+      "max_foreground_pixel_delta": 64,
+      "max_bound_delta": 2,
+      "max_background_channel_delta": 2,
+      "max_foreground_rgb_sum_delta": 4032
+    },
+    "b3dm": {
+      "foreground_pixels": 1953,
+      "min_x": 320,
+      "min_y": 178,
+      "max_x": 381,
+      "max_y": 239,
+      "background_rgba": [31, 36, 46, 255],
+      "foreground_rgb_sum": [0, 0, 0],
+      "max_foreground_pixel_delta": 64,
+      "max_bound_delta": 2,
+      "max_background_channel_delta": 2,
+      "max_foreground_rgb_sum_delta": 3906
+    },
+    "relative": {
+      "foreground_pixels": 31500,
+      "min_x": 195,
+      "min_y": 177,
+      "max_x": 444,
+      "max_y": 302,
+      "background_rgba": [31, 36, 46, 255],
+      "foreground_rgb_sum": [6426000, 3213000, 1606500],
+      "max_foreground_pixel_delta": 256,
+      "max_bound_delta": 2,
+      "max_background_channel_delta": 2,
+      "max_foreground_rgb_sum_delta": 128280
+    }
+  }
+}

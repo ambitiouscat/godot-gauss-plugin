@@ -1,0 +1,16 @@
+; Copied into an isolated artifact directory by run_editor_scan.ps1.
+
+config_version=5
+
+[application]
+
+config/name="gdgs Editor Scan Baseline"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gdgs/plugin.cfg")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

@@ -1,0 +1,73 @@
+{
+  "schema": "gdgs-lazy-load-baseline-summary-v1",
+  "captured_at": "2026-07-20T01:45:00+08:00",
+  "repository_commit": "e11f8987b6f914532d166661ffa015b377b6559a",
+  "environment": {
+    "os": "Microsoft Windows 10 Pro 10.0.19045",
+    "cpu": "Intel(R) Core(TM) i5-14400F",
+    "logical_cpu_count": 16,
+    "system_memory_bytes": 34130698240,
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "gpu_driver": "610.47",
+    "gpu_memory_mib": 12282,
+    "godot": "4.7.stable.mono.custom_build.73a83b7b9"
+  },
+  "isolated_editor_scan": {
+    "fixture": "valid_standard_3.ply",
+    "fixture_bytes": 566,
+    "fixture_sha256": "347414ab33056c86a371f7c25e7e0a0a2fa2c2823d379dc2917dcf0c469b7811",
+    "point_count": 3,
+    "wall_time_ms": 4251.8561,
+    "automatic_import_invocations": 1,
+    "automatic_decoder_invocations": 1,
+    "automatic_builder_invocations": 1,
+    "generated_gaussian_resource_bytes": 1973,
+    "generated_gaussian_resource_sha256": "3daac5f8e2d66fb53509671550270f800c2d36faf2a31d172af8d1516899ae40"
+  },
+  "legacy_39_file_dataset": {
+    "tileset_bytes": 77199,
+    "tileset_sha256": "e55c27caf6f08112ae8db32a07e3fb49c65ea2f241d5f919b90c32e628057201",
+    "ply_count": 39,
+    "point_count": 8416764,
+    "vertex_stride_bytes": 68,
+    "source_bytes": 572356150,
+    "import_metadata_count": 39,
+    "imported_resource_count": 39,
+    "imported_resource_bytes": 4141067271,
+    "first_imported_at": "2026-07-19T17:00:40.6042764+08:00",
+    "last_imported_at": "2026-07-19T17:16:54.1568252+08:00",
+    "observed_output_timestamp_span_seconds": 973.5525488,
+    "current_serialized_payload_bytes": 4141047888,
+    "current_serialized_bytes_per_splat": 492,
+    "current_one_render_state_gpu_model_bytes_1920x1080": 4035298736,
+    "redistribution_status": "Local acceptance dataset only; redistribution rights have not been established"
+  },
+  "representative_single_file": {
+    "source": "ldg_plys/17_107840_36239.ply",
+    "source_bytes": 9125132,
+    "source_sha256": "9ad39de9ff55307a7d5287ca37529acf2ed39c0675f1e9d7fa5e81551c70c385",
+    "point_count": 134187,
+    "decode_usec": 13736679,
+    "build_usec": 1305369,
+    "decode_and_build_usec": 15042048,
+    "publication_registry_merge_usec": 42851,
+    "unload_registry_release_usec": 5861,
+    "static_memory_before_bytes": 25187434,
+    "static_memory_peak_bytes": 126645430,
+    "static_memory_after_unload_next_frame_bytes": 25201850,
+    "current_serialized_payload_bytes": 66020004,
+    "registry_canonical_payload_bytes": 32204880,
+    "current_gpu_model_bytes_1920x1080": 105213656
+  },
+  "fixture_provenance": {
+    "manifest": "tests/fixtures/gaussian/manifest.json",
+    "origin": "Deterministically generated in-repository; no third-party source data",
+    "hashes_locked": true
+  },
+  "limitations": [
+    "The 39-file scan duration is reconstructed from existing imported-resource timestamps; the collector does not delete or rebuild the user's .godot cache.",
+    "Single-file publication is the CPU registry merge in headless mode; it does not allocate a Vulkan render state.",
+    "GPU figures mirror the current GaussianGpuStateCache allocation formula and exclude driver allocation granularity and hidden driver memory.",
+    "Godot static-memory counters are not operating-system RSS."
+  ]
+}

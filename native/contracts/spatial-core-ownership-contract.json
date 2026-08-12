@@ -1,0 +1,40 @@
+{
+  "schema_version": "gdspatial-spatial-ownership-contract-v1",
+  "contract_id": "gdspatial.spatial_core.ownership.internal.v1",
+  "status": "technical_preview_internal_contract",
+  "public_classdb_api": false,
+  "process_owner_id": 1,
+  "hierarchy": [
+    "process",
+    "rendering_device",
+    "world",
+    "tileset_or_view"
+  ],
+  "parent_rules": {
+    "rendering_device": "process",
+    "world": "rendering_device",
+    "tileset": "world",
+    "view": "world"
+  },
+  "cardinality": {
+    "process_per_binary": 1,
+    "device_domain_per_rendering_device": 1,
+    "world_runtime_per_world_and_device": 1,
+    "cesium_tileset_per_tileset_instance": 1,
+    "composite_prepare_owner_per_tileset_instance": 1
+  },
+  "rules": [
+    "Owner IDs are nonzero and unique across all scopes.",
+    "Repeated registration of the same kind and parent is idempotent.",
+    "The same ID with a different kind or parent is a conflict.",
+    "A child cannot register before its exact parent scope exists.",
+    "A parent with live children cannot be removed.",
+    "Shutdown closes admission before reverse-order child removal.",
+    "The process owner releases only after every child scope is gone.",
+    "Views are explicit; no default camera or viewport is synthesized."
+  ],
+  "selection_authority": "cesium_native",
+  "decoded_tile_lru_owner": "cesium_native",
+  "device_arena_owner": "registered_feature_adapter",
+  "test_target": "gdspatial_ownership_contract_test"
+}

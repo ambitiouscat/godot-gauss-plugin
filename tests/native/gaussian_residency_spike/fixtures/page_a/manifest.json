@@ -1,0 +1,81 @@
+{
+  "schema_version": "gdspatial-gaussian-residency-page-a-v1",
+  "fixture_id": "ldg-14_13479_4529-page-a",
+  "storage": {
+    "committed": false,
+    "redistributed": false,
+    "path_hint": "gauss-test/ldg_plys/14_13479_4529.ply",
+    "rights_basis": "User-provided local project input; internal validation only; no redistribution rights assumed.",
+    "provenance": "Original controlled local input; no extraction or byte transformation.",
+    "source_tileset": {
+      "path_hint": "gauss-test/ldg_plys/tileSet.json",
+      "bytes": 77199,
+      "sha256": "e55c27caf6f08112ae8db32a07e3fb49c65ea2f241d5f919b90c32e628057201",
+      "selected_uri": "14_13479_4529.ply"
+    }
+  },
+  "source": {
+    "bytes": 3465151,
+    "sha256": "150f080698b476d2ad54433f722d66258f25a7d73d6a87d48ef2f2c43f50d3a4",
+    "format": "binary_little_endian",
+    "ply_version": "1.0",
+    "line_ending": "LF",
+    "header_bytes": 415,
+    "element": "vertex",
+    "point_count": 50952,
+    "record_stride_bytes": 68,
+    "payload_bytes": 3464736,
+    "properties": [
+      {"type": "float", "name": "x"},
+      {"type": "float", "name": "y"},
+      {"type": "float", "name": "z"},
+      {"type": "float", "name": "nx"},
+      {"type": "float", "name": "ny"},
+      {"type": "float", "name": "nz"},
+      {"type": "float", "name": "f_dc_0"},
+      {"type": "float", "name": "f_dc_1"},
+      {"type": "float", "name": "f_dc_2"},
+      {"type": "float", "name": "opacity"},
+      {"type": "float", "name": "scale_0"},
+      {"type": "float", "name": "scale_1"},
+      {"type": "float", "name": "scale_2"},
+      {"type": "float", "name": "rot_0"},
+      {"type": "float", "name": "rot_1"},
+      {"type": "float", "name": "rot_2"},
+      {"type": "float", "name": "rot_3"}
+    ],
+    "profile": {
+      "id": "graphdeco-float32-dc-only",
+      "position": "float32 x/y/z",
+      "normal": "float32 nx/ny/nz; not a Gaussian rendering authority",
+      "dc_color": "float32 f_dc_0/f_dc_1/f_dc_2",
+      "opacity": "float32 logit",
+      "scale": "float32 natural-log scale_0/scale_1/scale_2",
+      "rotation": "float32 rot_0=w, rot_1=x, rot_2=y, rot_3=z",
+      "sh_degree": 0,
+      "higher_order_sh": false,
+      "list_properties": false
+    },
+    "aabb_min": [
+      -251.04931640625,
+      -207.24444580078125,
+      46.284908294677734
+    ],
+    "aabb_max": [
+      89.85379028320312,
+      415.3600769042969,
+      118.75928497314453
+    ],
+    "finite_float_count": 866184,
+    "non_finite_float_count": 0
+  },
+  "canonical_sizes": {
+    "source_record_bytes": 68,
+    "dg4_model_attribute_bytes": 3668544,
+    "dg4_model_bytes_per_splat": 72,
+    "transitional_v1_bytes_per_splat": 240,
+    "transitional_v1_total_bytes": 12228480,
+    "transitional_v1_is_permanent_cross_module_abi": false
+  },
+  "validation_basis": "metadata_equations_and_optional_local_source_hash"
+}

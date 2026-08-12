@@ -267,7 +267,11 @@ void main() {
 	}
 	barrier();
 
-	for (uint word_index = 0u; word_index < 4u; ++word_index) {
+	// page_id and point_index are already canonical in the stable input and
+	// are not selected by the camera radix passes. Only bin and depth must
+	// cross the ping-pong buffers; diagnostics reconstruct the immutable
+	// suffix from the projection range addressed by the sorted value.
+	for (uint word_index = 0u; word_index < 2u; ++word_index) {
 		for (int i = 0; i < PARTITION_DIVISION; ++i) {
 			local_histogram[local_offsets[i]] =
 				local_keys[i][word_index];

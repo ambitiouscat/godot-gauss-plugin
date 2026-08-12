@@ -1,0 +1,2196 @@
+{
+  "schema_version": "gdspatial-legacy-ldg-test-asset-manifest-v1",
+  "fixture_id": "legacy-ldg-v1-gauss-test-ldg-plys-39",
+  "profile_id": "legacy-ldg-manifest-v1",
+  "rights_and_provenance": {
+    "redistributed": false,
+    "committed_source_bytes": false,
+    "rights_basis": "User-provided local project input; internal validation only; no redistribution rights assumed.",
+    "implementation_provenance": "Manifest and bounds validator are an independent implementation; no digitalearth-dev source, constants, binary or asset is copied."
+  },
+  "acquisition_and_mirror": {
+    "acquisition": "workspace-user-provided Godot project data",
+    "project_relative_locator": "gauss-test/ldg_plys",
+    "validation_argument": "--fixture-root <workspace>/gauss-test/ldg_plys",
+    "controlled_local_mirror": "workspace/gauss-test/ldg_plys",
+    "remote_mirror": null,
+    "redistributable_mirror_available": false
+  },
+  "tileset": {
+    "uri": "tileSet.json",
+    "bytes": 77199,
+    "sha256": "e55c27caf6f08112ae8db32a07e3fb49c65ea2f241d5f919b90c32e628057201",
+    "content_uri_count": 39,
+    "root_refine": "NONE",
+    "enu_center_wgs84": [
+      116.18418608646236,
+      40.232498008481,
+      0
+    ],
+    "enu_center_gcj02": [
+      116.19035331311177,
+      40.2337976447043,
+      0
+    ],
+    "bounds": [
+      -252.76243591308594,
+      -769.3756103515625,
+      45.052642822265625,
+      196.09881591796875,
+      415.8973083496094,
+      124.44902038574219
+    ],
+    "bounding_sphere": [
+      -28.331809997558594,
+      -176.73915100097656,
+      84.7508316040039,
+      634.951198906644
+    ],
+    "sha256_recomputed": "e55c27caf6f08112ae8db32a07e3fb49c65ea2f241d5f919b90c32e628057201",
+    "expected_normalized_node_count": 40,
+    "expected_normalized_content_uri_count": 39,
+    "expected_normalized_root_refine": "ADD",
+    "expected_descendant_replace_count": 39
+  },
+  "vertex_profile": {
+    "format": "binary_little_endian",
+    "version": "1.0",
+    "properties": [
+      {
+        "type": "float",
+        "name": "x"
+      },
+      {
+        "type": "float",
+        "name": "y"
+      },
+      {
+        "type": "float",
+        "name": "z"
+      },
+      {
+        "type": "float",
+        "name": "nx"
+      },
+      {
+        "type": "float",
+        "name": "ny"
+      },
+      {
+        "type": "float",
+        "name": "nz"
+      },
+      {
+        "type": "float",
+        "name": "f_dc_0"
+      },
+      {
+        "type": "float",
+        "name": "f_dc_1"
+      },
+      {
+        "type": "float",
+        "name": "f_dc_2"
+      },
+      {
+        "type": "float",
+        "name": "opacity"
+      },
+      {
+        "type": "float",
+        "name": "scale_0"
+      },
+      {
+        "type": "float",
+        "name": "scale_1"
+      },
+      {
+        "type": "float",
+        "name": "scale_2"
+      },
+      {
+        "type": "float",
+        "name": "rot_0"
+      },
+      {
+        "type": "float",
+        "name": "rot_1"
+      },
+      {
+        "type": "float",
+        "name": "rot_2"
+      },
+      {
+        "type": "float",
+        "name": "rot_3"
+      }
+    ],
+    "profile_sha256": "402c24e88190792944a9b04df35a82f66c6274b09a78abc6e0c56b550b4b438b"
+  },
+  "content_entry_fields": [
+    "uri",
+    "bytes",
+    "sha256",
+    "point_count",
+    "header_bytes",
+    "expected_position_bounds_source_local",
+    "node_path",
+    "geometric_error",
+    "refine",
+    "bounding_volume",
+    "transform_column_major"
+  ],
+  "contents": [
+    {
+      "uri": "14_13479_4529.ply",
+      "bytes": 3465151,
+      "sha256": "150f080698b476d2ad54433f722d66258f25a7d73d6a87d48ef2f2c43f50d3a4",
+      "point_count": 50952,
+      "header_bytes": 415,
+      "expected_position_bounds_source_local": [
+        -251.04931640625,
+        -207.24444580078125,
+        46.284908294677734,
+        89.85379028320312,
+        415.3600769042969,
+        118.75928497314453
+      ],
+      "node_path": "/root/children/0",
+      "geometric_error": 18236,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -85.09149169921875,
+          82.6864242553711,
+          81.59793090820312,
+          328.8023986816406,
+          0,
+          0,
+          0,
+          327.18262481689453,
+          0,
+          0,
+          0,
+          331.392822265625
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "14_13479_4530.ply",
+      "bytes": 2320847,
+      "sha256": "6369bd3f4f7bcf48011ec1446714d35b7982e8e15f361cd4b28f9d71cc051ff6",
+      "point_count": 34124,
+      "header_bytes": 415,
+      "expected_position_bounds_source_local": [
+        -212.60935974121094,
+        -767.825927734375,
+        53.62825012207031,
+        89.8825454711914,
+        -206.79676818847656,
+        111.34832763671875
+      ],
+      "node_path": "/root/children/1",
+      "geometric_error": 18234,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          325.66257095336914,
+          -326.9744873046875,
+          -324.71424102783203,
+          436.99489974975586,
+          0,
+          0,
+          0,
+          438.32281494140625,
+          0,
+          0,
+          0,
+          436.06127166748047
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "14_13480_4529.ply",
+      "bytes": 1005251,
+      "sha256": "e1735037fef7c78d21c2b5b31d215d7fd429ac61d7539e28cd9d83a28cb69925",
+      "point_count": 14777,
+      "header_bytes": 415,
+      "expected_position_bounds_source_local": [
+        89.82477569580078,
+        -206.62718200683594,
+        45.052642822265625,
+        195.65443420410156,
+        379.3067932128906,
+        108.6617202758789
+      ],
+      "node_path": "/root/children/2",
+      "geometric_error": 18236,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -84.60585021972656,
+          84.89896392822266,
+          86.98607635498047,
+          290.9679412841797,
+          0,
+          0,
+          0,
+          290.17830657958984,
+          0,
+          0,
+          0,
+          289.98047637939453
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "14_13480_4530.ply",
+      "bytes": 87386,
+      "sha256": "8c12122e76c082e6af7e6f64f709c7aa3ccb53a55740dd019224bad69886d0b7",
+      "point_count": 1279,
+      "header_bytes": 414,
+      "expected_position_bounds_source_local": [
+        89.88973999023438,
+        -461.9105224609375,
+        65.9101791381836,
+        121.59815979003906,
+        -206.97425842285156,
+        97.32368469238281
+      ],
+      "node_path": "/root/children/3",
+      "geometric_error": 18234,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          168.06671142578125,
+          -149.2819480895996,
+          -157.23052597045898,
+          287.2313232421875,
+          0,
+          0,
+          0,
+          268.881534576416,
+          0,
+          0,
+          0,
+          277.2474708557129
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "15_26959_9058.ply",
+      "bytes": 29449,
+      "sha256": "72ab559982e5b29db1651e2870bd75ae91a087d44b0ea4259fdfcecff8b2324b",
+      "point_count": 427,
+      "header_bytes": 413,
+      "expected_position_bounds_source_local": [
+        -158.37277221679688,
+        400.96759033203125,
+        77.56494903564453,
+        -60.109310150146484,
+        415.5640563964844,
+        86.68538665771484
+      ],
+      "node_path": "/root/children/0/children/0",
+      "geometric_error": 91,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -128.714599609375,
+          128.9728012084961,
+          126.95901489257812,
+          283.8165588378906,
+          0,
+          0,
+          0,
+          284.5827407836914,
+          0,
+          0,
+          0,
+          285.331787109375
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "15_26959_9059.ply",
+      "bytes": 13133392,
+      "sha256": "d66add6d045336ad81fa8d8ed6b812de7b7851c5d161cd885f2a3061fdfca275",
+      "point_count": 193132,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -252.0218505859375,
+        -207.29127502441406,
+        47.81405258178711,
+        89.85086822509766,
+        400.9523620605469,
+        121.20726013183594
+      ],
+      "node_path": "/root/children/0/children/1",
+      "geometric_error": 91,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -75.14491271972656,
+          75.10176849365234,
+          74.82100677490234,
+          325.67555236816406,
+          0,
+          0,
+          0,
+          325.61270904541016,
+          0,
+          0,
+          0,
+          325.6697463989258
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "15_26959_9060.ply",
+      "bytes": 8957852,
+      "sha256": "fccab0b8ccc38c29917d84458ce7ff8e90748c0d0a16da93ade9ee1acc028e8c",
+      "point_count": 131727,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -212.22116088867188,
+        -769.1213989257812,
+        53.74468994140625,
+        89.89048767089844,
+        -206.853759765625,
+        111.35778045654297
+      ],
+      "node_path": "/root/children/1/children/0",
+      "geometric_error": 91,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          276.59749603271484,
+          -276.54146575927734,
+          -276.6148109436035,
+          387.94522857666016,
+          0,
+          0,
+          0,
+          387.8511734008789,
+          0,
+          0,
+          0,
+          387.9725914001465
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "15_26960_9059.ply",
+      "bytes": 3706687,
+      "sha256": "5d345ff21208f7b10c48f3c9e62aabbfe0b5d20b9c582f9dcb4565907f8c92f4",
+      "point_count": 54504,
+      "header_bytes": 415,
+      "expected_position_bounds_source_local": [
+        89.81817626953125,
+        -206.64584350585938,
+        49.0468864440918,
+        195.7349853515625,
+        379.68511962890625,
+        109.06693267822266
+      ],
+      "node_path": "/root/children/2/children/0",
+      "geometric_error": 91,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -162.39579010009766,
+          162.47063827514648,
+          162.33029174804688,
+          215.80376434326172,
+          0,
+          0,
+          0,
+          216.09534072875977,
+          0,
+          0,
+          0,
+          216.0738525390625
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "15_26960_9060.ply",
+      "bytes": 351226,
+      "sha256": "5d5eda364e2b0f838a5f340dee0633dd808a83023d0be72adf8551b2ff3d9acc",
+      "point_count": 5159,
+      "header_bytes": 414,
+      "expected_position_bounds_source_local": [
+        89.88349151611328,
+        -464.3160400390625,
+        66.40836334228516,
+        121.7547607421875,
+        -206.7137451171875,
+        97.40338134765625
+      ],
+      "node_path": "/root/children/3/children/0",
+      "geometric_error": 91,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          119.01512908935547,
+          -118.01748275756836,
+          -119.60893630981445,
+          237.95600128173828,
+          0,
+          0,
+          0,
+          239.1697120666504,
+          0,
+          0,
+          0,
+          238.86283493041992
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "16_53919_18117.ply",
+      "bytes": 114994,
+      "sha256": "a52cc6c4a7281e875319a34ff935b3006b479ffc76bc592b9263e001bcc3cc95",
+      "point_count": 1685,
+      "header_bytes": 414,
+      "expected_position_bounds_source_local": [
+        -157.48745727539062,
+        402.577392578125,
+        77.7807846069336,
+        -72.33672332763672,
+        415.8534851074219,
+        87.342529296875
+      ],
+      "node_path": "/root/children/0/children/0/children/0",
+      "geometric_error": 46,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -129.78097534179688,
+          130.17371368408203,
+          129.5263442993164,
+          285.9795837402344,
+          0,
+          0,
+          0,
+          285.67977142333984,
+          0,
+          0,
+          0,
+          285.81453704833984
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "16_53919_18118.ply",
+      "bytes": 24169316,
+      "sha256": "0a431aa3a7c13b4336a7781ccd5fdab1671cf4caaa8428dd1323cd137c9a8490",
+      "point_count": 355425,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -232.1168212890625,
+        97.11502075195312,
+        49.5435905456543,
+        89.82971954345703,
+        402.68756103515625,
+        123.8241195678711
+      ],
+      "node_path": "/root/children/0/children/1/children/0",
+      "geometric_error": 46,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -85.31999206542969,
+          85.77244567871094,
+          85.81997680664062,
+          317.1376190185547,
+          0,
+          0,
+          0,
+          316.88951110839844,
+          0,
+          0,
+          0,
+          316.7875671386719
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "16_53919_18119.ply",
+      "bytes": 28519276,
+      "sha256": "22329d0c3906b7cd1c6561d14d5317df8ca4da077906f1081f6d00a16a1339c4",
+      "point_count": 419395,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -252.48606872558594,
+        -207.38833618164062,
+        54.989646911621094,
+        89.84355926513672,
+        97.1141586303711,
+        117.9754409790039
+      ],
+      "node_path": "/root/children/0/children/1/children/1",
+      "geometric_error": 46,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          69.08504486083984,
+          -69.8558578491211,
+          -69.51305389404297,
+          182.35111236572266,
+          0,
+          0,
+          0,
+          182.5395278930664,
+          0,
+          0,
+          0,
+          182.65486907958984
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "16_53919_18120.ply",
+      "bytes": 23269268,
+      "sha256": "8f389a086bb8a6958a8e393542d994752c87b2a1fc9c6e2e9fcceae00e0ffb6f",
+      "point_count": 342189,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -213.00648498535156,
+        -512.73681640625,
+        46.03407669067383,
+        89.88591766357422,
+        -206.79161071777344,
+        111.40865325927734
+      ],
+      "node_path": "/root/children/1/children/0/children/0",
+      "geometric_error": 46,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          200.69134521484375,
+          -200.66632080078125,
+          -200.6196632385254,
+          312.03631591796875,
+          0,
+          0,
+          0,
+          312.03302001953125,
+          0,
+          0,
+          0,
+          311.9637107849121
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "16_53919_18121.ply",
+      "bytes": 13133324,
+      "sha256": "cb139972f2c8108c055f00eea89a3ac2d4abfea55d0c22ce1ed14fd434c1bbd9",
+      "point_count": 193131,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -129.67396545410156,
+        -769.24072265625,
+        53.99468994140625,
+        83.34130096435547,
+        -512.73974609375,
+        103.82874298095703
+      ],
+      "node_path": "/root/children/1/children/0/children/1",
+      "geometric_error": 46,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          318.5334892272949,
+          -319.0665092468262,
+          -319.1057472229004,
+          422.0739936828613,
+          0,
+          0,
+          0,
+          421.4530830383301,
+          0,
+          0,
+          0,
+          421.44240951538086
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "16_53920_18118.ply",
+      "bytes": 8643624,
+      "sha256": "ed2d619992aaf9a53ac5c088258c58489d577fa9a9eff2014e7fb27df24ebc31",
+      "point_count": 127106,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        89.81314849853516,
+        99.22962188720703,
+        67.85302734375,
+        195.818603515625,
+        380.0521545410156,
+        91.77904510498047
+      ],
+      "node_path": "/root/children/2/children/0/children/0",
+      "geometric_error": 46,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -183.49816751480103,
+          183.25886487960815,
+          183.98258018493652,
+          195.88629293441772,
+          0,
+          0,
+          0,
+          195.59938097000122,
+          0,
+          0,
+          0,
+          196.0695743560791
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "16_53920_18119.ply",
+      "bytes": 6020659,
+      "sha256": "a12e8f424839beab3c2c734f2402ef79c1a94c97436f1900540d805b9dbe6c2a",
+      "point_count": 88533,
+      "header_bytes": 415,
+      "expected_position_bounds_source_local": [
+        89.84355163574219,
+        -206.67774963378906,
+        51.62153244018555,
+        161.59764099121094,
+        99.2273941040039,
+        110.52836608886719
+      ],
+      "node_path": "/root/children/2/children/0/children/1",
+      "geometric_error": 46,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -14.834175109863281,
+          15.301628112792969,
+          15.291755676269531,
+          145.00995635986328,
+          0,
+          0,
+          0,
+          145.4504165649414,
+          0,
+          0,
+          0,
+          145.3241195678711
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "16_53920_18120.ply",
+      "bytes": 1384623,
+      "sha256": "6c8cdffa6bc33cb29a77de793823cf3cd184ab665d8c565b60dcc8dabdfc6505",
+      "point_count": 20356,
+      "header_bytes": 415,
+      "expected_position_bounds_source_local": [
+        89.87403869628906,
+        -465.0153503417969,
+        66.74156951904297,
+        122.0729751586914,
+        -206.70455932617188,
+        98.21475219726562
+      ],
+      "node_path": "/root/children/3/children/0/children/0",
+      "geometric_error": 46,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          118.4188117980957,
+          -118.24966430664062,
+          -118.28133773803711,
+          239.98777389526367,
+          0,
+          0,
+          0,
+          240.03811645507812,
+          0,
+          0,
+          0,
+          240.35431289672852
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107838_36235.ply",
+      "bytes": 160010,
+      "sha256": "795f4f7d8afd4722beb9db6338687ae14e23300b6056ccea2002cb7522140215",
+      "point_count": 2347,
+      "header_bytes": 414,
+      "expected_position_bounds_source_local": [
+        -157.73382568359375,
+        402.5500183105469,
+        78.34915924072266,
+        -144.5802459716797,
+        415.8973083496094,
+        85.51396179199219
+      ],
+      "node_path": "/root/children/0/children/0/children/0/children/0",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -129.09668731689453,
+          129.33824157714844,
+          129.26567840576172,
+          286.67577362060547,
+          0,
+          0,
+          0,
+          286.47837829589844,
+          0,
+          0,
+          0,
+          286.1130142211914
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107838_36236.ply",
+      "bytes": 5113607,
+      "sha256": "2fce68c7cec28bc703a2db4dfc3e0808cee4e2e1620653a4736dda879bfe80ea",
+      "point_count": 75194,
+      "header_bytes": 415,
+      "expected_position_bounds_source_local": [
+        -192.70042419433594,
+        250.11744689941406,
+        74.0207290649414,
+        -144.53968811035156,
+        402.550048828125,
+        90.96133422851562
+      ],
+      "node_path": "/root/children/0/children/1/children/0/children/0",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -105.53191375732422,
+          105.27125549316406,
+          105.33108520507812,
+          296.9938735961914,
+          0,
+          0,
+          0,
+          296.9877471923828,
+          0,
+          0,
+          0,
+          297.2080993652344
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107838_36237.ply",
+      "bytes": 15120624,
+      "sha256": "866750dcfb7b5b47c2002c2a185fb4b8aebdde5992c9c3671dbd9c0a4e729f40",
+      "point_count": 222356,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -232.3871307373047,
+        97.46414184570312,
+        59.40705871582031,
+        -144.54037475585938,
+        250.11253356933594,
+        103.72547149658203
+      ],
+      "node_path": "/root/children/0/children/1/children/0/children/1",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -8.946464538574219,
+          8.930671691894531,
+          8.859962463378906,
+          241.15247344970703,
+          0,
+          0,
+          0,
+          241.17704010009766,
+          0,
+          0,
+          0,
+          241.24121856689453
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107838_36238.ply",
+      "bytes": 17112276,
+      "sha256": "d79203bc85c25da027d86b60c8904fe38bce803def07a52e341d3c80cfaf3541",
+      "point_count": 251645,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -252.76243591308594,
+        -54.81206130981445,
+        59.72186279296875,
+        -144.51608276367188,
+        97.64810180664062,
+        105.0886459350586
+      ],
+      "node_path": "/root/children/0/children/1/children/1/children/0",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          74.15052795410156,
+          -74.00596237182617,
+          -74.15359878540039,
+          178.1842803955078,
+          0,
+          0,
+          0,
+          178.40553665161133,
+          0,
+          0,
+          0,
+          178.17846298217773
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107838_36239.ply",
+      "bytes": 16246908,
+      "sha256": "b3aa6aad41ed761eb47d92289833d207bfe4931c9c4e6bdc28af212a79474233",
+      "point_count": 238919,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -240.0853271484375,
+        -207.40115356445312,
+        63.75916290283203,
+        -144.5163116455078,
+        -54.81446075439453,
+        108.7983627319336
+      ],
+      "node_path": "/root/children/0/children/1/children/1/children/1",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          65.66305923461914,
+          -65.68148803710938,
+          -65.72013473510742,
+          173.90510177612305,
+          0,
+          0,
+          0,
+          173.61204528808594,
+          0,
+          0,
+          0,
+          174.36519241333008
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107838_36240.ply",
+      "bytes": 5937087,
+      "sha256": "88cfe8b6c39e582d00818b082ea4a7726220ed3265f189552b8b99084f853958",
+      "point_count": 87304,
+      "header_bytes": 415,
+      "expected_position_bounds_source_local": [
+        -213.0889434814453,
+        -359.72247314453125,
+        67.19276428222656,
+        -144.4921112060547,
+        -207.29808044433594,
+        87.98563385009766
+      ],
+      "node_path": "/root/children/1/children/0/children/0/children/0",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          116.97032928466797,
+          -117.00759506225586,
+          -117.4615249633789,
+          204.7280044555664,
+          0,
+          0,
+          0,
+          204.71432876586914,
+          0,
+          0,
+          0,
+          204.11998748779297
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107838_36241.ply",
+      "bytes": 281186,
+      "sha256": "d9128b830e7d8d5f66d9462d412c3ae3ea8e0d07137ffdeac5cee09804274f2f",
+      "point_count": 4129,
+      "header_bytes": 414,
+      "expected_position_bounds_source_local": [
+        -155.36087036132812,
+        -406.5361328125,
+        67.36276245117188,
+        -144.49273681640625,
+        -359.7449035644531,
+        77.4443130493164
+      ],
+      "node_path": "/root/children/1/children/0/children/0/children/1",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          160.34510040283203,
+          -160.37429809570312,
+          -160.29891967773438,
+          237.6324691772461,
+          0,
+          0,
+          0,
+          237.60470581054688,
+          0,
+          0,
+          0,
+          237.6156005859375
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107839_36235.ply",
+      "bytes": 458258,
+      "sha256": "f61d9a369f0e80f07a20b1959b96eb1d51a3f4a1832b0db588f64057cb7861c8",
+      "point_count": 6733,
+      "header_bytes": 414,
+      "expected_position_bounds_source_local": [
+        -144.55935668945312,
+        402.5949401855469,
+        77.35641479492188,
+        -72.01350402832031,
+        415.1852722167969,
+        89.07662200927734
+      ],
+      "node_path": "/root/children/0/children/0/children/0/children/1",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -135.18347930908203,
+          134.98438262939453,
+          135.2138442993164,
+          279.7147750854492,
+          0,
+          0,
+          0,
+          279.3332748413086,
+          0,
+          0,
+          0,
+          279.73632049560547
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107839_36236.ply",
+      "bytes": 30105920,
+      "sha256": "658b3737656e72e8012cbd62110214fe447ef872d0de185b3ea360c5d772d0f2",
+      "point_count": 442728,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -144.5392608642578,
+        250.1127471923828,
+        72.83585357666016,
+        89.81478881835938,
+        402.7264099121094,
+        94.28016662597656
+      ],
+      "node_path": "/root/children/0/children/1/children/0/children/2",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -129.0647201538086,
+          129.09494018554688,
+          129.04837799072266,
+          273.5795364379883,
+          0,
+          0,
+          0,
+          273.6213073730469,
+          0,
+          0,
+          0,
+          273.58763885498047
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107839_36237.ply",
+      "bytes": 48145436,
+      "sha256": "b8076d4bb5c8fc860b7c66556b03e4a01a7e68fb41fc11a9702aa117b75b094e",
+      "point_count": 708015,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -144.53953552246094,
+        97.65695190429688,
+        50.30657958984375,
+        89.83203125,
+        250.11233520507812,
+        124.44902038574219
+      ],
+      "node_path": "/root/children/0/children/1/children/0/children/3",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -52.78880310058594,
+          52.78858947753906,
+          52.782752990722656,
+          197.3223876953125,
+          0,
+          0,
+          0,
+          197.32374572753906,
+          0,
+          0,
+          0,
+          197.3213882446289
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107839_36238.ply",
+      "bytes": 45913404,
+      "sha256": "3358b8f2cda65a8d0756f45d79d8a08f03baffe0c8ec5c7fef4148b24316dd14",
+      "point_count": 675191,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -144.51559448242188,
+        -54.81257247924805,
+        64.13174438476562,
+        89.84770965576172,
+        98.17830657958984,
+        115.87743377685547
+      ],
+      "node_path": "/root/children/0/children/1/children/1/children/2",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          15.073638916015625,
+          -15.733417510986328,
+          -14.434818267822266,
+          129.43524169921875,
+          0,
+          0,
+          0,
+          128.7718620300293,
+          0,
+          0,
+          0,
+          130.07485580444336
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107839_36239.ply",
+      "bytes": 45045996,
+      "sha256": "432c69206835d4a75be2b803dfab872b180d2a63ca646bae8c61f0a0523b7a5a",
+      "point_count": 662435,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -144.51507568359375,
+        -207.23321533203125,
+        56.36409378051758,
+        89.86280059814453,
+        -54.81262969970703,
+        118.71009826660156
+      ],
+      "node_path": "/root/children/0/children/1/children/1/children/3",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          46.41032791137695,
+          -46.72560501098633,
+          -46.983646392822266,
+          160.82049179077148,
+          0,
+          0,
+          0,
+          160.49627304077148,
+          0,
+          0,
+          0,
+          160.23327255249023
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107839_36240.ply",
+      "bytes": 48662508,
+      "sha256": "b5694bb838bbb7cc269f41841eebb42f3085cce6d21c709cc72e4eafddf1dc6a",
+      "point_count": 715619,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -144.4915008544922,
+        -359.73846435546875,
+        59.24869155883789,
+        89.88215637207031,
+        -206.75039672851562,
+        112.294189453125
+      ],
+      "node_path": "/root/children/1/children/0/children/0/children/2",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          124.16645812988281,
+          -124.00784301757812,
+          -124.01272583007812,
+          235.5697479248047,
+          0,
+          0,
+          0,
+          235.70742797851562,
+          0,
+          0,
+          0,
+          235.72024536132812
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107839_36241.ply",
+      "bytes": 43901964,
+      "sha256": "074ec3b7c643f3b94b24a0d1fffc1803a9f3840bbe4b4123b3412b9f6efb9991",
+      "point_count": 645611,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -144.49127197265625,
+        -512.1417846679688,
+        46.197898864746094,
+        89.89305114746094,
+        -359.7386474609375,
+        100.23095703125
+      ],
+      "node_path": "/root/children/1/children/0/children/0/children/3",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          206.4291877746582,
+          -206.35067749023438,
+          -206.60200119018555,
+          305.6950798034668,
+          0,
+          0,
+          0,
+          305.7892150878906,
+          0,
+          0,
+          0,
+          305.5004768371582
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107839_36242.ply",
+      "bytes": 38940956,
+      "sha256": "912e83f53ea3aca2d31dbc115ab54eba480cb90540eb0aa19d1e21b32e7f728b",
+      "point_count": 572655,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -129.75889587402344,
+        -664.6641845703125,
+        54.04874038696289,
+        83.62621307373047,
+        -511.6920471191406,
+        104.52449035644531
+      ],
+      "node_path": "/root/children/1/children/0/children/1/children/0",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          280.1088066101074,
+          -280.7887992858887,
+          -280.1082191467285,
+          384.5360908508301,
+          0,
+          0,
+          0,
+          383.8737983703613,
+          0,
+          0,
+          0,
+          384.551326751709
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107839_36243.ply",
+      "bytes": 15459808,
+      "sha256": "9edfddb4ac92aeb90ecec043a75771bec0e1456e3ff38a85cca91e117706d11d",
+      "point_count": 227344,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        -112.46038055419922,
+        -769.3756103515625,
+        58.333744049072266,
+        61.14398956298828,
+        -664.6649780273438,
+        85.5636978149414
+      ],
+      "node_path": "/root/children/1/children/0/children/1/children/1",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          334.0291633605957,
+          -334.6094627380371,
+          -334.67062759399414,
+          414.9355583190918,
+          0,
+          0,
+          0,
+          415.05722427368164,
+          0,
+          0,
+          0,
+          415.51211166381836
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107840_36236.ply",
+      "bytes": 10738704,
+      "sha256": "5ee7a2e2accc21173b7f57090a40e5f6118ee18a68cba93204f1f163880137c6",
+      "point_count": 157916,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        89.80533599853516,
+        251.17160034179688,
+        74.0390396118164,
+        196.09881591796875,
+        380.3160095214844,
+        91.74541473388672
+      ],
+      "node_path": "/root/children/2/children/0/children/0/children/0",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -185.19194507598877,
+          185.46409702301025,
+          185.44483375549316,
+          194.66431713104248,
+          0,
+          0,
+          0,
+          194.85191249847412,
+          0,
+          0,
+          0,
+          194.3305263519287
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107840_36237.ply",
+      "bytes": 17939224,
+      "sha256": "711b755c1210e57b3c926b5ee294b45766068afc6c324f132d4298b8f8a8a7d5",
+      "point_count": 263806,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        89.8209457397461,
+        98.1939468383789,
+        67.75558471679688,
+        179.42373657226562,
+        251.17086791992188,
+        90.05863189697266
+      ],
+      "node_path": "/root/children/2/children/0/children/0/children/1",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -120.45135259628296,
+          120.73700952529907,
+          120.44167184829712,
+          130.70558404922485,
+          0,
+          0,
+          0,
+          130.43176794052124,
+          0,
+          0,
+          0,
+          130.7191710472107
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107840_36238.ply",
+      "bytes": 14232068,
+      "sha256": "cfdee8cbaadcd479f8a7d69c071ab91bd028391b8c48f1b34552f6c1e741b5cd",
+      "point_count": 209289,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        89.83721923828125,
+        -53.75397491455078,
+        69.46147155761719,
+        161.43695068359375,
+        98.33196258544922,
+        97.49054718017578
+      ],
+      "node_path": "/root/children/2/children/0/children/1/children/0",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          -53.45626449584961,
+          53.68157386779785,
+          53.950971603393555,
+          106.95819473266602,
+          0,
+          0,
+          0,
+          106.98033714294434,
+          0,
+          0,
+          0,
+          106.77034187316895
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107840_36239.ply",
+      "bytes": 9125132,
+      "sha256": "9ad39de9ff55307a7d5287ca37529acf2ed39c0675f1e9d7fa5e81551c70c385",
+      "point_count": 134187,
+      "header_bytes": 416,
+      "expected_position_bounds_source_local": [
+        89.85211181640625,
+        -206.71920776367188,
+        52.9127082824707,
+        141.7177276611328,
+        -53.757747650146484,
+        111.1787338256836
+      ],
+      "node_path": "/root/children/2/children/0/children/1/children/1",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          13.707008361816406,
+          -13.54150390625,
+          -13.654228210449219,
+          154.7812271118164,
+          0,
+          0,
+          0,
+          154.890380859375,
+          0,
+          0,
+          0,
+          154.82196807861328
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107840_36240.ply",
+      "bytes": 4753003,
+      "sha256": "bcf29b5109d60d350fd390e2d6a487be67bf79a721f3e1cc037707c7fe68a7b5",
+      "point_count": 69891,
+      "header_bytes": 415,
+      "expected_position_bounds_source_local": [
+        89.8724136352539,
+        -358.6792907714844,
+        66.77156066894531,
+        122.14791870117188,
+        -206.70310974121094,
+        98.33145141601562
+      ],
+      "node_path": "/root/children/3/children/0/children/0/children/0",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          99.57832336425781,
+          -99.38224792480469,
+          -99.59911346435547,
+          221.3733673095703,
+          0,
+          0,
+          0,
+          221.53016662597656,
+          0,
+          0,
+          0,
+          221.3299331665039
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "uri": "17_107840_36241.ply",
+      "bytes": 649746,
+      "sha256": "7693b77269920021e4096d86e94d4f7317cd09b74fd997dfa46b18a8fd22ce82",
+      "point_count": 9549,
+      "header_bytes": 414,
+      "expected_position_bounds_source_local": [
+        89.88619232177734,
+        -468.189208984375,
+        66.515625,
+        102.80850982666016,
+        -358.6803283691406,
+        94.04824829101562
+      ],
+      "node_path": "/root/children/3/children/0/children/0/children/1",
+      "geometric_error": 23,
+      "refine": "REPLACE",
+      "bounding_volume": {
+        "box": [
+          166.10400009155273,
+          -166.27399444580078,
+          -166.00043487548828,
+          268.9125099182129,
+          0,
+          0,
+          0,
+          268.7073287963867,
+          0,
+          0,
+          0,
+          268.7295455932617
+        ]
+      },
+      "transform_column_major": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "totals": {
+    "content_files": 39,
+    "source_bytes": 572356150,
+    "point_count": 8416764,
+    "minimum_source_bytes": 29449,
+    "maximum_source_bytes": 48662508,
+    "minimum_point_count": 427,
+    "maximum_point_count": 715619,
+    "expected_position_bounds_source_local_union": [
+      -252.76243591308594,
+      -769.3756103515625,
+      45.052642822265625,
+      196.09881591796875,
+      415.8973083496094,
+      124.44902038574219
+    ]
+  },
+  "reference_fixture_binding": {
+    "path": "tests/native/multitile_gaussian_renderer/fixtures/local-ldg-39-manifest.json",
+    "bytes": 7234,
+    "sha256": "2a5b87c54f6510dac5508c7d503b27837472ac100228c28f568c06c2c72e2886",
+    "canonical_identity_sha256": "c11b2b6e1b8684ee922a237713903343a734dadb0086ee5948f4b71c00f94ae8"
+  }
+}

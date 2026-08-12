@@ -1,0 +1,88 @@
+{
+  "schema": "gdgs-generated-fixtures-v1",
+  "generator": "res://tests/headless/fixture_factory.gd",
+  "origin": "Deterministically generated in-repository; no third-party source data",
+  "rights": "Covered by the repository license",
+  "format_profile": "Generated standard/compressed binary PLY, legacy SPLAT, and bundled SOG v2 profiles supported by gdgs",
+  "fixtures": {
+    "valid_standard_3.ply": {
+      "purpose": "Small positive decode/build/AABB fixture",
+      "point_count": 3,
+      "bytes": 566,
+      "sha256": "347414ab33056c86a371f7c25e7e0a0a2fa2c2823d379dc2917dcf0c469b7811",
+      "expected_aabb": {
+        "position": [-2.0, -1.0, -3.0],
+        "size": [4.0, 3.0, 5.0]
+      }
+    },
+    "malformed_missing_opacity.ply": {
+      "purpose": "Required-property rejection",
+      "declared_point_count": 1,
+      "bytes": 427,
+      "sha256": "97c2310200d72a11f99606bb60f1623dc804f269c1367850dee9108277d77f4e",
+      "expected_error": "missing required property 'opacity'"
+    },
+    "malformed_truncated.ply": {
+      "purpose": "Truncated payload rejection",
+      "declared_point_count": 2,
+      "stored_point_count": 1,
+      "bytes": 454,
+      "sha256": "0858a1b2f640337d0fa077efbac6e27cbce5ef8d7fb0509d8bc1432c26294e62",
+      "expected_error": "unexpected end of PLY data"
+    },
+    "cancellation_65536.ply": {
+      "purpose": "Bounded-chunk progress and cooperative-cancellation tests",
+      "point_count": 65536,
+      "bytes": 3670418,
+      "sha256": "288f42ab48b1976ba3251c9e8dd99fc8e03e916834c5bde776c7abc19cc27b36",
+      "expected_aabb": {
+        "position": [-127.5, -127.5, 0.0],
+        "size": [255.0, 255.0, 0.0]
+      }
+    },
+    "valid_compressed_3.compressed.ply": {
+      "purpose": "Compressed PLY routing and decode coverage",
+      "point_count": 3,
+      "bytes": 769,
+      "sha256": "dc8f30c6bfd07618e677b3ec050c290963b9ac56ec6d865fb78f745f394075ea",
+      "expected_aabb": {
+        "position": [-2.0, -1.0, -3.0],
+        "size": [4.0, 3.0, 5.0]
+      }
+    },
+    "valid_legacy_3.splat": {
+      "purpose": "Legacy 32-byte SPLAT routing and decode coverage",
+      "point_count": 3,
+      "bytes": 96,
+      "sha256": "0dd9b34f161a3c70a8895a99819834d241311b3158714d0e34d6c2d34c60af26",
+      "expected_aabb": {
+        "position": [-2.0, -1.0, -3.0],
+        "size": [4.0, 3.0, 5.0]
+      }
+    },
+    "valid_bundled_v2_3.sog": {
+      "purpose": "Bundled SOG v2 routing, WebP decode, and publication coverage",
+      "point_count": 3,
+      "bytes": 985,
+      "sha256": "4f518a489012a36dc072459a48640ba9f1c7bae04a923b6bc6b5aed2a8c4e04b",
+      "expected_aabb": {
+        "position": [-1.0, 0.0, 0.0],
+        "size": [2.0, 0.0, 0.0]
+      }
+    },
+    "malformed_non_finite.ply": {
+      "purpose": "Stable rejection of non-finite source values",
+      "declared_point_count": 1,
+      "bytes": 454,
+      "sha256": "c507a82d45da580951f8917e7cdc3321cbb2a0493b2e1c91d60054de1bd1ea1f",
+      "expected_error_id": "GDGS_NON_FINITE"
+    },
+    "malformed_declared_oversized.ply": {
+      "purpose": "Checked count/stride arithmetic and pre-allocation decoded-byte ceiling",
+      "declared_point_count": 2000000000,
+      "bytes": 407,
+      "sha256": "a4ab18e555977bfb141981c741fbb9412eb84e3c362c208d23677b96f3c3c22e",
+      "expected_error_id": "GDGS_DECODE_LIMIT"
+    }
+  }
+}

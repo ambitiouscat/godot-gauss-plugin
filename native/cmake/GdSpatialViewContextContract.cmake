@@ -1,0 +1,66 @@
+include_guard(GLOBAL)
+
+function(
+    gdspatial_read_view_context_contract
+    manifest_path
+    out_contract_id
+    out_max_selected_content
+    out_test_target
+)
+    if(NOT EXISTS "${manifest_path}")
+        message(FATAL_ERROR "Spatial view-context contract is missing: ${manifest_path}")
+    endif()
+
+    file(READ "${manifest_path}" view_json)
+    string(JSON schema_version GET "${view_json}" schema_version)
+    string(JSON contract_id GET "${view_json}" contract_id)
+    string(JSON status GET "${view_json}" status)
+    string(JSON public_classdb_api GET "${view_json}" public_classdb_api)
+    string(JSON mutation_thread GET "${view_json}" mutation_thread)
+    string(JSON registration GET "${view_json}" registration)
+    string(JSON source_0 GET "${view_json}" source_kinds 0)
+    string(JSON source_1 GET "${view_json}" source_kinds 1)
+    string(JSON no_view_state GET "${view_json}" absence_policy observable_state)
+    string(JSON view_requests GET "${view_json}" absence_policy view_driven_requests)
+    string(JSON default_camera GET "${view_json}" absence_policy default_camera_fallback)
+    string(JSON selected_sharing GET "${view_json}" sharing selected_sets)
+    string(JSON workspace_sharing GET "${view_json}" sharing workspace)
+    string(JSON owns_selection GET "${view_json}" authority cesium_selection_algorithm)
+    string(JSON owns_readiness GET "${view_json}" authority readiness_publication)
+    string(JSON owns_resident GET "${view_json}" authority resident_content)
+    string(JSON owns_allocations GET "${view_json}" authority rendering_device_allocations)
+    string(JSON owns_scene GET "${view_json}" authority scene_tree)
+    string(JSON max_selected GET "${view_json}" limits max_selected_content_per_view)
+    string(JSON test_target GET "${view_json}" test_target)
+
+    if(NOT schema_version STREQUAL "gdspatial-spatial-view-context-contract-v1")
+        message(FATAL_ERROR "Unsupported Spatial view-context schema '${schema_version}'.")
+    endif()
+    if(NOT status STREQUAL "technical_preview_internal_contract" OR public_classdb_api)
+        message(FATAL_ERROR "Spatial view context must remain internal until the public ABI gate closes.")
+    endif()
+    if(NOT mutation_thread STREQUAL "godot_main_thread" OR
+       NOT registration STREQUAL "explicit_camera_and_viewport")
+        message(FATAL_ERROR "Spatial view registration must remain explicit and main-thread-only.")
+    endif()
+    if(NOT source_0 STREQUAL "runtime_camera" OR
+       NOT source_1 STREQUAL "editor_camera")
+        message(FATAL_ERROR "Runtime/editor view source coverage changed without review.")
+    endif()
+    if(NOT no_view_state STREQUAL "NO_VALID_VIEW" OR view_requests OR default_camera)
+        message(FATAL_ERROR "No-view behavior must remain observable, idle, and fallback-free.")
+    endif()
+    if(selected_sharing OR workspace_sharing)
+        message(FATAL_ERROR "Selected sets and workspaces must not cross view boundaries.")
+    endif()
+    if(owns_selection OR owns_readiness OR owns_resident OR owns_allocations OR owns_scene)
+        message(FATAL_ERROR "Spatial view context acquired forbidden feature or Godot authority.")
+    endif()
+    if(max_selected LESS_EQUAL 0)
+        message(FATAL_ERROR "Spatial view selected-content bound must be positive.")
+    endif()
+
+    set("${out_contract_id}" "${contract_id}" PARENT_SCOPE)
+    set("${out_max_selected_content}" "${max_selected}" PARENT_SCOPE)
+    set("${out_test_target}" "${test_target}" PARENT_SCOPE)
+endfunction()

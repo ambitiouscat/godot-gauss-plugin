@@ -37,14 +37,49 @@ layout (std430, set = 0, binding = 3) restrict writeonly buffer TargetTileSplatB
     float num_tile_splats;
 };
 
-layout(rgba16f, set = 0, binding = 4) uniform restrict writeonly image2D rasterized_image;
-layout(r32f, set = 0, binding = 5) uniform restrict writeonly image2D rasterized_depth;
+layout(rgba16f, set = 0, binding = 4) uniform restrict image2D rasterized_image;
+layout(r32f, set = 0, binding = 5) uniform restrict image2D rasterized_depth;
+
+layout(std430, set = 0, binding = 6) restrict readonly buffer TelemetryBuffer {
+	uint layout_version;
+	uint generation;
+	uint resident_splats;
+	uint visible_splats;
+	uint requested_pairs;
+	uint admitted_pairs;
+	uint emitted_pairs;
+	uint dropped_pairs;
+	uint pair_capacity;
+	uint workspace_bytes;
+	uint high_water;
+	uint invalid_projection_splats;
+	uint flags;
+	uint grid_x;
+	uint grid_y;
+	uint first_dropped_splat;
+	uint group_layout_version;
+	uint group_submission_serial;
+	uint group_view_generation;
+	uint group_expected_batches;
+	uint group_count_completed;
+	uint group_full_completed;
+	uint group_decision;
+	uint group_flags;
+	uint group_requested_low;
+	uint group_requested_high;
+	uint group_admitted_low;
+	uint group_admitted_high;
+	uint group_emitted_low;
+	uint group_emitted_high;
+	uint group_rejected_low;
+	uint group_rejected_high;
+} telemetry;
 
 layout(push_constant) uniform PushConstants {
 	float heatmap_factor;
     uint target_tile_id;
     float depth_capture_alpha;
-    float _pad0;
+    uint accumulate_previous_batches;
 };
 
 shared vec3[WORKGROUP_SIZE] conic_tile;
@@ -56,6 +91,24 @@ shared uint shared_t;
 const float INVALID_DEPTH = 1e20;
 
 void main() {
+    // Prefix/admission/emit own the batch decision on the GPU. If any stage
+    // rejected the batch, do not touch the existing complete target. A later
+    // bounded telemetry read reports the reason; it is not needed to protect
+    // the pixels.
+    if (
+        telemetry.group_decision != 1u ||
+        telemetry.group_flags != 0u ||
+        (
+            telemetry.group_count_completed !=
+                telemetry.group_expected_batches &&
+            telemetry.group_count_completed !=
+                telemetry.group_full_completed
+        ) ||
+        telemetry.requested_pairs > telemetry.pair_capacity ||
+        (telemetry.flags & 0x0fu) != 0u
+    ) {
+        return;
+    }
     if (gl_LocalInvocationIndex == 0) {
         shared_t = ~0u; // Initialize shared alpha to MAX_UINT
     }
@@ -133,9 +186,37 @@ void main() {
     }
     vec3 heatmap_color = mix(vec3(0,0,1), vec3(1,0.2,0.2), float(num_splats) * 5e-4) * (1.0 - t) * heatmap_factor;
     if (pixel_in_bounds) {
-        float final_alpha = 1.0 - t;
-	    imageStore(rasterized_image, ivec2(pixel), vec4(blended_color + heatmap_color, final_alpha));
-        imageStore(rasterized_depth, ivec2(pixel), vec4(first_hit_depth, 0.0, 0.0, 0.0));
+        vec4 local_color = vec4(
+            blended_color + heatmap_color,
+            1.0 - t
+        );
+        float local_depth = first_hit_depth;
+        if (accumulate_previous_batches != 0u) {
+            vec4 previous_color = imageLoad(
+                rasterized_image,
+                ivec2(pixel)
+            );
+            float previous_depth = imageLoad(
+                rasterized_depth,
+                ivec2(pixel)
+            ).x;
+            // Batches are submitted nearest-centre first. Each batch is
+            // internally depth sorted, so compose its premultiplied result
+            // front-to-back without the order-dependent max() shortcut used
+            // by the reference renderer.
+            float remaining = max(0.0, 1.0 - previous_color.a);
+            local_color = vec4(
+                previous_color.rgb + remaining * local_color.rgb,
+                previous_color.a + remaining * local_color.a
+            );
+            local_depth = min(previous_depth, local_depth);
+        }
+	    imageStore(rasterized_image, ivec2(pixel), local_color);
+        imageStore(
+            rasterized_depth,
+            ivec2(pixel),
+            vec4(local_depth, 0.0, 0.0, 0.0)
+        );
     }
 
     // Used for when the user selects a tile to move the cursor to. This is not as accurate as checking

@@ -1,0 +1,26 @@
+{
+  "schema_version": "gdspatial-profile-fixture-descriptor-v1",
+  "fixture_kind": "content_magic_classification",
+  "probes": [
+    {
+      "magic_ascii": "i3dm",
+      "expected_result": "UNSUPPORTED_PROFILE"
+    },
+    {
+      "magic_ascii": "pnts",
+      "expected_result": "UNSUPPORTED_PROFILE"
+    },
+    {
+      "magic_ascii": "cmpt",
+      "expected_result": "UNSUPPORTED_PROFILE"
+    },
+    {
+      "magic_ascii": "b3dm",
+      "expected_result": "FEATURE_DISPATCH_REQUIRED"
+    },
+    {
+      "magic_ascii": "glTF",
+      "expected_result": "FEATURE_DISPATCH_REQUIRED"
+    }
+  ]
+}

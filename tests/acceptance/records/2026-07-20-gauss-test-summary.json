@@ -1,0 +1,100 @@
+{
+  "schema": "gdgs-lazy-load-acceptance-summary-v1",
+  "captured_at": "2026-07-20T02:41:00+08:00",
+  "change": "lazy-load-gaussian-assets",
+  "result": "PASS",
+  "environment": {
+    "os": "Microsoft Windows 10 Pro 10.0.19045",
+    "cpu": "Intel(R) Core(TM) i5-14400F",
+    "logical_cpu_count": 16,
+    "system_memory_bytes": 34130698240,
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "gpu_memory_mib": 12282,
+    "godot": "4.7.stable.mono.custom_build.73a83b7b9"
+  },
+  "dataset": {
+    "name": "gauss-test/ldg_plys",
+    "redistribution_status": "Local acceptance data only; not copied into repository history",
+    "ply_count": 39,
+    "point_count": 8416764,
+    "source_bytes": 572356150,
+    "tileset_bytes": 77199,
+    "tileset_sha256": "e55c27caf6f08112ae8db32a07e3fb49c65ea2f241d5f919b90c32e628057201"
+  },
+  "pre_change": {
+    "observed_import_artifact_span_seconds": 973.5525488,
+    "expanded_resource_count": 39,
+    "expanded_resource_bytes": 4141067271,
+    "serialized_bytes_per_splat": 492,
+    "all_loaded_gpu_model_bytes_1920x1080": 4035298736
+  },
+  "post_change_editor_scan": {
+    "wall_time_ms": 5108.3003,
+    "automatic_import_invocations": 0,
+    "automatic_decoder_invocations": 0,
+    "automatic_builder_invocations": 0,
+    "ply_import_sidecars_created": 0,
+    "expanded_gaussian_resources_created": 0
+  },
+  "post_change_scene_open": {
+    "source_path_nodes": 39,
+    "unloaded_nodes": 39,
+    "decoder_invocations": 0,
+    "builder_invocations": 0,
+    "registered_nodes": 0,
+    "retained_payload_bytes": 0
+  },
+  "representative_source": {
+    "filename": "17_107840_36239.ply",
+    "source_bytes": 9125132,
+    "source_sha256": "9ad39de9ff55307a7d5287ca37529acf2ed39c0675f1e9d7fa5e81551c70c385",
+    "point_count": 134187,
+    "pre_change_synchronous_decode_and_build_usec": 15042048,
+    "post_change_cancel_latency_usec": 6923,
+    "post_change_shared_retry_elapsed_usec": 23653908,
+    "post_change_shared_retry_decoder_invocations": 1,
+    "post_change_shared_retry_builder_invocations": 1,
+    "canonical_payload_bytes": 32204880,
+    "legacy_logical_payload_bytes": 66020004,
+    "static_memory_before_request_bytes": 26694728,
+    "static_memory_after_shared_load_bytes": 93745440,
+    "static_memory_after_final_unload_bytes": 27189252,
+    "static_memory_process_peak_bytes": 130244140,
+    "main_thread_frame_intervals_usec": {
+      "samples": 3412,
+      "p50": 6900,
+      "p95": 6928,
+      "p99": 6985,
+      "max": 118022
+    },
+    "gpu_model_bytes_1920x1080_one_instance": 105213656,
+    "after_final_unload": {
+      "jobs": 0,
+      "leases": 0,
+      "cache_entries": 0,
+      "registered_nodes": 0,
+      "retained_payload_bytes": 0
+    }
+  },
+  "export_smoke": {
+    "formats": [
+      "standard_ply",
+      "compressed_ply",
+      "legacy_splat",
+      "bundled_sog_v2"
+    ],
+    "pack_bytes": 344796,
+    "all_sources_loaded_through_res_paths": true
+  },
+  "dependency_audit": {
+    "new_runtime_dependencies": [],
+    "digitalearth_code_binary_or_asset_copied": false,
+    "reference_projects_used_as_behavior_evidence_only": true
+  },
+  "limitations": [
+    "The pre-change 39-file import duration is reconstructed from generated-resource timestamps; the post-change scan is a controlled wall-clock run, so the values are directional rather than a like-for-like throughput benchmark.",
+    "The asynchronous implementation improves main-thread availability but did not improve representative decode/build wall time in this run.",
+    "Headless memory is Godot static allocation, not operating-system RSS.",
+    "GPU bytes are formula-based because headless mode creates no compositor render state; the current renderer allocation model is unchanged once content is explicitly loaded."
+  ]
+}

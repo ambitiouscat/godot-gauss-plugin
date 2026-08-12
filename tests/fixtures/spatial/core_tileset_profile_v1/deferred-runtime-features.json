@@ -1,0 +1,15 @@
+{
+  "schema_version": "gdspatial-profile-fixture-descriptor-v1",
+  "fixture_kind": "runtime_feature_classification",
+  "probes": [
+    {
+      "feature": "raster_overlays",
+      "expected_result": "UNSUPPORTED_PROFILE"
+    },
+    {
+      "feature": "temporal_lod_transition",
+      "cesium_observation": "tilesFadingOut_non_empty",
+      "expected_result": "UNSUPPORTED_PROFILE"
+    }
+  ]
+}

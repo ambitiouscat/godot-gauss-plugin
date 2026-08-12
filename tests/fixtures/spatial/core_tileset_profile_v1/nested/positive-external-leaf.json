@@ -1,0 +1,17 @@
+{
+  "asset": {
+    "version": "1.1",
+    "tilesetVersion": "profile-fixture-v1"
+  },
+  "geometricError": 50,
+  "root": {
+    "boundingVolume": {
+      "region": [-0.005, -0.005, 0.005, 0.005, 0, 50]
+    },
+    "geometricError": 0,
+    "refine": "REPLACE",
+    "content": {
+      "uri": "leaf.glb"
+    }
+  }
+}

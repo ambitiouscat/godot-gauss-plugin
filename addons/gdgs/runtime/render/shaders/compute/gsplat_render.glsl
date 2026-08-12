@@ -62,7 +62,7 @@ void main() {
     barrier();
 	const ivec2 dims = imageSize(rasterized_image);
 	const uvec2 grid_size = (dims + TILE_SIZE - 1) / TILE_SIZE;
-
+    
     const uvec2 id_block = gl_WorkGroupID.xy;
     const uint id_local = gl_LocalInvocationIndex;
     const uint tile_id = id_block.y*grid_size.x + id_block.x;
@@ -106,7 +106,7 @@ void main() {
             vec4 color = color_tile[j];
             vec2 offset = image_pos_tile[j] - image_pos;
             float splat_depth = depth_tile[j];
-
+            
             float power = -0.5 * (conic.x * offset.x*offset.x + conic.z * offset.y*offset.y) - conic.y * offset.x*offset.y;
             if (power > 0.0) continue;
             float alpha = min(0.99, color.a * exp(power));

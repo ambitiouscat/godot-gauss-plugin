@@ -1,0 +1,34 @@
+{
+  "schema_version": "gdspatial-legacy-ldg-profile-fixtures-v1",
+  "origin": "self-generated for this repository",
+  "license": "MIT",
+  "copied_reference_source_count": 0,
+  "fixtures": [
+    {
+      "path": "malicious-cases.json",
+      "bytes": 7750,
+      "sha256": "6b5cb468e0523e8b78c7d635d854f2f083c743bf58215abb58b990be28274654"
+    },
+    {
+      "path": "non-finite-infinity.json",
+      "bytes": 37,
+      "sha256": "1d499b2d936e8786310b95f1e427dc1a6c6460e71edd78d3537c72ec7dd88b0e"
+    },
+    {
+      "path": "non-finite-nan.json",
+      "bytes": 32,
+      "sha256": "133501fef299e6c5ced6ef7aa9094eaa5081124b3f4c6ae2a784542de9e122c1"
+    },
+    {
+      "path": "positive-locked-mini.json",
+      "bytes": 28443,
+      "sha256": "c1f27690773eae623005d5bd7f1087adaffa3ea4a19349e18ece8e5f1b6c9291"
+    }
+  ],
+  "coverage": {
+    "positive_nodes": 40,
+    "positive_content_uris": 39,
+    "manifest_malicious_cases": 20,
+    "malformed_ply_cases": 4
+  }
+}

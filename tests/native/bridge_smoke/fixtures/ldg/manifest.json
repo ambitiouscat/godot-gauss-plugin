@@ -1,0 +1,29 @@
+{
+  "schema": "gdgs-legacy-ldg-fixture-manifest-v1",
+  "fixtures": [
+    {
+      "path": "legacy_ldg_minimal.json",
+      "origin": "self-generated for this repository",
+      "license": "MIT",
+      "sha256": "d07e20bd295d9589ba5038affd3733e0a9e3ee8b55a55b11d29b73ad07e1edb6"
+    },
+    {
+      "path": "legacy_ldg_unsafe_uri.json",
+      "origin": "self-generated for this repository",
+      "license": "MIT",
+      "sha256": "74934206854fa286764ce7ef64b1b362bfb4ba4227e0b9ea8dec26b7e977fc94"
+    }
+  ],
+  "controlled_local_dataset": {
+    "path_hint": "gauss-test/ldg_plys/tileSet.json",
+    "redistributed": false,
+    "rights_basis": "User-provided local project input; internal validation only; no redistribution rights assumed.",
+    "sha256": "e55c27caf6f08112ae8db32a07e3fb49c65ea2f241d5f919b90c32e628057201",
+    "bytes": 77199,
+    "expected_node_count": 40,
+    "expected_non_empty_unique_ply_uri_count": 39,
+    "expected_descendant_replace_count": 39,
+    "expected_wgs84_center": [116.18418608646236, 40.232498008481, 0.0],
+    "expected_gcj02_center": [116.19035331311177, 40.2337976447043, 0.0]
+  }
+}

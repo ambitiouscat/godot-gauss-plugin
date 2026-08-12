@@ -1,0 +1,771 @@
+{
+  "schema_version": "gdspatial-legacy-ldg-selection-trace-v1",
+  "trace_id": "legacy-ldg-v1-trace",
+  "source_profile": "legacy-ldg-manifest-v1",
+  "normalizer_profile": "legacy-ldg-normalizer-v1",
+  "bridge_profile": "legacy-ldg-ply-bridge-v1",
+  "coordinate_policy": {
+    "id": "WGS84",
+    "origin_wgs84": [
+      116.18418608646236,
+      40.232498008481,
+      0.0
+    ],
+    "godot_axes": "X=east,Y=up,Z=-north",
+    "units": "meters",
+    "matrix_order": "column_major"
+  },
+  "frozen_inputs": {
+    "asset_manifest": {
+      "path": "tests/native/legacy_ldg_streaming/fixtures/legacy-ldg-v1-assets.json",
+      "bytes": 46742,
+      "sha256": "beb249b654d5083c0a8a18331bd01057d035a7cc97c7207190301fa6509401d0",
+      "canonical_identity_sha256": "98ef99cbf3ef295407578aa5141080b17919d6b6c4d913e3848263d0c9b0deda"
+    },
+    "accessor_script": {
+      "id": "legacy-ldg-v1-accessor",
+      "path": "tests/native/legacy_ldg_streaming/fixtures/legacy-ldg-v1-accessor.json",
+      "bytes": 26739,
+      "sha256": "c8bee4f514d909f06e596b2291a403ec5115513d6c9e494ee198b6699dfe9a5f",
+      "canonical_identity_sha256": "d663983b8b32e5ede897fccbcdb06f48c8caa60b2d1923f7b0cdf3652cacc3af"
+    },
+    "dg5b_budget": {
+      "id": "gdspatial.gaussian.multitile_budget.reference_high.v1",
+      "path": "native/contracts/gaussian-multitile-budget-v1.json",
+      "bytes": 4263,
+      "sha256": "417a49bf3a92a29fbe61bafcee7fd5b8fdeccddc7a9bebe6e8c7a27963456ab6",
+      "policy_schema": "gdspatial-gaussian-multitile-budget-policy-v1",
+      "policy_status": "frozen_technical_policy"
+    },
+    "cesium": {
+      "commit": "004a56acdd0bd9c5c1f6142dc5c1264c639d5a83",
+      "build_flags": {
+        "BUILD_SHARED_LIBS": false,
+        "CESIUM_USE_EZVCPKG": false,
+        "CESIUM_TESTS_ENABLED": false,
+        "CESIUM_ENABLE_CLANG_TIDY": false,
+        "CESIUM_ENABLE_CLANG_TIDY_ON_BUILD": false,
+        "CESIUM_TRACING_ENABLED": false,
+        "CESIUM_COVERAGE_ENABLED": false,
+        "CESIUM_INSTALL_STATIC_LIBS": false,
+        "CESIUM_INSTALL_HEADERS": false,
+        "CESIUM_MSVC_STATIC_RUNTIME_ENABLED": true,
+        "CESIUM_DEBUG_TILE_UNLOADING": false,
+        "CESIUM_CLANG_TIME_TRACE": false,
+        "CESIUM_GLM_STRICT_ENABLED": true,
+        "CESIUM_DISABLE_CURL": false,
+        "CESIUM_DISABLE_LIBJPEG_TURBO": false
+      }
+    }
+  },
+  "clock": {
+    "tick_source": "explicit_integer_tick",
+    "fixed_time_step": {
+      "numerator_seconds": 1,
+      "denominator": 60,
+      "decimal_seconds": 0.016666666666666666
+    },
+    "render_ticks_per_selection_keyframe": 120,
+    "selection_update_cadence": "exactly_once_at_each_keyframe_render_tick",
+    "accessor_completion_cadence": "once_after_each_render_tick",
+    "wall_clock_used": false
+  },
+  "registered_views": [
+    {
+      "view_id": "runtime_main",
+      "registration_order": 0,
+      "weight": 1.0,
+      "role": "runtime"
+    }
+  ],
+  "cesium_selection_options": {
+    "option_source": "trace_explicit_no_runtime_defaults",
+    "credit": null,
+    "show_credits_on_screen": false,
+    "maximum_screen_space_error": 16.0,
+    "maximum_simultaneous_tile_loads": 8,
+    "preload_ancestors": false,
+    "preload_siblings": false,
+    "loading_descendant_limit": 1000,
+    "forbid_holes": true,
+    "enable_frustum_culling": false,
+    "enable_occlusion_culling": false,
+    "delay_refinement_for_occlusion": false,
+    "enable_fog_culling": false,
+    "fog_density_table": [
+      {
+        "camera_height_m": -1000.0,
+        "fog_density": 0.0
+      },
+      {
+        "camera_height_m": 10000000.0,
+        "fog_density": 0.0
+      }
+    ],
+    "enforce_culled_screen_space_error": false,
+    "culled_screen_space_error": 64.0,
+    "maximum_cached_bytes": 268435456,
+    "render_tiles_under_camera": false,
+    "tile_excluders": [],
+    "enable_lod_transition_period": false,
+    "lod_transition_length_seconds": 0.0,
+    "kick_descendants_while_fading_in": false,
+    "main_thread_loading_time_limit_ms": 0.0,
+    "tile_cache_unload_time_limit_ms": 0.0,
+    "content_enable_water_mask": false,
+    "content_generate_missing_normals_smooth": false,
+    "content_apply_texture_transform": false,
+    "ellipsoid": "WGS84",
+    "request_headers": [],
+    "skip_lod_policy": "loading_descendant_limit_1000_forbid_holes",
+    "selection_hysteresis_policy": "disabled"
+  },
+  "acceptance": {
+    "required_identical_cold_runs": 3,
+    "real_network_enabled": false,
+    "compare_every_keyframe": true,
+    "selected_and_prefetch_must_be_disjoint": true,
+    "visited_available_cached_fading_not_reclassified": true,
+    "maximum_selected_g": 22,
+    "maximum_prefetch_g": 0,
+    "maximum_requested_g": 8,
+    "all_39_selected_or_requested_in_one_generation": false,
+    "expected_unique_content_io_across_path": 35,
+    "unchanged_active_content_repeated_io": 0
+  },
+  "keyframes": [
+    {
+      "id": "forward_far",
+      "selection_generation": 1,
+      "render_tick": 0,
+      "simulation_time_seconds": 0.0,
+      "local_origin_generation": 0,
+      "local_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "registered_view_order": [
+        "runtime_main"
+      ],
+      "views": [
+        {
+          "view_id": "runtime_main",
+          "registration_order": 0,
+          "weight": 1.0,
+          "camera_local_position_m": [
+            -28.3318099975586,
+            2084.750831604004,
+            20176.739151000977
+          ],
+          "camera_local_target_m": [
+            -28.3318099975586,
+            84.7508316040039,
+            176.739151000977
+          ],
+          "camera_local_up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "camera_ecef_position_m": [
+            -2158034.64844557,
+            4388827.06995588,
+            4083670.9357765
+          ],
+          "camera_ecef_direction": [
+            0.31710996685315385,
+            -0.644901807781441,
+            0.6953725096972275
+          ],
+          "camera_ecef_up": [
+            -0.33686965219985643,
+            0.6850867850236413,
+            0.6458908068804812
+          ],
+          "view_matrix_ecef_column_major": [
+            -0.8973801932573905,
+            -0.3068388138285641,
+            -0.3171099668531539,
+            0.0,
+            -0.44125818830853275,
+            0.6240135171379709,
+            0.6449018077814411,
+            0.0,
+            -1.2133893598741365e-14,
+            0.7186494783671518,
+            -0.6953725096972276,
+            0.0,
+            28.331809996818002,
+            -6335584.195582366,
+            -675024.2999026736,
+            1.0
+          ],
+          "viewport_physical_pixels": [
+            1920,
+            1080
+          ],
+          "device_pixel_ratio": 1.0,
+          "projection": "perspective",
+          "vertical_fov_degrees": 60.0,
+          "vertical_fov_radians": 1.0471975511965976,
+          "horizontal_fov_radians": 1.5968513788836174,
+          "aspect_ratio": 1.7777777777777777,
+          "near_plane_m": 0.1,
+          "far_plane_m": 10000000.0
+        }
+      ],
+      "maximum_screen_space_error": 16.0,
+      "expected": {
+        "selected_g": [
+          "15_26959_9058.ply",
+          "15_26959_9059.ply",
+          "15_26959_9060.ply",
+          "15_26960_9059.ply",
+          "15_26960_9060.ply"
+        ],
+        "prefetch_g": [],
+        "eligible_g": [
+          "15_26959_9058.ply",
+          "15_26959_9059.ply",
+          "15_26959_9060.ply",
+          "15_26960_9059.ply",
+          "15_26960_9060.ply"
+        ],
+        "retiring_g": [],
+        "caps": {
+          "requested_g": 5,
+          "decoded_g": 5,
+          "ready_g": 5,
+          "resident_g": 5,
+          "retiring_g": 0
+        }
+      }
+    },
+    {
+      "id": "forward_mid",
+      "selection_generation": 2,
+      "render_tick": 120,
+      "simulation_time_seconds": 2.0,
+      "local_origin_generation": 0,
+      "local_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "registered_view_order": [
+        "runtime_main"
+      ],
+      "views": [
+        {
+          "view_id": "runtime_main",
+          "registration_order": 0,
+          "weight": 1.0,
+          "camera_local_position_m": [
+            -28.3318099975586,
+            1084.750831604004,
+            5176.739151000977
+          ],
+          "camera_local_target_m": [
+            -28.3318099975586,
+            84.7508316040039,
+            176.739151000977
+          ],
+          "camera_local_up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "camera_ecef_position_m": [
+            -2153422.709684032,
+            4379447.838914333,
+            4094476.492029146
+          ],
+          "camera_ecef_direction": [
+            0.3455355846254505,
+            -0.7027105624875399,
+            0.6219349042512353
+          ],
+          "camera_ecef_up": [
+            -0.33686965219985643,
+            0.6850867850236413,
+            0.6458908068804812
+          ],
+          "view_matrix_ecef_column_major": [
+            -0.8973801932573967,
+            -0.27443386909575346,
+            -0.34553558462545053,
+            0.0,
+            -0.44125818830851965,
+            0.5581120645704839,
+            0.70271056248754,
+            0.0,
+            -2.9409148864084346e-14,
+            0.7830689464370341,
+            -0.6219349042512354,
+            0.0,
+            28.33180999690173,
+            -6241452.193896939,
+            -1275070.584175645,
+            1.0
+          ],
+          "viewport_physical_pixels": [
+            1920,
+            1080
+          ],
+          "device_pixel_ratio": 1.0,
+          "projection": "perspective",
+          "vertical_fov_degrees": 60.0,
+          "vertical_fov_radians": 1.0471975511965976,
+          "horizontal_fov_radians": 1.5968513788836174,
+          "aspect_ratio": 1.7777777777777777,
+          "near_plane_m": 0.1,
+          "far_plane_m": 10000000.0
+        }
+      ],
+      "maximum_screen_space_error": 16.0,
+      "expected": {
+        "selected_g": [
+          "16_53919_18117.ply",
+          "16_53919_18118.ply",
+          "16_53919_18119.ply",
+          "16_53919_18120.ply",
+          "16_53919_18121.ply",
+          "16_53920_18118.ply",
+          "16_53920_18119.ply",
+          "16_53920_18120.ply"
+        ],
+        "prefetch_g": [],
+        "eligible_g": [
+          "16_53919_18117.ply",
+          "16_53919_18118.ply",
+          "16_53919_18119.ply",
+          "16_53919_18120.ply",
+          "16_53919_18121.ply",
+          "16_53920_18118.ply",
+          "16_53920_18119.ply",
+          "16_53920_18120.ply"
+        ],
+        "retiring_g": [
+          "15_26959_9058.ply",
+          "15_26959_9059.ply",
+          "15_26959_9060.ply",
+          "15_26960_9059.ply",
+          "15_26960_9060.ply"
+        ],
+        "caps": {
+          "requested_g": 8,
+          "decoded_g": 8,
+          "ready_g": 8,
+          "resident_g": 8,
+          "retiring_g": 5
+        }
+      }
+    },
+    {
+      "id": "forward_near",
+      "selection_generation": 3,
+      "render_tick": 240,
+      "simulation_time_seconds": 4.0,
+      "local_origin_generation": 0,
+      "local_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "registered_view_order": [
+        "runtime_main"
+      ],
+      "views": [
+        {
+          "view_id": "runtime_main",
+          "registration_order": 0,
+          "weight": 1.0,
+          "camera_local_position_m": [
+            -28.3318099975586,
+            684.7508316040039,
+            1376.739151000977
+          ],
+          "camera_local_target_m": [
+            -28.3318099975586,
+            84.7508316040039,
+            176.739151000977
+          ],
+          "camera_local_up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "camera_ecef_position_m": [
+            -2152204.944315453,
+            4376971.287655337,
+            4097119.1689614737
+          ],
+          "camera_ecef_direction": [
+            0.4055685586949412,
+            -0.824798726060567,
+            0.39398122504374994
+          ],
+          "camera_ecef_up": [
+            -0.33686965219985643,
+            0.6850867850236413,
+            0.6458908068804812
+          ],
+          "view_matrix_ecef_column_major": [
+            -0.8973801932573519,
+            -0.17384744159033727,
+            -0.4055685586949412,
+            0.0,
+            -0.441258188308611,
+            0.3535509478695654,
+            0.824798726060567,
+            0.0,
+            9.092281336267956e-14,
+            0.9191184876353136,
+            -0.39398122504374994,
+            0.0,
+            28.33181000035999,
+            -5687375.645133255,
+            -2868798.9700062736,
+            1.0
+          ],
+          "viewport_physical_pixels": [
+            1920,
+            1080
+          ],
+          "device_pixel_ratio": 1.0,
+          "projection": "perspective",
+          "vertical_fov_degrees": 60.0,
+          "vertical_fov_radians": 1.0471975511965976,
+          "horizontal_fov_radians": 1.5968513788836174,
+          "aspect_ratio": 1.7777777777777777,
+          "near_plane_m": 0.1,
+          "far_plane_m": 10000000.0
+        }
+      ],
+      "maximum_screen_space_error": 16.0,
+      "expected": {
+        "selected_g": [
+          "17_107838_36235.ply",
+          "17_107838_36236.ply",
+          "17_107838_36237.ply",
+          "17_107838_36238.ply",
+          "17_107838_36239.ply",
+          "17_107838_36240.ply",
+          "17_107838_36241.ply",
+          "17_107839_36235.ply",
+          "17_107839_36236.ply",
+          "17_107839_36237.ply",
+          "17_107839_36238.ply",
+          "17_107839_36239.ply",
+          "17_107839_36240.ply",
+          "17_107839_36241.ply",
+          "17_107839_36242.ply",
+          "17_107839_36243.ply",
+          "17_107840_36236.ply",
+          "17_107840_36237.ply",
+          "17_107840_36238.ply",
+          "17_107840_36239.ply",
+          "17_107840_36240.ply",
+          "17_107840_36241.ply"
+        ],
+        "prefetch_g": [],
+        "eligible_g": [
+          "17_107838_36235.ply",
+          "17_107838_36236.ply",
+          "17_107838_36237.ply",
+          "17_107838_36238.ply",
+          "17_107838_36239.ply",
+          "17_107838_36240.ply",
+          "17_107838_36241.ply",
+          "17_107839_36235.ply",
+          "17_107839_36236.ply",
+          "17_107839_36237.ply",
+          "17_107839_36238.ply",
+          "17_107839_36239.ply",
+          "17_107839_36240.ply",
+          "17_107839_36241.ply",
+          "17_107839_36242.ply",
+          "17_107839_36243.ply",
+          "17_107840_36236.ply",
+          "17_107840_36237.ply",
+          "17_107840_36238.ply",
+          "17_107840_36239.ply",
+          "17_107840_36240.ply",
+          "17_107840_36241.ply"
+        ],
+        "retiring_g": [
+          "16_53919_18117.ply",
+          "16_53919_18118.ply",
+          "16_53919_18119.ply",
+          "16_53919_18120.ply",
+          "16_53919_18121.ply",
+          "16_53920_18118.ply",
+          "16_53920_18119.ply",
+          "16_53920_18120.ply"
+        ],
+        "caps": {
+          "requested_g": 8,
+          "decoded_g": 22,
+          "ready_g": 22,
+          "resident_g": 22,
+          "retiring_g": 8
+        }
+      }
+    },
+    {
+      "id": "reverse_mid",
+      "selection_generation": 4,
+      "render_tick": 360,
+      "simulation_time_seconds": 6.0,
+      "local_origin_generation": 0,
+      "local_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "registered_view_order": [
+        "runtime_main"
+      ],
+      "views": [
+        {
+          "view_id": "runtime_main",
+          "registration_order": 0,
+          "weight": 1.0,
+          "camera_local_position_m": [
+            -28.3318099975586,
+            1084.750831604004,
+            5176.739151000977
+          ],
+          "camera_local_target_m": [
+            -28.3318099975586,
+            84.7508316040039,
+            176.739151000977
+          ],
+          "camera_local_up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "camera_ecef_position_m": [
+            -2153422.709684032,
+            4379447.838914333,
+            4094476.492029146
+          ],
+          "camera_ecef_direction": [
+            0.3455355846254505,
+            -0.7027105624875399,
+            0.6219349042512353
+          ],
+          "camera_ecef_up": [
+            -0.33686965219985643,
+            0.6850867850236413,
+            0.6458908068804812
+          ],
+          "view_matrix_ecef_column_major": [
+            -0.8973801932573967,
+            -0.27443386909575346,
+            -0.34553558462545053,
+            0.0,
+            -0.44125818830851965,
+            0.5581120645704839,
+            0.70271056248754,
+            0.0,
+            -2.9409148864084346e-14,
+            0.7830689464370341,
+            -0.6219349042512354,
+            0.0,
+            28.33180999690173,
+            -6241452.193896939,
+            -1275070.584175645,
+            1.0
+          ],
+          "viewport_physical_pixels": [
+            1920,
+            1080
+          ],
+          "device_pixel_ratio": 1.0,
+          "projection": "perspective",
+          "vertical_fov_degrees": 60.0,
+          "vertical_fov_radians": 1.0471975511965976,
+          "horizontal_fov_radians": 1.5968513788836174,
+          "aspect_ratio": 1.7777777777777777,
+          "near_plane_m": 0.1,
+          "far_plane_m": 10000000.0
+        }
+      ],
+      "maximum_screen_space_error": 16.0,
+      "expected": {
+        "selected_g": [
+          "16_53919_18117.ply",
+          "16_53919_18118.ply",
+          "16_53919_18119.ply",
+          "16_53919_18120.ply",
+          "16_53919_18121.ply",
+          "16_53920_18118.ply",
+          "16_53920_18119.ply",
+          "16_53920_18120.ply"
+        ],
+        "prefetch_g": [],
+        "eligible_g": [
+          "16_53919_18117.ply",
+          "16_53919_18118.ply",
+          "16_53919_18119.ply",
+          "16_53919_18120.ply",
+          "16_53919_18121.ply",
+          "16_53920_18118.ply",
+          "16_53920_18119.ply",
+          "16_53920_18120.ply"
+        ],
+        "retiring_g": [
+          "17_107838_36235.ply",
+          "17_107838_36236.ply",
+          "17_107838_36237.ply",
+          "17_107838_36238.ply",
+          "17_107838_36239.ply",
+          "17_107838_36240.ply",
+          "17_107838_36241.ply",
+          "17_107839_36235.ply",
+          "17_107839_36236.ply",
+          "17_107839_36237.ply",
+          "17_107839_36238.ply",
+          "17_107839_36239.ply",
+          "17_107839_36240.ply",
+          "17_107839_36241.ply",
+          "17_107839_36242.ply",
+          "17_107839_36243.ply",
+          "17_107840_36236.ply",
+          "17_107840_36237.ply",
+          "17_107840_36238.ply",
+          "17_107840_36239.ply",
+          "17_107840_36240.ply",
+          "17_107840_36241.ply"
+        ],
+        "caps": {
+          "requested_g": 8,
+          "decoded_g": 8,
+          "ready_g": 8,
+          "resident_g": 8,
+          "retiring_g": 22
+        }
+      }
+    },
+    {
+      "id": "reverse_far",
+      "selection_generation": 5,
+      "render_tick": 480,
+      "simulation_time_seconds": 8.0,
+      "local_origin_generation": 0,
+      "local_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "registered_view_order": [
+        "runtime_main"
+      ],
+      "views": [
+        {
+          "view_id": "runtime_main",
+          "registration_order": 0,
+          "weight": 1.0,
+          "camera_local_position_m": [
+            -28.3318099975586,
+            2084.750831604004,
+            20176.739151000977
+          ],
+          "camera_local_target_m": [
+            -28.3318099975586,
+            84.7508316040039,
+            176.739151000977
+          ],
+          "camera_local_up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "camera_ecef_position_m": [
+            -2158034.64844557,
+            4388827.06995588,
+            4083670.9357765
+          ],
+          "camera_ecef_direction": [
+            0.31710996685315385,
+            -0.644901807781441,
+            0.6953725096972275
+          ],
+          "camera_ecef_up": [
+            -0.33686965219985643,
+            0.6850867850236413,
+            0.6458908068804812
+          ],
+          "view_matrix_ecef_column_major": [
+            -0.8973801932573905,
+            -0.3068388138285641,
+            -0.3171099668531539,
+            0.0,
+            -0.44125818830853275,
+            0.6240135171379709,
+            0.6449018077814411,
+            0.0,
+            -1.2133893598741365e-14,
+            0.7186494783671518,
+            -0.6953725096972276,
+            0.0,
+            28.331809996818002,
+            -6335584.195582366,
+            -675024.2999026736,
+            1.0
+          ],
+          "viewport_physical_pixels": [
+            1920,
+            1080
+          ],
+          "device_pixel_ratio": 1.0,
+          "projection": "perspective",
+          "vertical_fov_degrees": 60.0,
+          "vertical_fov_radians": 1.0471975511965976,
+          "horizontal_fov_radians": 1.5968513788836174,
+          "aspect_ratio": 1.7777777777777777,
+          "near_plane_m": 0.1,
+          "far_plane_m": 10000000.0
+        }
+      ],
+      "maximum_screen_space_error": 16.0,
+      "expected": {
+        "selected_g": [
+          "15_26959_9058.ply",
+          "15_26959_9059.ply",
+          "15_26959_9060.ply",
+          "15_26960_9059.ply",
+          "15_26960_9060.ply"
+        ],
+        "prefetch_g": [],
+        "eligible_g": [
+          "15_26959_9058.ply",
+          "15_26959_9059.ply",
+          "15_26959_9060.ply",
+          "15_26960_9059.ply",
+          "15_26960_9060.ply"
+        ],
+        "retiring_g": [
+          "16_53919_18117.ply",
+          "16_53919_18118.ply",
+          "16_53919_18119.ply",
+          "16_53919_18120.ply",
+          "16_53919_18121.ply",
+          "16_53920_18118.ply",
+          "16_53920_18119.ply",
+          "16_53920_18120.ply"
+        ],
+        "caps": {
+          "requested_g": 5,
+          "decoded_g": 5,
+          "ready_g": 5,
+          "resident_g": 5,
+          "retiring_g": 8
+        }
+      }
+    }
+  ]
+}

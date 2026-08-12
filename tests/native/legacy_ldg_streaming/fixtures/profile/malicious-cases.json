@@ -1,0 +1,276 @@
+{
+  "schema_version": "gdspatial-legacy-ldg-malicious-cases-v1",
+  "base_document": "positive-locked-mini.json",
+  "all_manifest_rejections_before_content_io": true,
+  "cases": [
+    {
+      "id": "strict_missing_wrapper",
+      "mode": "strict",
+      "mutation": {
+        "op": "none"
+      },
+      "expected": [
+        "GDGS_LDG_STRICT_MISSING_ASSET",
+        "GDGS_LDG_STRICT_MISSING_GEOMETRIC_ERROR",
+        "GDGS_LDG_STRICT_INVALID_REFINE_NONE"
+      ]
+    },
+    {
+      "id": "missing_private_wgs84_center",
+      "mutation": {
+        "op": "remove",
+        "path": "/root/enuCenterForWGS84"
+      },
+      "expected": [
+        "GDGS_LDG_INVALID_WGS84_CENTER"
+      ]
+    },
+    {
+      "id": "invalid_private_gcj02_center_arity",
+      "mutation": {
+        "op": "replace",
+        "path": "/root/enuCenterForGCJ02",
+        "value": [
+          116.0,
+          40.0
+        ]
+      },
+      "expected": [
+        "GDGS_LDG_INVALID_GCJ02_CENTER"
+      ]
+    },
+    {
+      "id": "root_none_with_content",
+      "mutation": {
+        "op": "replace",
+        "path": "/root/content/uri",
+        "value": "root.ply"
+      },
+      "expected": [
+        "GDGS_LDG_ROOT_NONE_WITH_CONTENT_UNSUPPORTED"
+      ]
+    },
+    {
+      "id": "child_none",
+      "mutation": {
+        "op": "replace",
+        "path": "/root/children/0/refine",
+        "value": "NONE"
+      },
+      "expected": [
+        "GDGS_LDG_NON_ROOT_REFINE_NONE"
+      ]
+    },
+    {
+      "id": "duplicate_uri",
+      "mutation": {
+        "op": "copy",
+        "from": "/root/children/0/content/uri",
+        "path": "/root/children/1/content/uri"
+      },
+      "expected": [
+        "GDGS_LDG_DUPLICATE_CONTENT_URI"
+      ]
+    },
+    {
+      "id": "empty_child_uri",
+      "mutation": {
+        "op": "replace",
+        "path": "/root/children/0/content/uri",
+        "value": ""
+      },
+      "expected": [
+        "GDGS_LDG_INVALID_CONTENT_URI"
+      ]
+    },
+    {
+      "id": "parent_traversal_uri",
+      "mutation": {
+        "op": "replace",
+        "path": "/root/children/0/content/uri",
+        "value": "../escape.ply"
+      },
+      "expected": [
+        "GDGS_LDG_UNSAFE_CONTENT_URI"
+      ]
+    },
+    {
+      "id": "encoded_traversal_uri",
+      "mutation": {
+        "op": "replace",
+        "path": "/root/children/0/content/uri",
+        "value": "%2e%2e%2fescape.ply"
+      },
+      "expected": [
+        "GDGS_LDG_UNSAFE_CONTENT_URI"
+      ]
+    },
+    {
+      "id": "absolute_uri",
+      "mutation": {
+        "op": "replace",
+        "path": "/root/children/0/content/uri",
+        "value": "/escape.ply"
+      },
+      "expected": [
+        "GDGS_LDG_UNSAFE_CONTENT_URI"
+      ]
+    },
+    {
+      "id": "invalid_transform",
+      "mutation": {
+        "op": "replace",
+        "path": "/root/children/0/transform",
+        "value": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected": [
+        "GDGS_LDG_INVALID_TRANSFORM"
+      ]
+    },
+    {
+      "id": "invalid_bounding_volume",
+      "mutation": {
+        "op": "replace",
+        "path": "/root/children/0/boundingVolume/box",
+        "value": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected": [
+        "GDGS_LDG_INVALID_BOUNDING_VOLUME"
+      ]
+    },
+    {
+      "id": "invalid_geometric_error",
+      "mutation": {
+        "op": "replace",
+        "path": "/root/children/0/geometricError",
+        "value": -1.0
+      },
+      "expected": [
+        "GDGS_LDG_INVALID_NODE_GEOMETRIC_ERROR"
+      ]
+    },
+    {
+      "id": "unknown_top_level_field",
+      "mutation": {
+        "op": "add",
+        "path": "/guessedProfile",
+        "value": true
+      },
+      "expected": [
+        "GDGS_LDG_INVALID_TOP_LEVEL_FIELD"
+      ]
+    },
+    {
+      "id": "excessive_depth",
+      "generator": {
+        "kind": "child_chain",
+        "depth": 65
+      },
+      "expected": [
+        "GDGS_LDG_LIMIT_DEPTH"
+      ]
+    },
+    {
+      "id": "excessive_nodes",
+      "generator": {
+        "kind": "flat_children",
+        "nodes": 4097
+      },
+      "expected": [
+        "GDGS_LDG_LIMIT_NODES"
+      ]
+    },
+    {
+      "id": "excessive_uri_bytes",
+      "generator": {
+        "kind": "uri_ascii_bytes",
+        "bytes": 2049
+      },
+      "expected": [
+        "GDGS_LDG_LIMIT_URI_BYTES"
+      ]
+    },
+    {
+      "id": "excessive_uri_count",
+      "generator": {
+        "kind": "flat_unique_content_uris",
+        "count": 40
+      },
+      "expected": [
+        "GDGS_LDG_LIMIT_URI_COUNT"
+      ]
+    },
+    {
+      "id": "raw_json_nan",
+      "raw_document": "non-finite-nan.json",
+      "expected": [
+        "GDGS_LDG_INVALID_JSON"
+      ]
+    },
+    {
+      "id": "raw_json_infinity",
+      "raw_document": "non-finite-infinity.json",
+      "expected": [
+        "GDGS_LDG_INVALID_JSON"
+      ]
+    }
+  ],
+  "ply_fixtures": {
+    "valid_one_point": {
+      "base64": "cGx5CmZvcm1hdCBiaW5hcnlfbGl0dGxlX2VuZGlhbiAxLjAKZWxlbWVudCB2ZXJ0ZXggMQpwcm9wZXJ0eSBmbG9hdCB4CnByb3BlcnR5IGZsb2F0IHkKcHJvcGVydHkgZmxvYXQgegpwcm9wZXJ0eSBmbG9hdCBueApwcm9wZXJ0eSBmbG9hdCBueQpwcm9wZXJ0eSBmbG9hdCBuegpwcm9wZXJ0eSBmbG9hdCBmX2RjXzAKcHJvcGVydHkgZmxvYXQgZl9kY18xCnByb3BlcnR5IGZsb2F0IGZfZGNfMgpwcm9wZXJ0eSBmbG9hdCBvcGFjaXR5CnByb3BlcnR5IGZsb2F0IHNjYWxlXzAKcHJvcGVydHkgZmxvYXQgc2NhbGVfMQpwcm9wZXJ0eSBmbG9hdCBzY2FsZV8yCnByb3BlcnR5IGZsb2F0IHJvdF8wCnByb3BlcnR5IGZsb2F0IHJvdF8xCnByb3BlcnR5IGZsb2F0IHJvdF8yCnByb3BlcnR5IGZsb2F0IHJvdF8zCmVuZF9oZWFkZXIKAACAPwAAAEAAAEBAAAAAAAAAAAAAAIA/zczMPc3MTD6amZk+AACAPwAAAMAAAADAAAAAwAAAgD8AAAAAAAAAAAAAAAA=",
+      "bytes": 479,
+      "sha256": "46bf2119a528b41254bc4cc7eba678ac782d63b033e1fbf6def85f1e2181cd34",
+      "expected_point_count": 1
+    },
+    "malformed": [
+      {
+        "id": "ply_bad_magic",
+        "base64": "bm90LXBseQo=",
+        "expected": "GDGS_LDG_PLY_MALFORMED"
+      },
+      {
+        "id": "ply_truncated_header",
+        "base64": "cGx5CmZvcm1hdCBiaW5hcnlfbGl0dGxlX2VuZGlhbiAxLjAK",
+        "expected": "GDGS_LDG_PLY_MALFORMED"
+      },
+      {
+        "id": "ply_unsupported_ascii",
+        "base64": "cGx5CmZvcm1hdCBhc2NpaSAxLjAKZWxlbWVudCB2ZXJ0ZXggMQpwcm9wZXJ0eSBmbG9hdCB4CnByb3BlcnR5IGZsb2F0IHkKcHJvcGVydHkgZmxvYXQgegpwcm9wZXJ0eSBmbG9hdCBueApwcm9wZXJ0eSBmbG9hdCBueQpwcm9wZXJ0eSBmbG9hdCBuegpwcm9wZXJ0eSBmbG9hdCBmX2RjXzAKcHJvcGVydHkgZmxvYXQgZl9kY18xCnByb3BlcnR5IGZsb2F0IGZfZGNfMgpwcm9wZXJ0eSBmbG9hdCBvcGFjaXR5CnByb3BlcnR5IGZsb2F0IHNjYWxlXzAKcHJvcGVydHkgZmxvYXQgc2NhbGVfMQpwcm9wZXJ0eSBmbG9hdCBzY2FsZV8yCnByb3BlcnR5IGZsb2F0IHJvdF8wCnByb3BlcnR5IGZsb2F0IHJvdF8xCnByb3BlcnR5IGZsb2F0IHJvdF8yCnByb3BlcnR5IGZsb2F0IHJvdF8zCmVuZF9oZWFkZXIKMCAwIDAK",
+        "expected": "GDGS_LDG_PLY_PROFILE_MISMATCH"
+      },
+      {
+        "id": "ply_truncated_record",
+        "base64": "cGx5CmZvcm1hdCBiaW5hcnlfbGl0dGxlX2VuZGlhbiAxLjAKZWxlbWVudCB2ZXJ0ZXggMQpwcm9wZXJ0eSBmbG9hdCB4CnByb3BlcnR5IGZsb2F0IHkKcHJvcGVydHkgZmxvYXQgegpwcm9wZXJ0eSBmbG9hdCBueApwcm9wZXJ0eSBmbG9hdCBueQpwcm9wZXJ0eSBmbG9hdCBuegpwcm9wZXJ0eSBmbG9hdCBmX2RjXzAKcHJvcGVydHkgZmxvYXQgZl9kY18xCnByb3BlcnR5IGZsb2F0IGZfZGNfMgpwcm9wZXJ0eSBmbG9hdCBvcGFjaXR5CnByb3BlcnR5IGZsb2F0IHNjYWxlXzAKcHJvcGVydHkgZmxvYXQgc2NhbGVfMQpwcm9wZXJ0eSBmbG9hdCBzY2FsZV8yCnByb3BlcnR5IGZsb2F0IHJvdF8wCnByb3BlcnR5IGZsb2F0IHJvdF8xCnByb3BlcnR5IGZsb2F0IHJvdF8yCnByb3BlcnR5IGZsb2F0IHJvdF8zCmVuZF9oZWFkZXIKAACAPwAAAEAAAEBAAAAAAAAAAAAAAIA/zczMPc3MTD6amZk+AACAPwAAAMAAAADAAAAAwAAAgD8AAAAAAAAAAA==",
+        "expected": "GDGS_LDG_PLY_MALFORMED"
+      }
+    ]
+  }
+}

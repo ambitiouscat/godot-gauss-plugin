@@ -1,0 +1,25 @@
+# Shaders asserted to be first-party work.
+#
+# Listing is deliberate: a shader with no provenance comment is otherwise
+# indistinguishable from one whose attribution was forgotten. Adding a new
+# shader without either a provenance header or an entry here fails
+# validate_shader_provenance.py.
+#
+# Paths are relative to the repository root.
+
+addons/gdgs/collision/shaders/voxelize.glsl
+addons/gdgs/runtime/compositor/shaders/gaussian_composite.glsl
+addons/gdgs/runtime/compositor/shaders/gaussian_paged_composite.glsl
+addons/gdgs/runtime/render/shaders/compute/gsplat_admission.glsl
+addons/gdgs/runtime/render/shaders/compute/gsplat_boundaries.glsl
+addons/gdgs/runtime/render/shaders/compute/gsplat_emit.glsl
+addons/gdgs/runtime/render/shaders/compute/gsplat_paged_admission.glsl
+addons/gdgs/runtime/render/shaders/compute/gsplat_paged_boundaries.glsl
+addons/gdgs/runtime/render/shaders/compute/gsplat_paged_emit.glsl
+addons/gdgs/runtime/render/shaders/compute/gsplat_paged_prefix_block_sums.glsl
+addons/gdgs/runtime/render/shaders/compute/gsplat_paged_projection.glsl
+addons/gdgs/runtime/render/shaders/compute/gsplat_prefix_block_sums.glsl
+addons/gdgs/runtime/render/shaders/compute/gsplat_prefix_blocks.glsl
+addons/gdgs/runtime/render/shaders/compute/gsplat_projection.glsl
+addons/gdgs/runtime/render/shaders/compute/gsplat_render.glsl
+addons/gdgs/runtime/render/shaders/compute/gsplat_paged_render.glsl
